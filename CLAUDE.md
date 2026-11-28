@@ -172,6 +172,13 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Nachts (`nachtUpdate`, alle 70–130 s): Igel läuft im Garten neben dem Haus bis zur Hauswand und kehrt um (nicht vor dem Keller), Minka jagt eine Motte, Herr Hausmann holt sich
   verschlafen ein Glas Milch (höchstens einmal pro Nacht, `welt.milchStunde`) und geht zurück ins Bett, bei Vollmond (echte Mondphase) schaut er einmal aus dem
   Schlafzimmerfenster. Der Mond am Himmel zeigt die echte Phase. Nachts plaudert er nicht.
+  Weitere Nacht-Ereignisse (`nachtStarten`, öfter, aber nie gleichzeitig; nach jedem Ereignis 60–110 s Pause):
+  Eule fliegt auf den Apfelbaum (leuchtende Augen, dreht den Kopf, „Huhu“), Fledermäuse ums Dach, Minka schaut aus dem
+  Wohnzimmerfenster (`euleZeichnen`); Schlafwandeln (höchstens alle 2,5 Spielstunden): steht mit geschlossenen Augen
+  auf, geht langsam mit vorgestreckten Armen los und schläft am falschen Ort weiter (Badewanne, Sofa, Ohrensessel, neben
+  dem Napf, Schaukelstuhl; `wandelschlaf`), wacht verwirrt auf und geht zurück ins Bett; Kampf um die Bettdecke: Minka
+  legt sich aufs Bett und zieht die Decke weg (Schlafanzug sichtbar), er zieht im Schlaf zurück, am Ende schläft sie
+  schnurrend auf seinem Bauch (`deckeVersatz`). Test: `?zeit=nacht&nacht=eule|wandeln|decke`.
   Foto (Knopf): Blitz, „Bitte lächeln!“, speichert das Bild mit Leiste (Name, Adresse, Datum) als PNG auf dem Gerät des
   Besuchers – nichts wird hochgeladen.
   Besucher kommen und gehen nur über den Weg links neben dem Haus (nicht vor dem Keller entlang).
