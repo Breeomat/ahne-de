@@ -25,13 +25,10 @@ const zuhause = {
 
 // Flugroute in Kartenkoordinaten (0–1000 × 0–853, siehe Rahmen); p = Anteil der Seite, z = Zoom, kurs in Grad
 const route = [
-  { p: 0, x: 817.5, y: 429.5, z: 5, kurs: 285, ort: de ? 'Sportplatz · Altfellhalle' : 'Sports ground · Altfellhalle' },
-  { p: 0.18, x: 675.2, y: 380, z: 4.5, kurs: 300, ort: de ? 'Gefrierhaus' : 'Freezer house' },
-  { p: 0.34, x: 600, y: 343.4, z: 4, kurs: 295, ort: de ? 'Feuerwehrhaus' : 'Fire station' },
-  { p: 0.5, x: 480, y: 289.9, z: 3.4, kurs: 320, ort: de ? 'Schloss Stockhausen' : 'Stockhausen castle' },
-  { p: 0.64, x: 535.7, y: 244.7, z: 2.8, kurs: 25, ort: de ? 'Ev. Kirche' : 'Church' },
-  { p: 0.82, x: 579, y: 349.9, z: 1, kurs: 0, ort: de ? 'Stockhausen von oben' : 'Stockhausen from above' },
-  { p: 1, x: zuhause.x, y: zuhause.y, z: 4.2, kurs: 0, ort: de ? 'Ziel · Mühlweg 11a' : 'Destination · Mühlweg 11a' },
+  // Auf Wunsch nur vom Schloss nach Hause (kurze Strecke, fast gleicher Zoom – sonst muss die Karte oft neu gezeichnet werden und es ruckelt)
+  { p: 0, x: 480, y: 289.9, z: 4.4, kurs: 115, ort: de ? 'Schloss Stockhausen' : 'Stockhausen castle' },
+  { p: 0.5, x: 600, y: 343.4, z: 4.2, kurs: 115, ort: de ? 'Feuerwehrhaus' : 'Fire station' },
+  { p: 1, x: zuhause.x, y: zuhause.y, z: 4.4, kurs: 0, ort: de ? 'Ziel · Mühlweg 11a' : 'Destination · Mühlweg 11a' },
 ];
 const rahmen = { west: 9.4325, sued: 50.555, ost: 9.4565, nord: 50.568, breite: 1000, hoehe: 853 };
 const status = de ? ['STARTBEREIT', 'IM FLUG', 'ZIEL ERREICHT'] : ['READY', 'IN FLIGHT', 'DESTINATION REACHED'];
