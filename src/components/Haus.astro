@@ -37,7 +37,7 @@ const texte = it
       besuchTitel: 'Invita qualcuno',
       gaeste: [['post', 'Postino'], ['paket', 'Corriera dei pacchi'], ['nachbar', 'Vicino con cane'], ['kaffee', 'Visita per il caffè'], ['nachbarin', 'Vicina con torta'], ['freund', 'Amico a cena'], ['pizza', 'Fattorino della pizza'], ['klempner', 'Tecnico del riscaldamento'], ['feger', 'Spazzacamino'], ['kamerad', 'Collega pompiere'], ['wanderer', 'Escursionista'], ['kinder', 'Bambini dei vicini']], schippen: 'Spala la neve',
       sterneTitel: 'Nel telescopio: il cielo sopra Stockhausen',
-      konfetti: 'Trappola di coriandoli', schwerkraft: 'Gravità spenta', disco: 'Disco in cantina', discoAus: 'Basta disco',
+      show: 'Spettacolo di droni', konfetti: 'Trappola di coriandoli', schwerkraft: 'Gravità spenta', disco: 'Disco in cantina', discoAus: 'Basta disco',
       chaos: 'Non premere!', einkaufen: 'Manda a fare la spesa', zoom: 'Zoom', zoomAus: 'Tutta la casa',
       essen: 'Servi da mangiare', licht: 'Luce sì/no', klopfen: 'Bussa', brief: 'Scrivi una lettera', zeitung: 'Giornale del paese',
       futter: 'Dai da mangiare alla gatta', knaeuel: 'Lancia un gomitolo',
@@ -60,7 +60,7 @@ const texte = it
       besuchTitel: 'Besuch einladen',
       gaeste: [['post', 'Postbote'], ['paket', 'Paketbotin'], ['nachbar', 'Nachbar mit Hund'], ['kaffee', 'Kaffeebesuch'], ['nachbarin', 'Nachbarin mit Kuchen'], ['freund', 'Freund zum Essen'], ['pizza', 'Pizzabote'], ['klempner', 'Heizungsbauer'], ['feger', 'Schornsteinfeger'], ['kamerad', 'Feuerwehrkamerad'], ['wanderer', 'Wanderin'], ['kinder', 'Nachbarskinder']], schippen: 'Schnee schippen',
       sterneTitel: 'Blick durchs Fernrohr: Himmel über Stockhausen',
-      konfetti: 'Konfetti-Falle', schwerkraft: 'Schwerkraft aus', disco: 'Disco im Keller', discoAus: 'Disco aus',
+      show: 'Drohnen-Lichtshow', konfetti: 'Konfetti-Falle', schwerkraft: 'Schwerkraft aus', disco: 'Disco im Keller', discoAus: 'Disco aus',
       chaos: 'Nicht drücken!', einkaufen: 'Einkaufen schicken', zoom: 'Heranzoomen', zoomAus: 'Ganzes Haus',
       essen: 'Essen hinstellen', licht: 'Licht an/aus', klopfen: 'Anklopfen', brief: 'Brief schreiben', zeitung: 'Dorfzeitung',
       futter: 'Katze füttern', knaeuel: 'Wollknäuel werfen',
@@ -82,7 +82,7 @@ const texte = it
       besuchTitel: 'Invite a visitor',
       gaeste: [['post', 'Postman'], ['paket', 'Parcel courier'], ['nachbar', 'Neighbour with dog'], ['kaffee', 'Coffee visit'], ['nachbarin', 'Neighbour with cake'], ['freund', 'Friend for dinner'], ['pizza', 'Pizza courier'], ['klempner', 'Heating engineer'], ['feger', 'Chimney sweep'], ['kamerad', 'Fellow firefighter'], ['wanderer', 'Hiker'], ['kinder', 'Neighbours’ children']], schippen: 'Shovel snow',
       sterneTitel: 'Through the telescope: the sky over Stockhausen',
-      konfetti: 'Confetti trap', schwerkraft: 'Gravity off', disco: 'Cellar disco', discoAus: 'Stop disco',
+      show: 'Drone light show', konfetti: 'Confetti trap', schwerkraft: 'Gravity off', disco: 'Cellar disco', discoAus: 'Stop disco',
       chaos: 'Do not press!', einkaufen: 'Send shopping', zoom: 'Zoom in', zoomAus: 'Whole house',
       essen: 'Serve a meal', licht: 'Lights on/off', klopfen: 'Knock', brief: 'Write a letter', zeitung: 'Village paper',
       futter: 'Feed the cat', knaeuel: 'Throw a ball of yarn',
@@ -145,6 +145,7 @@ const texte = it
           <button type="button" data-aktion="alarm">{texte.alarm}</button>
           <button type="button" data-aktion="raffer" data-an={texte.raffer} data-aus={texte.rafferAus} aria-pressed="false">{texte.raffer}</button>
           <button type="button" data-aktion="brummi">{texte.brummi}</button>
+          <button type="button" data-aktion="show">{texte.show}</button>
           <button type="button" data-aktion="foto">{texte.foto}</button>
           <button type="button" data-aktion="konfetti">{texte.konfetti}</button>
           <button type="button" data-aktion="schwerkraft">{texte.schwerkraft}</button>
@@ -497,7 +498,7 @@ const texte = it
     ];
     const O = Object.fromEntries(OBJ.map((o) => [o.id, o]));
     // Dauer der Tätigkeiten in Sekunden (auf Wunsch doppelt so lang wie anfangs, damit weniger los ist)
-    const DAUER = { toilette: 6, wandelschlaf: 70, disco: 999, aufraeumen: 8, maschine: 3, tee: 6, einraeumen: 5, fahrrad: 14, eis: 6, spieluhr: 10, gymnastik: 14, umziehen: 6, baden: 24, rasieren: 8, drucken: 8, globus: 6, backen: 20, kaffeemaschine: 6, fische: 6, sessellesen: 22, puzzle: 18, eisenbahn: 16, truhe: 10, pferd: 8, giessen: 8, saugen: 18, waesche: 5, abwaschen: 12, zaehne: 8, brummi: 5, gast: 999, auspacken: 4, nachlegen: 3, milch: 4, vollmond: 6, pruefen: 4, akkupruefen: 3, besuch: 999, kaffee: 999, fuettern: 2, streicheln: 8, schlafen: 80, musik: 16, basteln: 18, sterne: 16, ausruhen: 16, duschen: 12, waschen: 6, arbeiten: 20, lesen: 16, naschen: 3, kochen: 14, essen: 12, zeitung: 14, fernsehen: 20, feuer: 3, tuer: 5, brief: 3 };
+    const DAUER = { show: 50, toilette: 6, wandelschlaf: 70, disco: 999, aufraeumen: 8, maschine: 3, tee: 6, einraeumen: 5, fahrrad: 14, eis: 6, spieluhr: 10, gymnastik: 14, umziehen: 6, baden: 24, rasieren: 8, drucken: 8, globus: 6, backen: 20, kaffeemaschine: 6, fische: 6, sessellesen: 22, puzzle: 18, eisenbahn: 16, truhe: 10, pferd: 8, giessen: 8, saugen: 18, waesche: 5, abwaschen: 12, zaehne: 8, brummi: 5, gast: 999, auspacken: 4, nachlegen: 3, milch: 4, vollmond: 6, pruefen: 4, akkupruefen: 3, besuch: 999, kaffee: 999, fuettern: 2, streicheln: 8, schlafen: 80, musik: 16, basteln: 18, sterne: 16, ausruhen: 16, duschen: 12, waschen: 6, arbeiten: 20, lesen: 16, naschen: 3, kochen: 14, essen: 12, zeitung: 14, fernsehen: 20, feuer: 3, tuer: 5, brief: 3 };
     const WIRKUNG = {
       schlafen: (n) => { n.energy = 100; }, musik: (n) => { n.fun = Math.min(100, n.fun + 30); },
       basteln: (n) => { n.fun = Math.min(100, n.fun + 35); }, sterne: (n) => { n.fun = Math.min(100, n.fun + 30); },
@@ -507,7 +508,7 @@ const texte = it
       kochen: () => {}, essen: (n) => { n.hunger = 100; }, zeitung: (n) => { n.fun = Math.min(100, n.fun + 15); },
       fernsehen: (n) => { n.fun = Math.min(100, n.fun + 35); n.energy = Math.min(100, n.energy + 5); }, feuer: () => {}, tuer: () => {}, brief: () => {},
       fuettern: () => {}, streicheln: (n) => { n.fun = Math.min(100, n.fun + 20); },
-      toilette: () => {}, wandelschlaf: (n) => { n.energy = Math.min(100, n.energy + 40); }, disco: (n) => { n.fun = Math.min(100, n.fun + 40); }, aufraeumen: () => {}, maschine: () => {}, tee: (n) => { n.fun = Math.min(100, n.fun + 5); }, einraeumen: (n) => { n.fun = Math.min(100, n.fun + 5); }, fahrrad: (n) => { n.fun = Math.min(100, n.fun + 25); },
+      show: (n) => { n.fun = Math.min(100, n.fun + 40); }, toilette: () => {}, wandelschlaf: (n) => { n.energy = Math.min(100, n.energy + 40); }, disco: (n) => { n.fun = Math.min(100, n.fun + 40); }, aufraeumen: () => {}, maschine: () => {}, tee: (n) => { n.fun = Math.min(100, n.fun + 5); }, einraeumen: (n) => { n.fun = Math.min(100, n.fun + 5); }, fahrrad: (n) => { n.fun = Math.min(100, n.fun + 25); },
       eis: (n) => { n.hunger = Math.min(100, n.hunger + 20); n.fun = Math.min(100, n.fun + 10); }, spieluhr: (n) => { n.fun = Math.min(100, n.fun + 20); }, gymnastik: (n) => { n.fun = Math.min(100, n.fun + 15); n.hygiene = Math.max(0, n.hygiene - 10); },
       umziehen: (n) => { n.hygiene = Math.min(100, n.hygiene + 15); }, baden: (n) => { n.hygiene = 100; n.energy = Math.min(100, n.energy + 15); }, rasieren: (n) => { n.hygiene = Math.min(100, n.hygiene + 25); },
       drucken: (n) => { n.fun = Math.min(100, n.fun + 15); }, globus: (n) => { n.fun = Math.min(100, n.fun + 15); }, backen: () => {}, kaffeemaschine: (n) => { n.energy = Math.min(100, n.energy + 20); },
@@ -524,13 +525,13 @@ const texte = it
       ausruhen: 'ruht sich aus.', duschen: 'geht duschen.', waschen: 'wäscht sich die Hände.', arbeiten: 'setzt sich an den Computer.',
       lesen: 'nimmt ein Buch aus dem Regal.', naschen: 'holt sich etwas aus dem Kühlschrank.', kochen: 'kocht etwas.', essen: 'isst.',
       zeitung: 'liest die Dorfzeitung.', fernsehen: 'schaut fern.', feuer: 'macht Feuer im Kamin.', tuer: 'geht zur Tür.', brief: 'holt einen Brief.',
-      fuettern: 'füllt den Katzennapf.', streicheln: 'streichelt Minka.', besuch: 'öffnet die Tür.', kaffee: 'trinkt Kaffee mit dem Nachbarn.', pruefen: 'schaut nach der Wärmepumpe.', akkupruefen: 'schaut auf den Stromspeicher.', milch: 'holt sich verschlafen ein Glas Milch.', gast: 'zeigt dem Heizungsbauer die Wärmepumpen.', giessen: 'gießt die Blumen.', eisenbahn: 'lässt die Modelleisenbahn fahren.', fische: 'füttert die Fische im Aquarium.', spieluhr: 'zieht die Spieluhr auf.', eis: 'holt sich ein Eis aus der Gefriertruhe.', tee: 'kocht sich einen Kräutertee.', maschine: 'macht sich an der Wettermaschine zu schaffen.', disco: 'tanzt in der Kellerdisco.', wandelschlaf: 'schläft woanders weiter.', toilette: 'geht aufs Klo.', aufraeumen: 'räumt das Durcheinander auf.', einraeumen: 'räumt die Einkäufe in den Kühlschrank.', fahrrad: 'repariert sein Fahrrad.', gymnastik: 'macht Morgengymnastik.', umziehen: 'zieht ein frisches Hemd an.', baden: 'nimmt ein Schaumbad.', rasieren: 'rasiert sich.', drucken: 'druckt Fotos aus.', globus: 'dreht am Globus.', backen: 'backt einen Kuchen.', kaffeemaschine: 'macht sich einen Kaffee.', sessellesen: 'liest im Ohrensessel.', puzzle: 'puzzelt am Couchtisch.', truhe: 'stöbert in der alten Truhe.', pferd: 'schubst das alte Schaukelpferd an.', saugen: 'saugt Staub im Wohnzimmer.', waesche: 'stellt die Waschmaschine an.', abwaschen: 'spült das Geschirr ab.', zaehne: 'putzt sich die Zähne.', brummi: 'begrüßt Brummi.', auspacken: 'packt das Paket aus.', nachlegen: 'legt Holz im Kamin nach.', vollmond: 'schaut verschlafen aus dem Fenster.',
+      fuettern: 'füllt den Katzennapf.', streicheln: 'streichelt Minka.', besuch: 'öffnet die Tür.', kaffee: 'trinkt Kaffee mit dem Nachbarn.', pruefen: 'schaut nach der Wärmepumpe.', akkupruefen: 'schaut auf den Stromspeicher.', milch: 'holt sich verschlafen ein Glas Milch.', gast: 'zeigt dem Heizungsbauer die Wärmepumpen.', giessen: 'gießt die Blumen.', eisenbahn: 'lässt die Modelleisenbahn fahren.', fische: 'füttert die Fische im Aquarium.', spieluhr: 'zieht die Spieluhr auf.', eis: 'holt sich ein Eis aus der Gefriertruhe.', tee: 'kocht sich einen Kräutertee.', maschine: 'macht sich an der Wettermaschine zu schaffen.', disco: 'tanzt in der Kellerdisco.', wandelschlaf: 'schläft woanders weiter.', toilette: 'geht aufs Klo.', show: 'startet eine Drohnen-Lichtshow.', aufraeumen: 'räumt das Durcheinander auf.', einraeumen: 'räumt die Einkäufe in den Kühlschrank.', fahrrad: 'repariert sein Fahrrad.', gymnastik: 'macht Morgengymnastik.', umziehen: 'zieht ein frisches Hemd an.', baden: 'nimmt ein Schaumbad.', rasieren: 'rasiert sich.', drucken: 'druckt Fotos aus.', globus: 'dreht am Globus.', backen: 'backt einen Kuchen.', kaffeemaschine: 'macht sich einen Kaffee.', sessellesen: 'liest im Ohrensessel.', puzzle: 'puzzelt am Couchtisch.', truhe: 'stöbert in der alten Truhe.', pferd: 'schubst das alte Schaukelpferd an.', saugen: 'saugt Staub im Wohnzimmer.', waesche: 'stellt die Waschmaschine an.', abwaschen: 'spült das Geschirr ab.', zaehne: 'putzt sich die Zähne.', brummi: 'begrüßt Brummi.', auspacken: 'packt das Paket aus.', nachlegen: 'legt Holz im Kamin nach.', vollmond: 'schaut verschlafen aus dem Fenster.',
     } : {
       schlafen: 'goes to bed.', musik: 'puts on a record.', basteln: 'tinkers with a little drone.', sterne: 'looks through the telescope.',
       ausruhen: 'has a rest.', duschen: 'takes a shower.', waschen: 'washes his hands.', arbeiten: 'sits down at the computer.',
       lesen: 'takes a book from the shelf.', naschen: 'grabs a snack from the fridge.', kochen: 'cooks something.', essen: 'eats.',
       zeitung: 'reads the village paper.', fernsehen: 'watches TV.', feuer: 'lights the fireplace.', tuer: 'goes to the door.', brief: 'fetches a letter.',
-      fuettern: "fills the cat's bowl.", streicheln: 'strokes Minka.', besuch: 'opens the door.', kaffee: 'has coffee with the neighbour.', pruefen: 'checks the heat pump.', akkupruefen: 'checks the battery.', milch: 'sleepily fetches a glass of milk.', gast: 'shows the heating engineer the heat pumps.', giessen: 'waters the plants.', eisenbahn: 'runs the model railway.', fische: 'feeds the fish in the aquarium.', spieluhr: 'winds up the music box.', eis: 'gets an ice cream from the freezer.', tee: 'makes himself some herbal tea.', maschine: 'fiddles with the weather machine.', disco: 'dances in the cellar disco.', wandelschlaf: 'carries on sleeping somewhere else.', toilette: 'goes to the loo.', aufraeumen: 'tidies up the mess.', einraeumen: 'puts the shopping in the fridge.', fahrrad: 'fixes his bicycle.', gymnastik: 'does his morning exercises.', umziehen: 'puts on a fresh shirt.', baden: 'takes a bubble bath.', rasieren: 'has a shave.', drucken: 'prints some photos.', globus: 'spins the globe.', backen: 'bakes a cake.', kaffeemaschine: 'makes himself a coffee.', sessellesen: 'reads in the armchair.', puzzle: 'does a jigsaw at the coffee table.', truhe: 'rummages in the old chest.', pferd: 'gives the old rocking horse a push.', saugen: 'vacuums the living room.', waesche: 'starts the washing machine.', abwaschen: 'does the washing-up.', zaehne: 'brushes his teeth.', brummi: 'greets Brummi.', auspacken: 'unpacks the parcel.', nachlegen: 'puts more wood on the fire.', vollmond: 'sleepily looks out of the window.',
+      fuettern: "fills the cat's bowl.", streicheln: 'strokes Minka.', besuch: 'opens the door.', kaffee: 'has coffee with the neighbour.', pruefen: 'checks the heat pump.', akkupruefen: 'checks the battery.', milch: 'sleepily fetches a glass of milk.', gast: 'shows the heating engineer the heat pumps.', giessen: 'waters the plants.', eisenbahn: 'runs the model railway.', fische: 'feeds the fish in the aquarium.', spieluhr: 'winds up the music box.', eis: 'gets an ice cream from the freezer.', tee: 'makes himself some herbal tea.', maschine: 'fiddles with the weather machine.', disco: 'dances in the cellar disco.', wandelschlaf: 'carries on sleeping somewhere else.', toilette: 'goes to the loo.', show: 'starts a drone light show.', aufraeumen: 'tidies up the mess.', einraeumen: 'puts the shopping in the fridge.', fahrrad: 'fixes his bicycle.', gymnastik: 'does his morning exercises.', umziehen: 'puts on a fresh shirt.', baden: 'takes a bubble bath.', rasieren: 'has a shave.', drucken: 'prints some photos.', globus: 'spins the globe.', backen: 'bakes a cake.', kaffeemaschine: 'makes himself a coffee.', sessellesen: 'reads in the armchair.', puzzle: 'does a jigsaw at the coffee table.', truhe: 'rummages in the old chest.', pferd: 'gives the old rocking horse a push.', saugen: 'vacuums the living room.', waesche: 'starts the washing machine.', abwaschen: 'does the washing-up.', zaehne: 'brushes his teeth.', brummi: 'greets Brummi.', auspacken: 'unpacks the parcel.', nachlegen: 'puts more wood on the fire.', vollmond: 'sleepily looks out of the window.',
     };    if (IT) for (const k in TUN) TUN[k] = itTxt(TUN[k]);
 
 
@@ -796,6 +797,12 @@ const texte = it
         backen: [['Zeit für einen Kuchen!', 'Ich backe einen Rührkuchen.'], ['Time for a cake!', "I'm baking a sponge cake."]],
         kaffeemaschine: [['Erst mal einen Kaffee.', 'Ohne Kaffee geht nichts.'], ['Coffee first.', 'Nothing works without coffee.']] }[z.tun];
       if (zs) sag(zufall(zs[DE ? 0 : 1]), 3);
+      if (z.tun === 'show') {
+        welt.show = { t0: welt.t }; man.zeit = showDauer(); man.dir = 1;
+        sag(tr('Achtung … drei, zwei, eins – Start!', 'Ready … three, two, one – lift-off!'), 3);
+        log(tr('Vom Drohnentisch auf dem Dachboden starten die Drohnen durchs Rundfenster.', 'The drones take off from the drone workbench in the attic, out through the round window.'));
+        if (!katze.sprung && !katze.klettern) { katze.tun = null; katzeRunter(); katze.ziel = { f: 3, x: 150, h: 0, tun: 'sitzen' }; }
+      }
       if (z.tun === 'maschine') sag(welt.chaos && !welt.chaos.ende ? tr('Wo ist der Aus-Knopf … DA!', 'Where is the off switch … THERE!') : tr('Die Wettermaschine. Bloß nicht anfassen!', 'The weather machine. Better not touch it!'), 2.5);
       if (z.tun === 'tee') sag(zufall(DE ? ['Ein heißer Tee hilft.', 'Kamille mit Honig, das tut gut.'] : ['A hot tea helps.', 'Camomile with honey, just the thing.']), 3);
       if (z.tun === 'fahrrad') sag(zufall(DE ? ['Die Kette braucht etwas Öl.', 'Der Reifen hat zu wenig Luft.'] : ['The chain needs some oil.', 'The tyre needs a bit more air.']), 3);
@@ -836,6 +843,7 @@ const texte = it
       if (t === 'essen') { welt.teller = false; welt.gericht = null; welt.geschirr = true; }
       if (t === 'abwaschen') welt.geschirr = false;
       if (t === 'eisenbahn') welt.zugNachlauf = 10;
+      if (t === 'show') { welt.show = null; sag(tr('Was für eine Show!', 'What a show!'), 3); log(tr('Die Drohnen landen wieder auf dem Drohnentisch.', 'The drones land back on the drone workbench.')); }
       if (t === 'toilette') { welt.spuelen = 2; if (ton.an()) ton.spuelung(); man.folgeBett = schlafenszeit(); geheZu(O.waschbecken, 'waschen'); return; } // spülen, dann Hände waschen
       if (t === 'waschen' && man.folgeBett) { man.folgeBett = false; if (schlafenszeit()) { geheZu(O.bett); return; } }
       if (t === 'wandelschlaf') {
@@ -911,7 +919,7 @@ const texte = it
       if (ton.an()) {
         if (man.laeuft && Math.floor(man.schritt) !== man.tonSchritt) { man.tonSchritt = Math.floor(man.schritt); ton.schritt(); }
         if (welt.feuer && Math.random() < dt * 5) ton.knistern();
-        if (man.taetigkeit === 'musik') ton.musik(welt.musik); else if (welt.disco) ton.musik('disco');
+        if (man.taetigkeit === 'musik') ton.musik(welt.musik); else if (welt.disco) ton.musik('disco'); else if (welt.show) ton.musik('walzer');
       }
       if (welt.tuerAuf > 0) welt.tuerAuf -= dt;
       if (welt.kuehlAuf > 0) welt.kuehlAuf -= dt;
@@ -1119,7 +1127,7 @@ const texte = it
       if (man.alarm && man.alarm.t0 !== undefined && spielzeit - man.alarm.t0 < 3) return 'schreck';
       if (redet(blase)) return 'offen';
       const t = man.taetigkeit, n = man.n;
-      if (['streicheln', 'brummi', 'essen', 'musik', 'kaffee', 'fernsehen', 'basteln', 'auspacken', 'sterne', 'gast', 'eisenbahn', 'truhe', 'pferd', 'fische', 'puzzle', 'disco', 'eis', 'spieluhr', 'globus', 'kaffeemaschine', 'backen', 'drucken', 'gymnastik'].includes(t)) return 'froh';
+      if (['streicheln', 'brummi', 'essen', 'musik', 'kaffee', 'fernsehen', 'basteln', 'auspacken', 'sterne', 'gast', 'eisenbahn', 'truhe', 'pferd', 'fische', 'puzzle', 'show', 'disco', 'eis', 'spieluhr', 'globus', 'kaffeemaschine', 'backen', 'drucken', 'gymnastik'].includes(t)) return 'froh';
       if (t === 'sessellesen' && man.zeit < 9) return 'zu'; // nickt im Sessel ein
       if ((t === 'toilette' || man.folgeBett) && schlafenszeit()) return 'muede';
       if (welt.krank > 0.3) return 'muede';
@@ -1277,7 +1285,7 @@ const texte = it
       else if (tanzt) { hopp = Math.floor(welt.t * 4) % 2; dir = Math.floor(welt.t * 2) % 2 ? 1 : -1; arme = hopp === 1; dx = Math.floor(welt.t * 2) % 2 ? 1.5 : -1.5; }
       if (t === 'gymnastik' && !man.laeuft) { arme = Math.floor(welt.t * 2.5) % 2 === 0; hopp = arme ? 1 : 0; } // Hampelmann
       const geht = man.laeuft || schrittBein, schaukel = t === 'ausruhen' && man.tut === O.schaukel ? Math.round(Math.sin(welt.t * 3)) : 0;
-      const haende = t === 'toilette' && !schlafenszeit() ? 'vorn' : t === 'maschine' ? 'hoch' : man.schlafwandel && man.laeuft ? 'vorn' : ['aufraeumen', 'tee', 'fahrrad', 'einraeumen', 'eis', 'backen', 'kaffeemaschine', 'drucken', 'globus', 'umziehen', 'spieluhr', 'sessellesen', 'puzzle', 'fische', 'lesen', 'zeitung', 'lesebrief', 'arbeiten', 'abwaschen', 'giessen', 'naschen', 'milch', 'basteln', 'kochen', 'saugen', 'truhe', 'eisenbahn', 'pferd'].includes(t) ? 'vorn' : arme ? 'hoch' : 'normal';
+      const haende = t === 'show' ? 'vorn' : t === 'toilette' && !schlafenszeit() ? 'vorn' : t === 'maschine' ? 'hoch' : man.schlafwandel && man.laeuft ? 'vorn' : ['aufraeumen', 'tee', 'fahrrad', 'einraeumen', 'eis', 'backen', 'kaffeemaschine', 'drucken', 'globus', 'umziehen', 'spieluhr', 'sessellesen', 'puzzle', 'fische', 'lesen', 'zeitung', 'lesebrief', 'arbeiten', 'abwaschen', 'giessen', 'naschen', 'milch', 'basteln', 'kochen', 'saugen', 'truhe', 'eisenbahn', 'pferd'].includes(t) ? 'vorn' : arme ? 'hoch' : 'normal';
       figur(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, { pose: sitzt ? 'sitz' : geht ? 'geh' : 'steh', schritt: Math.floor(man.schritt) % 2, arme: haende, mimik: mannMimik(), f: farben });
       einsatzKleidung(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, sitzt);
       if (welt.krank > 0.15) { // rote Nase und Schal
@@ -1291,6 +1299,7 @@ const texte = it
       if (t === 'toilette' && !schlafenszeit() && !man.laeuft) R(hx, hy - 3, 4, 5, C.weiss);
       if (t === 'lesen' || t === 'zeitung' || t === 'lesebrief' || t === 'sessellesen') R(hx, hy - 3, 4, 5, t === 'lesen' ? C.blau : C.weiss);
       if (t === 'naschen') R(hx, hy - 1, 3, 3, C.orange);
+      if (t === 'show') { R(hx, hy - 1.75, 1.25, 2.25, '#2A2A30'); R(hx + 0.5, hy - 3, 0.25, 1.25, '#8A8A92'); R(hx + 0.25, hy - 1.25, 0.5, 0.5, Math.floor(welt.t * 4) % 2 ? '#5AE86A' : '#2A5A2A'); } // Fernbedienung
       if (man.tueten) { R(hx - 0.5, hy - 0.5, 2.75, 3.25, '#C8A878'); R(hx - 0.5, hy - 0.5, 2.75, 0.25, '#A88858'); R(hx - 0.25, hy - 1.25, 0.25, 0.75, '#8A6A4A'); R(hx + 1.75, hy - 1.25, 0.25, 0.75, '#8A6A4A'); R(hx + 0.25, hy - 1.5, 0.75, 1, '#5AAA4A'); R(hx + 1.25, hy - 1, 0.75, 0.5, '#E8C040'); }
       if (t === 'tee' && man.zeit < 2.5) { R(hx, hy - 1.5, 2, 1.5, '#F8F0E0'); R(hx + 0.25, hy - 1.5, 1.5, 0.25, '#C8902A'); }
       if (t === 'eis' && man.zeit < 3) { poly([[hx, hy - 1], [hx + 1.5, hy - 1], [hx + 0.75, hy + 1.5]], '#D8A050'); b.fillStyle = '#F8A8C0'; b.beginPath(); b.arc(hx + 0.75, hy - 1.5, 1, 0, Math.PI * 2); b.fill(); R(hx + 0.25, hy - 2.25, 0.5, 0.25, '#FFFFFF'); }
@@ -2860,6 +2869,7 @@ const texte = it
         if (welt.feuer && nacht) { b.fillStyle = 'rgba(255,140,40,0.18)'; b.fillRect(240, 160, 50, 48); }
       }
       traumZeichnen(); // Traumblase hell über der nächtlichen Abdunklung
+      showZeichnen(); // Lichtshow leuchtet auch nachts hell
       if (welt.blitz > 0) { b.fillStyle = 'rgba(255,255,255,0.18)'; b.fillRect(0, 0, W, H); }
       if (welt.fotoBlitz > 0) { b.fillStyle = `rgba(255,255,255,${Math.min(0.85, welt.fotoBlitz * 2)})`; b.fillRect(0, 0, W, H); }
       if (welt.feuerwehr && welt.t - welt.feuerwehr.t0 > 0 && welt.t - welt.feuerwehr.t0 < 28 && Math.floor(welt.t * 6) % 2) { b.fillStyle = 'rgba(60,100,255,0.08)'; b.fillRect(0, 0, W, H); } // Blaulicht-Schein
@@ -2971,6 +2981,7 @@ const texte = it
     document.querySelectorAll('[data-aktion]').forEach((k) => k.addEventListener('click', () => {
       const a = k.dataset.aktion;
       if (a === 'chaos') chaosStarten();
+      else if (a === 'show') showStarten();
       else if (a === 'konfetti') konfettiScharfMachen();
       else if (a === 'schwerkraft') schwerkraftAus();
       else if (a === 'disco') { if (welt.disco) discoAus(false); else discoAn(); }
@@ -3628,6 +3639,64 @@ const texte = it
       b.save(); b.globalAlpha = a; R(kx - 0.15, 218, 0.3, 2, '#8A8A92'); b.fillStyle = '#B8B8C8'; b.beginPath(); b.arc(kx, ky, 2.2, 0, Math.PI * 2); b.fill();
       for (let i = 0; i < 9; i++) R(kx - 1.6 + (i % 3) * 1.1, ky - 1.6 + Math.floor(i / 3) * 1.1, 0.6, 0.6, Math.floor(t * 8 + i) % 3 ? '#FFFFFF' : '#8A8AFF');
       b.restore();
+    }
+    // ---------------------------------------------------------------- Drohnen-Lichtshow (Knopf): startet vom Drohnentisch (Werkbank) auf dem Dachboden
+    // 180 Leuchtdrohnen fliegen durchs Rundfenster und formen am Himmel Herz, Katze, Feuerwehrhelm, Haus, Stern und „STOCKHAUSEN“.
+    welt.show = null;
+    const SHOW_N = 180, SHOW_START = 4, SHOW_BILD = 6.5, SHOW_FORM = ['herz', 'katze', 'helm', 'haus', 'stern', 'text'];
+    const SHOW_FARBE = {
+      herz: () => '#FF4A6A', katze: () => '#FFA040', helm: (i) => (i % 3 ? '#FF3A3A' : '#FFFFFF'), haus: () => '#FFE070',
+      stern: (i, t) => (Math.floor(t * 6 + i) % 5 ? '#FFD84A' : '#FFFFFF'), text: (i, t) => (Math.floor(t * 4 + i) % 7 ? '#F2D27A' : '#FFFFFF'),
+    };
+    const showCache = {};
+    const showDauer = () => SHOW_START + SHOW_FORM.length * SHOW_BILD + 5;
+    function showPunkte(art) { // Form auf einer kleinen Leinwand zeichnen und SHOW_N gleichmäßig verteilte Punkte daraus wählen
+      if (showCache[art]) return showCache[art];
+      const c = document.createElement('canvas'); c.width = 160; c.height = 48; const g2 = c.getContext('2d');
+      g2.strokeStyle = g2.fillStyle = '#fff'; g2.lineWidth = 2.5; g2.lineJoin = 'round';
+      const linie = (pts, zu) => { g2.beginPath(); pts.forEach(([x, y], k) => (k ? g2.lineTo(x, y) : g2.moveTo(x, y))); if (zu) g2.closePath(); g2.stroke(); };
+      if (art === 'herz') { const pts = []; for (let a = 0; a <= Math.PI * 2; a += 0.05) pts.push([80 + 16 * Math.sin(a) ** 3 * 1.25, 21 - (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * 1.25]); linie(pts, true); }
+      else if (art === 'katze') {
+        g2.beginPath(); g2.arc(80, 28, 13, 0, Math.PI * 2); g2.stroke(); linie([[69, 20], [67, 6], [77, 16]]); linie([[91, 20], [93, 6], [83, 16]]);
+        g2.beginPath(); g2.arc(75, 26, 2, 0, Math.PI * 2); g2.arc(85, 26, 2, 0, Math.PI * 2); g2.fill(); g2.lineWidth = 1.5; linie([[86, 32], [100, 30]]); linie([[86, 34], [100, 36]]); linie([[74, 32], [60, 30]]); linie([[74, 34], [60, 36]]);
+      } else if (art === 'helm') { g2.beginPath(); g2.arc(80, 32, 16, Math.PI, 0); g2.stroke(); linie([[56, 33], [106, 33]]); linie([[80, 16], [80, 33]]); linie([[66, 36], [94, 36]]); }
+      else if (art === 'haus') { g2.strokeRect(64, 20, 32, 22); linie([[60, 22], [80, 5], [100, 22]]); g2.strokeRect(76, 30, 8, 12); g2.strokeRect(68, 25, 5, 5); g2.strokeRect(87, 25, 5, 5); }
+      else if (art === 'stern') { const pts = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r0 = k % 2 ? 8 : 21; pts.push([80 + Math.cos(a) * r0, 25 + Math.sin(a) * r0]); } linie(pts, true); }
+      else { g2.font = 'bold 15px system-ui, sans-serif'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('STOCKHAUSEN', 80, 25); }
+      const d = g2.getImageData(0, 0, 160, 48).data, px = [];
+      for (let y = 0; y < 48; y++) for (let x = 0; x < 160; x++) if (d[(y * 160 + x) * 4 + 3] > 128) px.push([x, y]);
+      const gew = [px[0]], abst = px.map((p) => (p[0] - px[0][0]) ** 2 + (p[1] - px[0][1]) ** 2); // am weitesten entfernte Punkte nacheinander
+      while (gew.length < SHOW_N && px.length) { let best = 0; for (let k = 1; k < px.length; k++) if (abst[k] > abst[best]) best = k; const q = px[best]; gew.push(q); for (let k = 0; k < px.length; k++) abst[k] = Math.min(abst[k], (px[k][0] - q[0]) ** 2 + (px[k][1] - q[1]) ** 2); }
+      gew.sort((p, q) => p[0] - q[0]);
+      return (showCache[art] = gew.map(([x, y]) => [160 + (x - 80) * 1.2, 22 + (y - 24) * 0.85]));
+    }
+    function showStarten() {
+      if (welt.show || man.taetigkeit === 'show' || (man.ziel && man.ziel.tun === 'show')) { log(tr('Die Lichtshow läuft doch schon!', 'The light show is already running!')); return; }
+      if (man.alarm) { log(tr('Herr Hausmann ist gerade unterwegs.', 'Mr Hausmann is out right now.')); return; }
+      if (!aufwecken(tr('Hm? Eine Lichtshow? Gern!', 'Hm? A light show? Sure!'))) sag(tr('Zeit für eine Drohnen-Lichtshow!', 'Time for a drone light show!'), 3);
+      man.tut = null; man.taetigkeit = null; man.folge = null; man.warte = 0;
+      man.ziel = { f: 3, x: O.werkbank.sx, o: O.werkbank, tun: 'show' };
+    }
+    function showZeichnen() {
+      const s = welt.show; if (!s) return;
+      const t = welt.t - s.t0, K = SHOW_FORM.length, TF = SHOW_START + K * SHOW_BILD;
+      if (t > showDauer()) { welt.show = null; return; }
+      if (!s.hallo && t > SHOW_START + (K - 1) * SHOW_BILD + 1.5) { s.hallo = true; if (man.taetigkeit === 'show') sag(tr('Hallo Stockhausen!', 'Hello Stockhausen!'), 3); }
+      const A = [123, 72], Fe = [160, 46], gl = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)), zw = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+      for (let i = 0; i < SHOW_N; i++) {
+        const ti = t - i * 0.01; if (ti < 0) continue;
+        let pos, farbe;
+        if (t < SHOW_START) { const F0 = showPunkte(SHOW_FORM[0])[i]; pos = ti < 0.7 ? zw(A, Fe, gl(ti / 0.7)) : zw(Fe, F0, gl((ti - 0.7) / 1.6)); farbe = SHOW_FARBE[SHOW_FORM[0]](i, t); }
+        else if (t < TF) {
+          const k = Math.floor((t - SHOW_START) / SHOW_BILD), u = t - SHOW_START - k * SHOW_BILD, Fk = showPunkte(SHOW_FORM[k])[i], Fv = k > 0 ? showPunkte(SHOW_FORM[k - 1])[i] : Fk;
+          pos = zw(Fv, Fk, gl(u / 1.3)); pos = [pos[0] + Math.sin(t * 2 + i) * 0.15, pos[1] + Math.cos(t * 1.7 + i) * 0.15]; farbe = SHOW_FARBE[SHOW_FORM[k]](i, t);
+        } else {
+          const L = showPunkte(SHOW_FORM[K - 1])[i], w = i * 2.399, u = t - TF;
+          if (u < 2.5) { pos = [L[0] + Math.cos(w) * u * 16, L[1] + Math.sin(w) * u * 10 - u * 2]; farbe = KONFETTI[i % 6]; } // Finale: auseinanderstieben
+          else { const B = [L[0] + Math.cos(w) * 40, L[1] + Math.sin(w) * 25 - 5], v = u - 2.5 - i * 0.008; if (v > 2) continue; pos = v < 1.2 ? zw(B, Fe, gl(v / 1.2)) : zw(Fe, A, gl((v - 1.2) / 0.8)); farbe = '#FFFFFF'; }
+        }
+        b.globalAlpha = 0.28; R(pos[0] - 1.1, pos[1] - 1.1, 2.2, 2.2, farbe); b.globalAlpha = 1; R(pos[0] - 0.4, pos[1] - 0.4, 0.8, 0.8, farbe); R(pos[0] - 0.15, pos[1] - 0.15, 0.3, 0.3, '#FFFFFF');
+      }
     }
     // ---------------------------------------------------------------- Wetterchaos: Knopf „Nicht drücken!“ startet die Wettermaschine im Keller
     const mischen = (liste) => liste.map((v) => [Math.random(), v]).sort((a, c) => a[0] - c[0]).map((p) => p[1]);
