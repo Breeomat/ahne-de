@@ -687,8 +687,10 @@ const texte = de
 
     // ---------------------------------------------------------------- Entscheidungen
     const zufall = (l) => l[Math.floor(Math.random() * l.length)];
+    const vorStunden = (h0) => h0 == null ? 99 : ((stunde() - h0) % 24 + 24) % 24; // Spielstunden seit h0 (auch über Mitternacht)
     function waehle() {
       const n = man.n, tz = tageszeit();
+      const ohneZeitung = (liste) => vorStunden(welt.zeitungStunde) < 3 ? liste.filter((o) => o !== O.tisch) : liste;
       if ((schlafenszeit() && n.energy < 70) || n.energy < 15) return O.bett;
       if (welt.krank > 0.2) { const rr = Math.random(); if (rr < 0.3) return O.bett; if (rr < 0.55) return { o: O.herd, tun: 'tee' }; if (rr < 0.75) return O.sofa; }
       const k = Object.entries(n).sort((a, b) => a[1] - b[1])[0];
@@ -696,12 +698,12 @@ const texte = de
         if (k[0] === 'hunger') { const rr = Math.random(); return rr < 0.45 ? O.herd : rr < 0.6 ? O.ofen : rr < (WETTER.temp !== null && WETTER.temp >= 20 ? 0.8 : 0.68) ? O.gefrier : O.kuehl; }
         if (k[0] === 'energy') return zufall([O.sofa, O.schaukel, ...(tz === 'nacht' || tz === 'abend' ? [] : [O.kaffeemaschine])]);
         if (k[0] === 'hygiene') { const rr = Math.random(); return rr < 0.4 ? O.wanne : rr < 0.7 ? { o: O.wanne, tun: 'baden' } : rr < 0.85 ? O.spiegel : O.waschbecken; }
-        return zufall(tz === 'nacht' || tz === 'abend' ? [O.teleskop, O.tv, O.stereo, O.regal, O.eisenbahn, O.truhe, O.sessel, O.couchtisch, O.kommode, O.globus] : [O.tv, O.stereo, O.werkbank, O.regal, O.tisch, O.eisenbahn, O.truhe, O.pferd, O.aquarium, O.sessel, O.couchtisch, O.kommode, O.globus, O.drucker]);
+        return zufall(tz === 'nacht' || tz === 'abend' ? [O.teleskop, O.tv, O.stereo, O.regal, O.eisenbahn, O.truhe, O.sessel, O.couchtisch, O.kommode, O.globus] : ohneZeitung([O.tv, O.stereo, O.werkbank, O.regal, O.tisch, O.eisenbahn, O.truhe, O.pferd, O.aquarium, O.sessel, O.couchtisch, O.kommode, O.globus, O.drucker]));
       }
-      if (welt.teller) return O.tisch;
+      if (welt.teller) return { o: O.tisch, tun: 'essen' }; // gedeckter Tisch: essen (nicht die Tisch-Tätigkeit „Zeitung“)
       if (welt.geschirr && Math.random() < 0.45) return O.spuele;
       if (!welt.feuer && !schlafenszeit() && (tageszeit() !== 'tag' || (WETTER.temp !== null && WETTER.temp < 6)) && Math.random() < 0.25) return O.kamin;
-      if (Math.random() < 0.4) return zufall([O.schreibtisch, O.werkbank, O.regal, O.tisch, O.stereo, O.wp1, O.wp2, O.akku, O.pflanze, O.sauger, O.schrank, O.kaffeemaschine, O.fahrrad, ...(welt.waschLauf > 0 || welt.waescheLeine > 0 ? [] : [O.waschm])]);
+      if (Math.random() < 0.4) return zufall(ohneZeitung([O.schreibtisch, O.werkbank, O.regal, O.tisch, O.stereo, O.wp1, O.wp2, O.akku, O.pflanze, O.sauger, O.schrank, O.kaffeemaschine, O.fahrrad, ...(welt.waschLauf > 0 || welt.waescheLeine > 0 ? [] : [O.waschm])]));
       return null;
     }
     function geheZu(o, tun = o.act) {
@@ -772,6 +774,7 @@ const texte = de
       if (z.tun === 'brummi') { man.dir = Math.sign((welt.brummi ? welt.brummi.x : 117) - man.x) || 1; sag(tr('Hallo Brummi! Klar, lad dich ruhig auf.', 'Hi Brummi! Sure, go ahead and charge.'), 4); }
       if (z.tun === 'pruefen') sag(wpSatz(z.o.id === 'wp1' ? 'Master' : 'Slave', z.o.id === 'wp1' ? 1 : 2), 6);
       if (z.tun === 'akkupruefen') sag(akkuSatz(), 5);
+      if (z.tun === 'zeitung') { welt.zeitungStunde = stunde(); }
       if (z.tun === 'zeitung') { const t = neu(() => zufall(DE ? ['Mal sehen, was es Neues gibt.', 'Die Zeitung lese ich am liebsten in Ruhe.', 'Interessant, interessant …'] : ["Let's see what's new.", 'I like reading the paper in peace.', 'Interesting, interesting …'])); if (t) sag(t); }
       if (z.tun === 'fuettern') { welt.napf = 10; sag(tr(`Hier, ${KNAME}, dein Futter!`, `Here you go, ${KNAME}!`)); }
       if (z.tun === 'streicheln') {
@@ -3331,7 +3334,7 @@ const texte = de
       welt.naechsteNacht = welt.t + 70 + Math.random() * 60;
       const schlaeft = man.taetigkeit === 'schlafen', m = mondJetzt(), vollmond = m.elong > 160;
       const moeglich = ['igel', 'motte'];
-      if (schlaeft && schlafenszeit()) moeglich.push('milch');
+      if (schlaeft && schlafenszeit() && vorStunden(welt.milchStunde) > 9) moeglich.push('milch'); // höchstens einmal pro Nacht
       if (schlaeft && schlafenszeit() && vollmond && !welt.vollmondGesehen) moeglich.push('vollmond', 'vollmond');
       const was = zufall(moeglich);
       if (was === 'igel') {
@@ -3343,7 +3346,7 @@ const texte = de
         if (!katze.klettern && !katze.sprung) { katze.jagd = { bis: welt.t + 8, basis: katze.hoch }; katze.ziel = null; }
         log(tr(`${KNAME} jagt eine Motte.`, `${KNAME} chases a moth.`));
       } else if (was === 'milch') {
-        man.tut = null; man.taetigkeit = null; geheZu(O.kuehl, 'milch');
+        welt.milchStunde = stunde(); man.tut = null; man.taetigkeit = null; geheZu(O.kuehl, 'milch');
       } else if (was === 'vollmond') {
         welt.vollmondGesehen = true; man.tut = null; man.taetigkeit = null;
         man.ziel = { f: 2, x: 105, o: null, tun: 'vollmond' };

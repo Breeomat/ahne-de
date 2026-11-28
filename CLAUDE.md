@@ -170,7 +170,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Schulbus Mo–Fr gegen 7 und 13 Uhr, Bäckerwagen samstags 8–10 Uhr (Glocke bei Ton an), Lichter in den Dorfhäusern
   gehen nach Sonnenuntergang nach und nach an und spät wieder aus (`dorfFelder`, `dorfFahrzeuge`, `hausLicht`).
   Nachts (`nachtUpdate`, alle 70–130 s): Igel läuft im Garten neben dem Haus bis zur Hauswand und kehrt um (nicht vor dem Keller), Minka jagt eine Motte, Herr Hausmann holt sich
-  verschlafen ein Glas Milch und geht zurück ins Bett, bei Vollmond (echte Mondphase) schaut er einmal aus dem
+  verschlafen ein Glas Milch (höchstens einmal pro Nacht, `welt.milchStunde`) und geht zurück ins Bett, bei Vollmond (echte Mondphase) schaut er einmal aus dem
   Schlafzimmerfenster. Der Mond am Himmel zeigt die echte Phase. Nachts plaudert er nicht.
   Foto (Knopf): Blitz, „Bitte lächeln!“, speichert das Bild mit Leiste (Name, Adresse, Datum) als PNG auf dem Gerät des
   Besuchers – nichts wird hochgeladen.
