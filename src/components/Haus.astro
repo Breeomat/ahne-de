@@ -29,7 +29,7 @@ const texte = de
       hinweis: 'Klick auf einen Gegenstand, dann geht Herr Hausmann dorthin. „Heranzoomen“ folgt ihm von Raum zu Raum. Fernrohr und Plattenspieler öffnen ein kleines Extra, am Computer läuft ein Video. Wetter, Uhrzeit, Sterne und Feiertage sind echt.',
       brummi: 'Brummi rufen', foto: 'Foto machen', alarm: 'Feuerwehr-Alarm', raffer: 'Zeitraffer (1 Tag in 2 Min.)', rafferAus: 'Zeitraffer beenden',
       ton: '🔈 Ton an', tonAus: '🔊 Ton aus', musikTitel: 'Plattenspieler: Was soll laufen?', walzer: 'Walzer',
-      keller: 'Im Keller laufen die beiden Wärmepumpen so, wie die echten gestern um diese Uhrzeit liefen. PV-Anlage und Stromspeicher sind simuliert (aus Sonnenstand und Wetter).', kellerLink: 'Echte Wärmepumpen-Daten',
+      keller: 'Im Keller laufen die beiden Wärmepumpen so, wie die echten gestern um diese Uhrzeit liefen. PV-Anlage und Stromspeicher sind simuliert (aus Sonnenstand und Wetter).',
       kalenderTitel: 'Jahreszeit und Feste', gMitmachen: 'Mitmachen', gKatze: 'Katze Minka', gExtras: 'Extras',
       feste: [['heute', 'Heute (echt)'], ['fruehling', 'Frühling'], ['sommer', 'Sommer'], ['herbst', 'Herbst'], ['winter', 'Winter'], ['advent', 'Advent'], ['nikolaus', 'Nikolaus'], ['weihnachten', 'Weihnachten'], ['silvester', 'Silvester'], ['ostern', 'Ostern'], ['halloween', 'Halloween']],
       besuchTitel: 'Besuch einladen',
@@ -51,7 +51,7 @@ const texte = de
       hinweis: 'Click an object and Mr Hausmann will go there. “Zoom in” follows him from room to room. The telescope and record player open a little extra; the computer plays a video. Weather, time, stars and holidays are real.',
       brummi: 'Call Brummi', foto: 'Take a photo', alarm: 'Fire brigade alarm', raffer: 'Time-lapse (1 day in 2 min)', rafferAus: 'Stop time-lapse',
       ton: '🔈 Sound on', tonAus: '🔊 Sound off', musikTitel: 'Record player: what shall we play?', walzer: 'Waltz',
-      keller: 'In the cellar the two heat pumps run just as the real ones did at this time yesterday. The solar panels and battery are simulated (from sun position and weather).', kellerLink: 'Real heat pump data (German)',
+      keller: 'In the cellar the two heat pumps run just as the real ones did at this time yesterday. The solar panels and battery are simulated (from sun position and weather).',
       kalenderTitel: 'Season and holidays', gMitmachen: 'Join in', gKatze: 'Minka the cat', gExtras: 'Extras',
       feste: [['heute', 'Today (real)'], ['fruehling', 'Spring'], ['sommer', 'Summer'], ['herbst', 'Autumn'], ['winter', 'Winter'], ['advent', 'Advent'], ['nikolaus', 'St Nicholas'], ['weihnachten', 'Christmas'], ['silvester', "New Year's Eve"], ['ostern', 'Easter'], ['halloween', 'Halloween']],
       besuchTitel: 'Invite a visitor',
@@ -167,7 +167,7 @@ const texte = de
       <canvas id="haus-sterne-canvas" width="480" height="480"></canvas>
       <p id="haus-sterne-text"></p>
     </section>
-    <p class="haus__hinweis"><small>{texte.hinweis} {texte.keller} <a href={url('waermepumpe/')}>{texte.kellerLink}</a></small></p>
+    <p class="haus__hinweis"><small>{texte.hinweis} {texte.keller}</small></p>
     <div id="haus-tagebuch" class="haus__tagebuch" aria-live="polite"></div>
   </section>
   <script define:vars={{ sprache, wetter }}>
