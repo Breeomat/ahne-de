@@ -52,7 +52,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   echten Orten abholen/liefern (Koordinaten aus `dorfkarte.ts` von stockhausen-online), 2 Minuten, Akku → Ladestation am
   Sportplatz; Wind (Stärke/Richtung) und Regen aus `src/data/wetter.json`. `noindex`, nicht in der Sitemap, speichert nichts.
   Test: `?wetter=regen&wind=30&richtung=270`. Zugang: 3× schnell auf „Brummis Ladestation“ tippen (`Brummi.astro`), Brummi gibt ab und zu den Hinweis.
-- „Haus-Männchen“ (öffentlich, Link im Seitenfuß; oben Knopf „← Zurück zu ahne.de“, `.haus__zurueck`): `/haus/` bzw. `/en/house/`, `src/components/Haus.astro`. Eigener
+- „Haus-Männchen“ (öffentlich, Link im Seitenfuß; oben Knopf „← Zurück zu ahne.de“, `.haus__zurueck`; Knöpfe, Gruppen, Anzeigeleiste, Rahmen, Tagebuch, Zeitung und Sternkarte im Stil der Startseite: Glas-Karten mit Goldrand, Pillen-Knöpfe, Goldverlauf, Farben aus den Tokens in `global.css`): `/haus/` bzw. `/en/house/`, `src/components/Haus.astro`. Eigener
   Entwurf (keine Nachbildung eines bestehenden Spiels). Dreistöckiges Haus im Querschnitt, Pixel-Grafik (Spielkoordinaten 320×240, gezeichnet
   in Viertelpixeln auf 1280×960, angezeigt 1:1 ohne Glättung; Figuren (Herr Hausmann, Gäste, Kinder, Minka) werden je
   Haltung/Mimik/Farben einmal fein vorgezeichnet und zwischengespeichert (`figur()`, `figurMalen()`, `katzeBild()`):

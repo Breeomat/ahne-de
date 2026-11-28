@@ -110,7 +110,7 @@ const texte = de
           <button type="button" data-besuch="schippen" hidden>{texte.schippen}</button>
         </div>
       </div>
-      <div class="haus__gruppe">
+      <div class="haus__gruppe haus__gruppe--breit">
         <p class="haus__gruppentitel">{texte.gExtras}</p>
         <div class="haus__aktionen">
           <button type="button" data-aktion="zoom" data-an={texte.zoom} data-aus={texte.zoomAus} aria-pressed="false">{texte.zoom}</button>
@@ -3174,10 +3174,10 @@ const texte = de
     function sterneZeichnen() {
       const W2 = sc.width, cx = W2 / 2, cy = W2 / 2, rr = W2 / 2 - 30, t = Date.now(), tz = tageszeit();
       const pos = (h) => { const r = (90 - h.alt) / 90 * rr; return [cx - r * Math.sin(h.az * GRAD), cy - r * Math.cos(h.az * GRAD)]; };
-      sg.fillStyle = '#101030'; sg.fillRect(0, 0, W2, W2);
+      sg.fillStyle = '#0a0c18'; sg.fillRect(0, 0, W2, W2);
       sg.fillStyle = tz === 'nacht' ? '#06061E' : tz === 'tag' ? '#3A6AB8' : '#24245A';
       sg.beginPath(); sg.arc(cx, cy, rr, 0, Math.PI * 2); sg.fill();
-      sg.strokeStyle = '#6C5EB5'; sg.lineWidth = 3; sg.stroke();
+      sg.strokeStyle = '#d4a63a'; sg.lineWidth = 3; sg.stroke();
       sg.fillStyle = '#A8C8D8'; sg.font = 'bold 15px ui-monospace, monospace'; sg.textAlign = 'center'; sg.textBaseline = 'middle';
       [[tr('N', 'N'), 0, -1], [tr('S', 'S'), 0, 1], [tr('O', 'E'), -1, 0], [tr('W', 'W'), 1, 0]].forEach(([l, dx, dy]) => sg.fillText(l, cx + dx * (rr + 16), cy + dy * (rr + 16)));
       const p = {};
@@ -3662,8 +3662,8 @@ const texte = de
         bild.width = cv.width; bild.height = cv.height + leiste;
         const c2 = bild.getContext('2d');
         c2.drawImage(cv, 0, 0);
-        c2.fillStyle = '#352879'; c2.fillRect(0, cv.height, bild.width, leiste);
-        c2.fillStyle = '#E8E8FF'; c2.font = '600 26px system-ui, sans-serif'; c2.textBaseline = 'middle';
+        c2.fillStyle = '#0a0c18'; c2.fillRect(0, cv.height, bild.width, leiste);
+        c2.fillStyle = '#f2d27a'; c2.font = '600 26px system-ui, sans-serif'; c2.textBaseline = 'middle';
         const datum = new Date().toLocaleDateString(DE ? 'de-DE' : 'en-GB');
         c2.fillText(`${tr('Herr Hausmann', 'Mr Hausmann')} · www.ahne.de/haus · ${datum} ${uhrText()}`, 20, cv.height + leiste / 2);
         bild.toBlob((blob) => {
@@ -3846,50 +3846,66 @@ const texte = de
     requestAnimationFrame(frame);
   </script>
   <style>
+    /* Gestaltung wie die Startseite (Darstellung „Modern“): dunkler Grund, Glas-Karten mit feinem Goldrand,
+       Pillen-Knöpfe, Goldverlauf (--verlauf, --akzent, --linie aus src/styles/global.css). Das Spielbild selbst bleibt Pixel-Grafik. */
     /* breiter als die Textspalte, damit die feine Pixel-Grafik zur Geltung kommt */
     /* 100vw enthält die Scrollleiste, daher etwas mehr Rand, damit rechts nichts abgeschnitten wird */
     .haus { position: relative; left: 50%; transform: translateX(-50%); width: min(1300px, calc(100vw - 48px)); }
-    .haus__intro { color: var(--gedaempft, #9aa); }
-    .haus__hud { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: .9rem; margin: .5rem 0; align-items: center; }
-    .haus__bar { display: inline-block; width: 64px; height: 8px; background: #333; overflow: hidden; vertical-align: middle; margin-left: 4px; }
-    .haus__bar b { display: block; height: 100%; background: #9AD284; transition: width .4s; }
-    #haus-canvas { width: 100%; height: auto; background: #000; image-rendering: pixelated; border: 6px solid #6C5EB5; display: block; cursor: pointer; }
-    .haus__steuerung { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 10px; margin-top: .75rem; }
-    .haus__gruppe { background: rgb(53 40 121 / .35); border: 1px solid #4A3E95; padding: .5rem .6rem .6rem; min-width: 0; }
+    .haus__intro { color: var(--text-leise); }
+    .haus__hud {
+      display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: .9rem; margin: .6rem 0; align-items: center;
+      padding: .45rem .6rem .45rem .45rem; border: 1px solid rgb(242 210 122 / .25); border-radius: 18px;
+      background: rgb(10 14 24 / .45); backdrop-filter: blur(8px); color: var(--text);
+    }
+    .haus__bar { display: inline-block; width: 64px; height: 7px; background: rgb(255 255 255 / .12); border-radius: 999px; overflow: hidden; vertical-align: middle; margin-left: 4px; }
+    .haus__bar b { display: block; height: 100%; background: var(--verlauf); background-size: 200% 100%; border-radius: 999px; transition: width .4s; }
+    #haus-canvas {
+      width: 100%; height: auto; background: #000; image-rendering: pixelated; display: block; cursor: pointer;
+      border: 1px solid rgb(242 210 122 / .35); border-radius: 22px; box-shadow: 0 24px 60px rgb(0 0 0 / .45), 0 0 30px rgb(242 210 122 / .08);
+    }
+    .haus__steuerung { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: .9rem; }
+    @media (min-width: 760px) { .haus__steuerung { grid-template-columns: 2fr 1fr; } } /* Mitmachen | Katze nebeneinander, Rest volle Breite */
+    .haus__gruppe { background: rgb(10 14 24 / .4); border: 1px solid rgb(242 210 122 / .25); border-radius: 18px; padding: .65rem .75rem .75rem; min-width: 0; backdrop-filter: blur(8px); transition: border-color .3s; }
+    .haus__gruppe:hover { border-color: rgb(242 210 122 / .5); }
     .haus__gruppe--breit { grid-column: 1 / -1; }
-    .haus__gruppentitel { margin: 0 0 .35rem; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #A8A0E0; }
+    .haus__gruppentitel { margin: 0 0 .45rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--wald); }
+    .haus__gruppentitel::before { content: ''; display: inline-block; width: .5em; height: .5em; margin-right: .45em; border-radius: 50%; background: var(--verlauf); box-shadow: 0 0 10px rgb(242 210 122 / .7); vertical-align: .05em; }
     .haus__aktionen { display: flex; flex-wrap: wrap; gap: 6px; }
     .haus__panel .haus__aktionen { margin-top: .25rem; }
-    .haus__aktionen button, .haus__brief button {
-      font: inherit; font-size: .82rem; line-height: 1.2; padding: .35rem .6rem; border: 2px solid #6C5EB5; background: #352879; color: #E8E8FF; cursor: pointer; white-space: nowrap;
+    .haus__aktionen button, .haus__brief button, .haus__tonknopf, .haus__zurueck {
+      font: inherit; font-size: .82rem; line-height: 1.2; padding: .4rem .85rem; border: 1px solid var(--linie); border-radius: 999px;
+      background: rgb(10 14 24 / .5); color: var(--text); cursor: pointer; white-space: nowrap; text-decoration: none;
+      transition: transform .2s, border-color .2s, background .2s, color .2s;
     }
-    @media (max-width: 600px) { .haus__aktionen button, .haus__brief button { font-size: .78rem; padding: .3rem .5rem; } }
-    .haus__aktionen button:hover, .haus__brief button:hover { background: #6C5EB5; }
-    .haus__zurueck { display: inline-block; margin: .25rem 0 .5rem; padding: .35rem .75rem; border: 2px solid #6C5EB5; background: #352879; color: #E8E8FF; text-decoration: none; font-size: .9rem; }
-    .haus__zurueck:hover, .haus__zurueck:focus-visible { background: #6C5EB5; }
-    .haus__tonknopf { font: inherit; font-size: .85rem; line-height: 1.2; padding: .35rem .7rem; border: 2px solid #6C5EB5; background: #352879; color: #E8E8FF; cursor: pointer; white-space: nowrap; }
-    .haus__tonknopf:hover, .haus__tonknopf.an { background: #6C5EB5; }
+    @media (max-width: 600px) { .haus__aktionen button, .haus__brief button { font-size: .78rem; padding: .35rem .65rem; } }
+    .haus__aktionen button:hover, .haus__brief button:hover, .haus__tonknopf:hover, .haus__zurueck:hover, .haus__zurueck:focus-visible {
+      border-color: var(--akzent); background: rgb(242 210 122 / .12); color: #fff; transform: translateY(-1px);
+    }
+    .haus__aktionen button.an, .haus__tonknopf.an { background: var(--verlauf); background-size: 200% 100%; color: #1a1408; border-color: transparent; font-weight: 600; }
+    .haus__aktionen button.haus__verboten { background: linear-gradient(180deg, #d8402f, #8a1a14); border-color: #ff8a7a; color: #fff; font-weight: 700; box-shadow: 0 0 14px rgb(255 80 60 / .35); }
+    .haus__aktionen button.haus__verboten:hover { background: linear-gradient(180deg, #f0503a, #a8201a); }
+    .haus__aktionen button[hidden] { display: none; }
+    .haus__zurueck { display: inline-block; margin: .25rem 0 .75rem; font-size: .9rem; color: var(--akzent); border-color: rgb(242 210 122 / .35); }
+    .haus__tonknopf { font-size: .85rem; }
     .haus__brief { margin-top: .75rem; display: grid; gap: .4rem; }
     .haus__brief div { display: flex; gap: 8px; }
-    .haus__brief input { flex: 1; min-width: 0; font: inherit; padding: .45rem .6rem; border: 2px solid #6C5EB5; background: #101030; color: #E8E8FF; }
+    .haus__brief input { flex: 1; min-width: 0; font: inherit; padding: .5rem .8rem; border: 1px solid var(--linie); border-radius: 12px; background: rgb(10 14 24 / .55); color: var(--text); }
+    .haus__brief input:focus { outline: none; border-color: var(--akzent); box-shadow: 0 0 0 3px rgb(242 210 122 / .2); }
     .haus__brief[hidden], .haus__zeitung[hidden] { display: none; }
-    .haus__brief small { color: var(--gedaempft, #9aa); }
-    .haus__zeitung { margin-top: .75rem; padding: .75rem 1rem; background: #F2EEDC; color: #1A1A1A; font-family: Georgia, serif; border: 2px solid #6C5EB5; }
+    .haus__brief small { color: var(--text-leise); }
+    .haus__zeitung { margin-top: .75rem; padding: .85rem 1.1rem; background: #F2EEDC; color: #1A1A1A; font-family: Georgia, serif; border: 1px solid rgb(242 210 122 / .5); border-radius: 14px; box-shadow: 0 16px 40px rgb(0 0 0 / .4); }
     .haus__zeitung h2 { margin: 0 0 .4rem; font-size: 1.2rem; color: #1A1A1A; background: none; -webkit-text-fill-color: #1A1A1A; }
     .haus__zeitung h2::before, .haus__zeitung h2::after { display: none; }
     .haus__zeitung ul { margin: 0; padding-left: 1.1rem; }
-    .haus__zeitung a { color: #2A3A8A; }
-    .haus__panel { margin-top: .75rem; padding: .75rem 1rem; background: #101030; border: 2px solid #6C5EB5; }
+    .haus__zeitung a { color: #8a5a10; }
+    .haus__panel { margin-top: .75rem; padding: .85rem 1.1rem; background: rgb(10 14 24 / .5); border: 1px solid rgb(242 210 122 / .3); border-radius: 18px; backdrop-filter: blur(8px); }
     .haus__panel[hidden] { display: none; }
-    .haus__panel h2 { margin: 0 0 .5rem; font-size: 1.1rem; color: #E8E8FF; background: none; -webkit-text-fill-color: #E8E8FF; }
-    .haus__panel h2::before, .haus__panel h2::after { display: none; }
-    .haus__panel canvas { display: block; width: min(100%, 480px); height: auto; image-rendering: pixelated; } /* kein touch-action: none – sonst lässt sich über der Sternkarte auf dem Handy nicht wischen */
-    .haus__panel p { color: #A8C8D8; margin: .5rem 0 0; }
-    .haus__aktionen button.an { background: #6C5EB5; }
-    .haus__aktionen button.haus__verboten { background: #A8201A; border-color: #FF6A5A; color: #FFFFFF; font-weight: 700; }
-    .haus__aktionen button.haus__verboten:hover { background: #D8302A; }
-    .haus__aktionen button[hidden] { display: none; }
-    .haus__tagebuch { margin-top: .75rem; font-size: .9rem; line-height: 1.5; max-height: 220px; overflow: auto; background: #352879; color: #A8C8D8; font-family: ui-monospace, monospace; padding: .5rem .75rem; }
-    .haus__tagebuch div { border-bottom: 1px solid #6C5EB5; padding: 2px 0; }
+    .haus__panel h2 { margin: 0 0 .5rem; font-size: 1.1rem; color: var(--text); background: none; -webkit-text-fill-color: var(--text); }
+    .haus__panel h2::after { display: none; }
+    .haus__panel canvas { display: block; width: min(100%, 480px); height: auto; image-rendering: pixelated; border-radius: 14px; } /* kein touch-action: none – sonst lässt sich über der Sternkarte auf dem Handy nicht wischen */
+    .haus__panel p { color: var(--text-leise); margin: .5rem 0 0; }
+    .haus__tagebuch { margin-top: .75rem; font-size: .9rem; line-height: 1.5; max-height: 220px; overflow: auto; background: rgb(10 14 24 / .5); border: 1px solid var(--linie); border-radius: 14px; color: var(--text-leise); font-family: ui-monospace, monospace; padding: .55rem .85rem; }
+    .haus__tagebuch div { border-bottom: 1px solid var(--linie); padding: 3px 0; }
+    .haus__tagebuch div:last-child { border-bottom: 0; }
   </style>
 </Basis>
