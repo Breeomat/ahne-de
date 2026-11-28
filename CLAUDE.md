@@ -95,7 +95,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Nachttisch mit Wecker (klingelt nach dem Aufstehen, `welt.wecker`), Kommode mit Spieluhr (Aktion `spieluhr`, Tänzerin,
   Melodie), Hanteln/Matte (`gymnastik`, Hampelmann, einmal morgens 7–9:30), Kleiderschrank (`umziehen`: Türen auf,
   danach anderes Hemd, `HEMDEN`/`welt.hemd`). Bad: Badewanne mit Löwenfüßen und Vorhang (Duschen per Klick, Schaumbad
-  `baden` zufällig bei Hygiene), Spiegelschrank (`rasieren`, Schaum im Gesicht, einmal morgens). Arbeitszimmer: Pinnwand
+  `baden` zufällig bei Hygiene), Spiegelschrank (`rasieren`, Schaum im Gesicht, einmal morgens). Toilette zwischen (verkürzter) Badewanne und Waschbecken (`toilette`: Spülkasten, Klopapier; tagsüber gelegentlich mit Zeitung, nachts als Nacht-Ereignis `klo` verschlafen; danach Spülung und Händewaschen, nachts zurück ins Bett; Test `?zeit=nacht&nacht=klo`, `?tun=toilette`). Arbeitszimmer: Pinnwand
   (Fotos `welt.fotos`), Schreibtischlampe, Fotodrucker (`drucken` → neues Foto an der Pinnwand), Globus auf dem Regal
   (`globus`, dreht sich, Reiseziel-Spruch), feineres Bücherregal. Küche: Kühlschrank mit Kinderbild/Zettel, Herd mit
   Backofen (`backen`: Kuchen geht auf, dann wird gegessen), Spüle, Kaffeemaschine (`kaffeemaschine`), karierte

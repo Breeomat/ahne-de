@@ -420,7 +420,8 @@ const texte = de
       { id: 'kommode', n: tr('Kommode mit Spieluhr', 'Chest with music box'), f: 2, x: 94, w: 18, h: 11, act: 'spieluhr', sx: 103 },
       { id: 'hanteln', n: tr('Hanteln und Matte', 'Dumbbells and mat'), f: 2, x: 113, w: 5, h: 3, act: 'gymnastik', sx: 104 },
       { id: 'schrank', n: tr('Kleiderschrank', 'Wardrobe'), f: 2, x: 120, w: 22, h: 38, act: 'umziehen', sx: 131 },
-      { id: 'wanne', n: tr('Badewanne', 'Bathtub'), f: 2, x: 176, w: 28, h: 14, act: 'duschen', sx: 190 },
+      { id: 'wanne', n: tr('Badewanne', 'Bathtub'), f: 2, x: 176, w: 22, h: 14, act: 'duschen', sx: 187 },
+      { id: 'toilette', n: tr('Toilette', 'Toilet'), f: 2, x: 199.5, w: 7.5, h: 14, act: 'toilette', sx: 202.5, pose: 'sitz', links: true },
       { id: 'spiegel', n: tr('Spiegelschrank', 'Mirror cabinet'), f: 2, x: 208, w: 10, h: 30, act: 'rasieren', sx: 211 },
       { id: 'waschbecken', n: tr('Waschbecken', 'Sink'), f: 2, x: 208, w: 10, h: 18, act: 'waschen', sx: 211 },
       { id: 'pinnwand', n: tr('Pinnwand', 'Pinboard'), f: 2, x: 226, w: 14, h: 0 },
@@ -458,7 +459,7 @@ const texte = de
     ];
     const O = Object.fromEntries(OBJ.map((o) => [o.id, o]));
     // Dauer der Tätigkeiten in Sekunden (auf Wunsch doppelt so lang wie anfangs, damit weniger los ist)
-    const DAUER = { wandelschlaf: 70, disco: 999, aufraeumen: 8, maschine: 3, tee: 6, einraeumen: 5, fahrrad: 14, eis: 6, spieluhr: 10, gymnastik: 14, umziehen: 6, baden: 24, rasieren: 8, drucken: 8, globus: 6, backen: 20, kaffeemaschine: 6, fische: 6, sessellesen: 22, puzzle: 18, eisenbahn: 16, truhe: 10, pferd: 8, giessen: 8, saugen: 18, waesche: 5, abwaschen: 12, zaehne: 8, brummi: 5, gast: 999, auspacken: 4, nachlegen: 3, milch: 4, vollmond: 6, pruefen: 4, akkupruefen: 3, besuch: 999, kaffee: 999, fuettern: 2, streicheln: 8, schlafen: 80, musik: 16, basteln: 18, sterne: 16, ausruhen: 16, duschen: 12, waschen: 6, arbeiten: 20, lesen: 16, naschen: 3, kochen: 14, essen: 12, zeitung: 14, fernsehen: 20, feuer: 3, tuer: 5, brief: 3 };
+    const DAUER = { toilette: 6, wandelschlaf: 70, disco: 999, aufraeumen: 8, maschine: 3, tee: 6, einraeumen: 5, fahrrad: 14, eis: 6, spieluhr: 10, gymnastik: 14, umziehen: 6, baden: 24, rasieren: 8, drucken: 8, globus: 6, backen: 20, kaffeemaschine: 6, fische: 6, sessellesen: 22, puzzle: 18, eisenbahn: 16, truhe: 10, pferd: 8, giessen: 8, saugen: 18, waesche: 5, abwaschen: 12, zaehne: 8, brummi: 5, gast: 999, auspacken: 4, nachlegen: 3, milch: 4, vollmond: 6, pruefen: 4, akkupruefen: 3, besuch: 999, kaffee: 999, fuettern: 2, streicheln: 8, schlafen: 80, musik: 16, basteln: 18, sterne: 16, ausruhen: 16, duschen: 12, waschen: 6, arbeiten: 20, lesen: 16, naschen: 3, kochen: 14, essen: 12, zeitung: 14, fernsehen: 20, feuer: 3, tuer: 5, brief: 3 };
     const WIRKUNG = {
       schlafen: (n) => { n.energy = 100; }, musik: (n) => { n.fun = Math.min(100, n.fun + 30); },
       basteln: (n) => { n.fun = Math.min(100, n.fun + 35); }, sterne: (n) => { n.fun = Math.min(100, n.fun + 30); },
@@ -468,7 +469,7 @@ const texte = de
       kochen: () => {}, essen: (n) => { n.hunger = 100; }, zeitung: (n) => { n.fun = Math.min(100, n.fun + 15); },
       fernsehen: (n) => { n.fun = Math.min(100, n.fun + 35); n.energy = Math.min(100, n.energy + 5); }, feuer: () => {}, tuer: () => {}, brief: () => {},
       fuettern: () => {}, streicheln: (n) => { n.fun = Math.min(100, n.fun + 20); },
-      wandelschlaf: (n) => { n.energy = Math.min(100, n.energy + 40); }, disco: (n) => { n.fun = Math.min(100, n.fun + 40); }, aufraeumen: () => {}, maschine: () => {}, tee: (n) => { n.fun = Math.min(100, n.fun + 5); }, einraeumen: (n) => { n.fun = Math.min(100, n.fun + 5); }, fahrrad: (n) => { n.fun = Math.min(100, n.fun + 25); },
+      toilette: () => {}, wandelschlaf: (n) => { n.energy = Math.min(100, n.energy + 40); }, disco: (n) => { n.fun = Math.min(100, n.fun + 40); }, aufraeumen: () => {}, maschine: () => {}, tee: (n) => { n.fun = Math.min(100, n.fun + 5); }, einraeumen: (n) => { n.fun = Math.min(100, n.fun + 5); }, fahrrad: (n) => { n.fun = Math.min(100, n.fun + 25); },
       eis: (n) => { n.hunger = Math.min(100, n.hunger + 20); n.fun = Math.min(100, n.fun + 10); }, spieluhr: (n) => { n.fun = Math.min(100, n.fun + 20); }, gymnastik: (n) => { n.fun = Math.min(100, n.fun + 15); n.hygiene = Math.max(0, n.hygiene - 10); },
       umziehen: (n) => { n.hygiene = Math.min(100, n.hygiene + 15); }, baden: (n) => { n.hygiene = 100; n.energy = Math.min(100, n.energy + 15); }, rasieren: (n) => { n.hygiene = Math.min(100, n.hygiene + 25); },
       drucken: (n) => { n.fun = Math.min(100, n.fun + 15); }, globus: (n) => { n.fun = Math.min(100, n.fun + 15); }, backen: () => {}, kaffeemaschine: (n) => { n.energy = Math.min(100, n.energy + 20); },
@@ -485,13 +486,13 @@ const texte = de
       ausruhen: 'ruht sich aus.', duschen: 'geht duschen.', waschen: 'wäscht sich die Hände.', arbeiten: 'setzt sich an den Computer.',
       lesen: 'nimmt ein Buch aus dem Regal.', naschen: 'holt sich etwas aus dem Kühlschrank.', kochen: 'kocht etwas.', essen: 'isst.',
       zeitung: 'liest die Dorfzeitung.', fernsehen: 'schaut fern.', feuer: 'macht Feuer im Kamin.', tuer: 'geht zur Tür.', brief: 'holt einen Brief.',
-      fuettern: 'füllt den Katzennapf.', streicheln: 'streichelt Minka.', besuch: 'öffnet die Tür.', kaffee: 'trinkt Kaffee mit dem Nachbarn.', pruefen: 'schaut nach der Wärmepumpe.', akkupruefen: 'schaut auf den Stromspeicher.', milch: 'holt sich verschlafen ein Glas Milch.', gast: 'zeigt dem Heizungsbauer die Wärmepumpen.', giessen: 'gießt die Blumen.', eisenbahn: 'lässt die Modelleisenbahn fahren.', fische: 'füttert die Fische im Aquarium.', spieluhr: 'zieht die Spieluhr auf.', eis: 'holt sich ein Eis aus der Gefriertruhe.', tee: 'kocht sich einen Kräutertee.', maschine: 'macht sich an der Wettermaschine zu schaffen.', disco: 'tanzt in der Kellerdisco.', wandelschlaf: 'schläft woanders weiter.', aufraeumen: 'räumt das Durcheinander auf.', einraeumen: 'räumt die Einkäufe in den Kühlschrank.', fahrrad: 'repariert sein Fahrrad.', gymnastik: 'macht Morgengymnastik.', umziehen: 'zieht ein frisches Hemd an.', baden: 'nimmt ein Schaumbad.', rasieren: 'rasiert sich.', drucken: 'druckt Fotos aus.', globus: 'dreht am Globus.', backen: 'backt einen Kuchen.', kaffeemaschine: 'macht sich einen Kaffee.', sessellesen: 'liest im Ohrensessel.', puzzle: 'puzzelt am Couchtisch.', truhe: 'stöbert in der alten Truhe.', pferd: 'schubst das alte Schaukelpferd an.', saugen: 'saugt Staub im Wohnzimmer.', waesche: 'stellt die Waschmaschine an.', abwaschen: 'spült das Geschirr ab.', zaehne: 'putzt sich die Zähne.', brummi: 'begrüßt Brummi.', auspacken: 'packt das Paket aus.', nachlegen: 'legt Holz im Kamin nach.', vollmond: 'schaut verschlafen aus dem Fenster.',
+      fuettern: 'füllt den Katzennapf.', streicheln: 'streichelt Minka.', besuch: 'öffnet die Tür.', kaffee: 'trinkt Kaffee mit dem Nachbarn.', pruefen: 'schaut nach der Wärmepumpe.', akkupruefen: 'schaut auf den Stromspeicher.', milch: 'holt sich verschlafen ein Glas Milch.', gast: 'zeigt dem Heizungsbauer die Wärmepumpen.', giessen: 'gießt die Blumen.', eisenbahn: 'lässt die Modelleisenbahn fahren.', fische: 'füttert die Fische im Aquarium.', spieluhr: 'zieht die Spieluhr auf.', eis: 'holt sich ein Eis aus der Gefriertruhe.', tee: 'kocht sich einen Kräutertee.', maschine: 'macht sich an der Wettermaschine zu schaffen.', disco: 'tanzt in der Kellerdisco.', wandelschlaf: 'schläft woanders weiter.', toilette: 'geht aufs Klo.', aufraeumen: 'räumt das Durcheinander auf.', einraeumen: 'räumt die Einkäufe in den Kühlschrank.', fahrrad: 'repariert sein Fahrrad.', gymnastik: 'macht Morgengymnastik.', umziehen: 'zieht ein frisches Hemd an.', baden: 'nimmt ein Schaumbad.', rasieren: 'rasiert sich.', drucken: 'druckt Fotos aus.', globus: 'dreht am Globus.', backen: 'backt einen Kuchen.', kaffeemaschine: 'macht sich einen Kaffee.', sessellesen: 'liest im Ohrensessel.', puzzle: 'puzzelt am Couchtisch.', truhe: 'stöbert in der alten Truhe.', pferd: 'schubst das alte Schaukelpferd an.', saugen: 'saugt Staub im Wohnzimmer.', waesche: 'stellt die Waschmaschine an.', abwaschen: 'spült das Geschirr ab.', zaehne: 'putzt sich die Zähne.', brummi: 'begrüßt Brummi.', auspacken: 'packt das Paket aus.', nachlegen: 'legt Holz im Kamin nach.', vollmond: 'schaut verschlafen aus dem Fenster.',
     } : {
       schlafen: 'goes to bed.', musik: 'puts on a record.', basteln: 'tinkers with a little drone.', sterne: 'looks through the telescope.',
       ausruhen: 'has a rest.', duschen: 'takes a shower.', waschen: 'washes his hands.', arbeiten: 'sits down at the computer.',
       lesen: 'takes a book from the shelf.', naschen: 'grabs a snack from the fridge.', kochen: 'cooks something.', essen: 'eats.',
       zeitung: 'reads the village paper.', fernsehen: 'watches TV.', feuer: 'lights the fireplace.', tuer: 'goes to the door.', brief: 'fetches a letter.',
-      fuettern: "fills the cat's bowl.", streicheln: 'strokes Minka.', besuch: 'opens the door.', kaffee: 'has coffee with the neighbour.', pruefen: 'checks the heat pump.', akkupruefen: 'checks the battery.', milch: 'sleepily fetches a glass of milk.', gast: 'shows the heating engineer the heat pumps.', giessen: 'waters the plants.', eisenbahn: 'runs the model railway.', fische: 'feeds the fish in the aquarium.', spieluhr: 'winds up the music box.', eis: 'gets an ice cream from the freezer.', tee: 'makes himself some herbal tea.', maschine: 'fiddles with the weather machine.', disco: 'dances in the cellar disco.', wandelschlaf: 'carries on sleeping somewhere else.', aufraeumen: 'tidies up the mess.', einraeumen: 'puts the shopping in the fridge.', fahrrad: 'fixes his bicycle.', gymnastik: 'does his morning exercises.', umziehen: 'puts on a fresh shirt.', baden: 'takes a bubble bath.', rasieren: 'has a shave.', drucken: 'prints some photos.', globus: 'spins the globe.', backen: 'bakes a cake.', kaffeemaschine: 'makes himself a coffee.', sessellesen: 'reads in the armchair.', puzzle: 'does a jigsaw at the coffee table.', truhe: 'rummages in the old chest.', pferd: 'gives the old rocking horse a push.', saugen: 'vacuums the living room.', waesche: 'starts the washing machine.', abwaschen: 'does the washing-up.', zaehne: 'brushes his teeth.', brummi: 'greets Brummi.', auspacken: 'unpacks the parcel.', nachlegen: 'puts more wood on the fire.', vollmond: 'sleepily looks out of the window.',
+      fuettern: "fills the cat's bowl.", streicheln: 'strokes Minka.', besuch: 'opens the door.', kaffee: 'has coffee with the neighbour.', pruefen: 'checks the heat pump.', akkupruefen: 'checks the battery.', milch: 'sleepily fetches a glass of milk.', gast: 'shows the heating engineer the heat pumps.', giessen: 'waters the plants.', eisenbahn: 'runs the model railway.', fische: 'feeds the fish in the aquarium.', spieluhr: 'winds up the music box.', eis: 'gets an ice cream from the freezer.', tee: 'makes himself some herbal tea.', maschine: 'fiddles with the weather machine.', disco: 'dances in the cellar disco.', wandelschlaf: 'carries on sleeping somewhere else.', toilette: 'goes to the loo.', aufraeumen: 'tidies up the mess.', einraeumen: 'puts the shopping in the fridge.', fahrrad: 'fixes his bicycle.', gymnastik: 'does his morning exercises.', umziehen: 'puts on a fresh shirt.', baden: 'takes a bubble bath.', rasieren: 'has a shave.', drucken: 'prints some photos.', globus: 'spins the globe.', backen: 'bakes a cake.', kaffeemaschine: 'makes himself a coffee.', sessellesen: 'reads in the armchair.', puzzle: 'does a jigsaw at the coffee table.', truhe: 'rummages in the old chest.', pferd: 'gives the old rocking horse a push.', saugen: 'vacuums the living room.', waesche: 'starts the washing machine.', abwaschen: 'does the washing-up.', zaehne: 'brushes his teeth.', brummi: 'greets Brummi.', auspacken: 'unpacks the parcel.', nachlegen: 'puts more wood on the fire.', vollmond: 'sleepily looks out of the window.',
     };
 
     // ---------------------------------------------------------------- Zustand
@@ -703,7 +704,7 @@ const texte = de
       if (welt.teller) return { o: O.tisch, tun: 'essen' }; // gedeckter Tisch: essen (nicht die Tisch-Tätigkeit „Zeitung“)
       if (welt.geschirr && Math.random() < 0.45) return O.spuele;
       if (!welt.feuer && !schlafenszeit() && (tageszeit() !== 'tag' || (WETTER.temp !== null && WETTER.temp < 6)) && Math.random() < 0.25) return O.kamin;
-      if (Math.random() < 0.4) return zufall(ohneZeitung([O.schreibtisch, O.werkbank, O.regal, O.tisch, O.stereo, O.wp1, O.wp2, O.akku, O.pflanze, O.sauger, O.schrank, O.kaffeemaschine, O.fahrrad, ...(welt.waschLauf > 0 || welt.waescheLeine > 0 ? [] : [O.waschm])]));
+      if (Math.random() < 0.4) return zufall(ohneZeitung([O.schreibtisch, O.werkbank, O.regal, O.tisch, O.stereo, O.wp1, O.wp2, O.akku, O.pflanze, O.sauger, O.schrank, O.kaffeemaschine, O.fahrrad, O.toilette, ...(welt.waschLauf > 0 || welt.waescheLeine > 0 ? [] : [O.waschm])]));
       return null;
     }
     function geheZu(o, tun = o.act) {
@@ -796,6 +797,8 @@ const texte = de
       if (t === 'essen') { welt.teller = false; welt.gericht = null; welt.geschirr = true; }
       if (t === 'abwaschen') welt.geschirr = false;
       if (t === 'eisenbahn') welt.zugNachlauf = 10;
+      if (t === 'toilette') { welt.spuelen = 2; if (ton.an()) ton.spuelung(); man.folgeBett = schlafenszeit(); geheZu(O.waschbecken, 'waschen'); return; } // spülen, dann Hände waschen
+      if (t === 'waschen' && man.folgeBett) { man.folgeBett = false; if (schlafenszeit()) { geheZu(O.bett); return; } }
       if (t === 'wandelschlaf') {
         const ort = man.schlafwandel ? man.schlafwandel.ort : ''; man.schlafwandel = null;
         sag(zufall(DE ? [`Hä? Wie bin ich denn hierher gekommen?`, `Ich bin ja ${ort} … Komisch!`, 'Huch! Bin ich etwa wieder geschlafwandelt?'] : ['Huh? How did I get here?', `I'm ${ort} … Strange!`, 'Whoa! Have I been sleepwalking again?']), 4);
@@ -847,6 +850,7 @@ const texte = de
       welt.fische = welt.fische || [{ x: 2, y: 3, dir: 1, c: '#FF8A2A', v: 1.2 }, { x: 5, y: 4.5, dir: -1, c: '#E8D040', v: 0.9 }, { x: 4, y: 2.5, dir: 1, c: '#4AA8FF', v: 1.5 }];
       if (welt.flocken > 0) welt.flocken -= dt;
       if (welt.wecker > 0) welt.wecker -= dt;
+      if (welt.spuelen > 0) welt.spuelen -= dt;
       schwerkraftUpdate();
       nachtExtrasUpdate(dt);
       if (welt.disco && welt.t - welt.disco.t0 > welt.disco.dauer) discoAus(true);
@@ -1078,6 +1082,7 @@ const texte = de
       const t = man.taetigkeit, n = man.n;
       if (['streicheln', 'brummi', 'essen', 'musik', 'kaffee', 'fernsehen', 'basteln', 'auspacken', 'sterne', 'gast', 'eisenbahn', 'truhe', 'pferd', 'fische', 'puzzle', 'disco', 'eis', 'spieluhr', 'globus', 'kaffeemaschine', 'backen', 'drucken', 'gymnastik'].includes(t)) return 'froh';
       if (t === 'sessellesen' && man.zeit < 9) return 'zu'; // nickt im Sessel ein
+      if ((t === 'toilette' || man.folgeBett) && schlafenszeit()) return 'muede';
       if (welt.krank > 0.3) return 'muede';
       if (n.energy < 30) return 'muede';
       if (n.hunger < 30) return 'hungrig';
@@ -1233,7 +1238,7 @@ const texte = de
       else if (tanzt) { hopp = Math.floor(welt.t * 4) % 2; dir = Math.floor(welt.t * 2) % 2 ? 1 : -1; arme = hopp === 1; dx = Math.floor(welt.t * 2) % 2 ? 1.5 : -1.5; }
       if (t === 'gymnastik' && !man.laeuft) { arme = Math.floor(welt.t * 2.5) % 2 === 0; hopp = arme ? 1 : 0; } // Hampelmann
       const geht = man.laeuft || schrittBein, schaukel = t === 'ausruhen' && man.tut === O.schaukel ? Math.round(Math.sin(welt.t * 3)) : 0;
-      const haende = t === 'maschine' ? 'hoch' : man.schlafwandel && man.laeuft ? 'vorn' : ['aufraeumen', 'tee', 'fahrrad', 'einraeumen', 'eis', 'backen', 'kaffeemaschine', 'drucken', 'globus', 'umziehen', 'spieluhr', 'sessellesen', 'puzzle', 'fische', 'lesen', 'zeitung', 'lesebrief', 'arbeiten', 'abwaschen', 'giessen', 'naschen', 'milch', 'basteln', 'kochen', 'saugen', 'truhe', 'eisenbahn', 'pferd'].includes(t) ? 'vorn' : arme ? 'hoch' : 'normal';
+      const haende = t === 'toilette' && !schlafenszeit() ? 'vorn' : t === 'maschine' ? 'hoch' : man.schlafwandel && man.laeuft ? 'vorn' : ['aufraeumen', 'tee', 'fahrrad', 'einraeumen', 'eis', 'backen', 'kaffeemaschine', 'drucken', 'globus', 'umziehen', 'spieluhr', 'sessellesen', 'puzzle', 'fische', 'lesen', 'zeitung', 'lesebrief', 'arbeiten', 'abwaschen', 'giessen', 'naschen', 'milch', 'basteln', 'kochen', 'saugen', 'truhe', 'eisenbahn', 'pferd'].includes(t) ? 'vorn' : arme ? 'hoch' : 'normal';
       figur(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, { pose: sitzt ? 'sitz' : geht ? 'geh' : 'steh', schritt: Math.floor(man.schritt) % 2, arme: haende, mimik: mannMimik(), f: farben });
       einsatzKleidung(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, sitzt);
       if (welt.krank > 0.15) { // rote Nase und Schal
@@ -1244,6 +1249,7 @@ const texte = de
       // Gegenstände in der Hand
       const hx = Math.round(x) + (dir > 0 ? 4 : -6), hy = Math.round(fy) - (sitzt ? 11 : 9);
       if (t === 'sessellesen' && man.zeit < 9) zText.push({ t: 'z', x: x - 2 - ((welt.t * 0.4) % 1) * 4, y: fy - 22 - ((welt.t * 0.4) % 1) * 8, a: 1 - ((welt.t * 0.4) % 1), gross: 6 });
+      if (t === 'toilette' && !schlafenszeit() && !man.laeuft) R(hx, hy - 3, 4, 5, C.weiss);
       if (t === 'lesen' || t === 'zeitung' || t === 'lesebrief' || t === 'sessellesen') R(hx, hy - 3, 4, 5, t === 'lesen' ? C.blau : C.weiss);
       if (t === 'naschen') R(hx, hy - 1, 3, 3, C.orange);
       if (man.tueten) { R(hx - 0.5, hy - 0.5, 2.75, 3.25, '#C8A878'); R(hx - 0.5, hy - 0.5, 2.75, 0.25, '#A88858'); R(hx - 0.25, hy - 1.25, 0.25, 0.75, '#8A6A4A'); R(hx + 1.75, hy - 1.25, 0.25, 0.75, '#8A6A4A'); R(hx + 0.25, hy - 1.5, 0.75, 1, '#5AAA4A'); R(hx + 1.25, hy - 1, 0.75, 0.5, '#E8C040'); }
@@ -1311,7 +1317,7 @@ const texte = de
     // Erkältung: an manchen kalten Tagen (Winter oder unter 4 °C) ist Herr Hausmann erkältet; Test: ?krank=1
     { const kalt = JAHRESZEIT === 'winter' || (WETTER.temp !== null && WETTER.temp < 4), zahl = ((JAHR * 372 + MON * 31 + TAG) * 7919) % 97; welt.krank = params.get('krank') ? 1 : kalt && zahl % 5 === 0 ? 0.8 : 0; }
     // Test: ?nacht=eule|wandeln|decke (mit ?zeit=nacht) – startet nach 3 s
-    if (params.get('nacht')) setTimeout(() => nachtStarten(params.get('nacht')), 3000);
+    if (params.get('nacht')) setTimeout(() => { if (params.get('nacht') === 'klo') { man.tut = null; man.taetigkeit = null; geheZu(O.toilette, 'toilette'); } else nachtStarten(params.get('nacht')); }, 3000);
     // Test: ?igel=links|rechts – der Igel kommt nach 2 s
     if (params.get('igel')) setTimeout(() => { const links = params.get('igel') !== 'rechts'; welt.igel = { x: links ? -8 : 328, dir: links ? 1 : -1, wand: links ? 16 : 300, zurueck: false, pause: 0 }; }, 2000);
     // Test: ?tun=baden (oder eine andere Tätigkeit) – Herr Hausmann fängt nach 2 s damit an
@@ -2262,6 +2268,17 @@ const texte = de
           K(x + 3, y - 6, 8, 4, '#A88A5A', '#C8A870', '#7A6038'); R(x + 3, y - 4.25, 8, 0.25, '#E8D8A0'); K(x + 12, y - 4.5, 6, 2.5, '#5A7AA8', '#7A9AC8', '#3A5A88'); R(x + 12, y - 3.5, 6, 0.25, '#E8C060');
           break;
         }
+        case 'toilette': { // Toilette mit Spülkasten, Spülknopf, Brille und Klopapierrolle
+          const benutzt = an === 'toilette';
+          R(x + 1.5, fuss - 5, 3.75, 5, '#F0F0F4'); R(x + 4.75, fuss - 5, 0.5, 5, '#C0C0CC'); R(x + 1, fuss - 0.75, 4.75, 0.75, '#D8D8E0'); // Sockel
+          b.fillStyle = '#F4F4F8'; b.beginPath(); b.ellipse(x + 3, fuss - 5.75, 3, 1.4, 0, 0, Math.PI); b.fill(); // Schüssel
+          R(x - 0.25, fuss - 6.75, 6.5, 1, '#FFFFFF'); R(x - 0.25, fuss - 5.9, 6.5, 0.25, '#C8C8D4'); // Brille
+          K(x + 4.75, fuss - 13, 2.75, 6.5, '#F4F4F8', '#FFFFFF', '#B8B8C4'); R(x + 4.5, fuss - 13.5, 3.25, 0.75, '#E8E8F0'); R(x + 5.6, fuss - 14, 1, 0.5, METALL[1]); // Spülkasten mit Knopf
+          if (!benutzt) { R(x + 4.25, fuss - 12.5, 0.75, 6, '#F0F0F4'); R(x + 4.25, fuss - 12.5, 0.25, 6, '#C8C8D4'); } // Deckel hochgeklappt
+          R(x - 2.5, fuss - 10.5, 2, 0.4, METALL[1]); R(x - 2.25, fuss - 10.1, 1.5, 1.6, '#F8F8F0'); R(x - 2.25, fuss - 8.5, 1.5, 1.75, '#F0F0E8'); // Klopapier
+          if (welt.spuelen > 0) for (let i = 0; i < 4; i++) { const t2 = (welt.t * 2 + i / 4) % 1; R(x + 1 + Math.cos(t2 * 6 + i) * 1.5 + 1.5, fuss - 6.25, 0.5, 0.25, 'rgba(140,200,240,0.9)'); }
+          break;
+        }
         case 'wanne': { // Freistehende Badewanne mit Löwenfüßen, Duschvorhang, Brause, Quietscheente
           const voll = an === 'baden';
           R(x + w - 5, y - 24, 1, 28, METALL[1]); R(x + w - 4.5, y - 24, 0.5, 28, METALL[2]); K(x + w - 10, y - 24.5, 6, 2, METALL[0], METALL[1], METALL[2]);
@@ -3081,6 +3098,7 @@ const texte = de
         schnurren: () => { for (let i = 0; i < 8; i++) rauschen(0.04, 0.05, 300, i * 0.05); },
         traktor: () => { piep(48, 0.08, 'square', 0.02); },
         hupe: () => { piep(392, 0.25, 'sawtooth', 0.04); piep(330, 0.3, 'sawtooth', 0.04, 0.3); },
+        spuelung: () => { rauschen(1.1, 0.09, 700, 0, 'lowpass'); rauschen(0.6, 0.04, 2400, 0.2, 'bandpass'); },
         eule: () => { piep(410, 0.35, 'sine', 0.035, 0, 370); piep(390, 0.55, 'sine', 0.035, 0.45, 330); },
         rascheln: () => rauschen(0.15, 0.04, 3000, 0, 'bandpass'),
         mampfen: () => rauschen(0.05, 0.05, 1500, 0, 'bandpass'),
@@ -3345,13 +3363,13 @@ const texte = de
       }
       if (welt.motte && welt.t > welt.motte.bis) welt.motte = null;
       if (!nacht || man.alarm || besuch || welt.t < welt.naechsteNacht) return;
-      if (welt.eule || welt.decke || welt.igel || welt.motte || man.schlafwandel || man.taetigkeit === 'wandelschlaf' || ['milch', 'vollmond'].includes(man.taetigkeit)) { welt.naechsteNacht = welt.t + 60 + Math.random() * 30; return; } // läuft noch etwas: nie gleichzeitig, danach erst Pause
+      if (welt.eule || welt.decke || welt.igel || welt.motte || man.schlafwandel || man.taetigkeit === 'wandelschlaf' || ['milch', 'vollmond', 'toilette'].includes(man.taetigkeit) || man.folgeBett) { welt.naechsteNacht = welt.t + 60 + Math.random() * 30; return; } // läuft noch etwas: nie gleichzeitig, danach erst Pause
       welt.naechsteNacht = welt.t + 150 + Math.random() * 90; // alle 2,5–4 Minuten
       const schlaeft = man.taetigkeit === 'schlafen', m = mondJetzt(), vollmond = m.elong > 160;
       const moeglich = ['igel', 'motte', 'eule', 'eule'];
       if (schlaeft && man.tut === O.bett) moeglich.push('decke', 'decke');
       if (schlaeft && man.tut === O.bett && schlafenszeit()) moeglich.push('wandeln', 'wandeln');
-      if (schlaeft && schlafenszeit()) moeglich.push('milch', 'milch');
+      if (schlaeft && schlafenszeit()) moeglich.push('milch', 'milch', 'klo', 'klo');
       if (schlaeft && schlafenszeit() && vollmond && !welt.vollmondGesehen) moeglich.push('vollmond', 'vollmond');
       const auswahl = moeglich.filter((m2) => m2 !== welt.letzteNacht); // nie dasselbe zweimal hintereinander
       const was = zufall(auswahl.length ? auswahl : moeglich); welt.letzteNacht = was;
@@ -3364,6 +3382,9 @@ const texte = de
         welt.motte = { bis: welt.t + 9 };
         if (!katze.klettern && !katze.sprung) { katze.jagd = { bis: welt.t + 8, basis: katze.hoch }; katze.ziel = null; }
         log(tr(`${KNAME} jagt eine Motte.`, `${KNAME} chases a moth.`));
+      } else if (was === 'klo') {
+        man.tut = null; man.taetigkeit = null; geheZu(O.toilette, 'toilette');
+        log(tr('Herr Hausmann muss mal – verschlafen tappt er ins Bad.', 'Mr Hausmann needs the loo – he shuffles sleepily to the bathroom.'));
       } else if (was === 'milch') {
         welt.milchStunde = stunde(); man.tut = null; man.taetigkeit = null; geheZu(O.kuehl, 'milch');
       } else if (was === 'vollmond') {
