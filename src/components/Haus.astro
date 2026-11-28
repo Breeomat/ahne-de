@@ -11,7 +11,7 @@
 // Grafik: Puffer 320×240 in ganzen Pixeln, ohne Glättung 3× vergrößert; Schrift (Raumnamen, Sprechblasen) wird
 // scharf auf der großen Leinwand gezeichnet.
 import Basis from '../layouts/Basis.astro';
-import type { Sprache } from '../lib/sprache';
+import { seiten, type Sprache } from '../lib/sprache';
 import wetter from '../data/wetter.json';
 import termineDaten from '../data/termine.json';
 import { url } from '../lib/site';
@@ -24,7 +24,7 @@ const de = sprache === 'de';
 const termine = (termineDaten as { termine?: { tag: string; titel: string; ort?: string }[] }).termine ?? [];
 const texte = de
   ? {
-      titel: 'Haus-Männchen',
+      titel: 'Haus-Männchen', zurueck: 'Zurück zu ahne.de',
       beschreibung: 'Herr Hausmann und seine Katze Minka in ihrem Haus in Stockhausen. Zusehen, Gegenstände anklicken oder mitmachen.',
       hinweis: 'Klick auf einen Gegenstand, dann geht Herr Hausmann dorthin. „Heranzoomen“ folgt ihm von Raum zu Raum. Fernrohr und Plattenspieler öffnen ein kleines Extra, am Computer läuft ein Video. Wetter, Uhrzeit, Sterne und Feiertage sind echt.',
       brummi: 'Brummi rufen', foto: 'Foto machen', alarm: 'Feuerwehr-Alarm', raffer: 'Zeitraffer (1 Tag in 2 Min.)', rafferAus: 'Zeitraffer beenden',
@@ -46,7 +46,7 @@ const texte = de
       hunger: 'Hunger', energie: 'Energie', spass: 'Spaß', hygiene: 'Hygiene',
     }
   : {
-      titel: 'House figure',
+      titel: 'House figure', zurueck: 'Back to ahne.de',
       beschreibung: 'Mr Hausmann and his cat Minka in their house in Stockhausen. Watch, click on objects or join in.',
       hinweis: 'Click an object and Mr Hausmann will go there. “Zoom in” follows him from room to room. The telescope and record player open a little extra; the computer plays a video. Weather, time, stars and holidays are real.',
       brummi: 'Call Brummi', foto: 'Take a photo', alarm: 'Fire brigade alarm', raffer: 'Time-lapse (1 day in 2 min)', rafferAus: 'Stop time-lapse',
@@ -70,6 +70,7 @@ const texte = de
 ---
 <Basis sprache={sprache} seite="haus" titel={texte.titel} beschreibung={texte.beschreibung}>
   <section class="haus">
+    <a class="haus__zurueck" href={url(seiten.start[sprache])}>← {texte.zurueck}</a>
     <h1>{texte.titel}</h1>
     <p class="haus__intro">{texte.beschreibung}</p>
     <div class="haus__hud">
@@ -3864,6 +3865,8 @@ const texte = de
     }
     @media (max-width: 600px) { .haus__aktionen button, .haus__brief button { font-size: .78rem; padding: .3rem .5rem; } }
     .haus__aktionen button:hover, .haus__brief button:hover { background: #6C5EB5; }
+    .haus__zurueck { display: inline-block; margin: .25rem 0 .5rem; padding: .35rem .75rem; border: 2px solid #6C5EB5; background: #352879; color: #E8E8FF; text-decoration: none; font-size: .9rem; }
+    .haus__zurueck:hover, .haus__zurueck:focus-visible { background: #6C5EB5; }
     .haus__tonknopf { font: inherit; font-size: .85rem; line-height: 1.2; padding: .35rem .7rem; border: 2px solid #6C5EB5; background: #352879; color: #E8E8FF; cursor: pointer; white-space: nowrap; }
     .haus__tonknopf:hover, .haus__tonknopf.an { background: #6C5EB5; }
     .haus__brief { margin-top: .75rem; display: grid; gap: .4rem; }
