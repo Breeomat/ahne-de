@@ -15,14 +15,39 @@ import { seiten, type Sprache } from '../lib/sprache';
 import wetter from '../data/wetter.json';
 import termineDaten from '../data/termine.json';
 import { url } from '../lib/site';
+import itDatenAlle from '../lib/haus-it.json'; // italienische Fassung: englischer Spieltext → italienisch (Mario und Laura)
 
 interface Props {
-  sprache: Sprache;
+  sprache: Sprache | 'it';
 }
 const { sprache } = Astro.props;
-const de = sprache === 'de';
+const de = sprache === 'de', it = sprache === 'it';
+const itDaten = it ? itDatenAlle : null;
 const termine = (termineDaten as { termine?: { tag: string; titel: string; ort?: string }[] }).termine ?? [];
-const texte = de
+const texte = it
+  ? {
+      titel: 'La casa di Mario', zurueck: 'Torna a ahne.de',
+      beschreibung: 'Mario e la sua gatta Laura nella loro casa a Stockhausen. Guarda, clicca sugli oggetti o partecipa.',
+      hinweis: 'Clicca su un oggetto e Mario ci va. “Zoom” lo segue di stanza in stanza. Il telescopio e il giradischi aprono un piccolo extra; al computer gira un video. Meteo, ora, stelle e feste sono reali.',
+      brummi: 'Chiama Brummi', foto: 'Scatta una foto', alarm: 'Allarme pompieri', raffer: 'Tempo accelerato (1 giorno in 2 min)', rafferAus: 'Ferma il tempo accelerato',
+      ton: '🔈 Audio sì', tonAus: '🔊 Audio no', musikTitel: 'Giradischi: cosa mettiamo?', walzer: 'Valzer',
+      keller: "In cantina le due pompe di calore funzionano come quelle vere ieri a quest'ora. Pannelli solari e batteria sono simulati (in base a sole e meteo).",
+      kalenderTitel: 'Stagioni e feste', gMitmachen: 'Partecipa', gKatze: 'La gatta Laura', gExtras: 'Extra',
+      feste: [['heute', 'Oggi (reale)'], ['fruehling', 'Primavera'], ['sommer', 'Estate'], ['herbst', 'Autunno'], ['winter', 'Inverno'], ['advent', 'Avvento'], ['nikolaus', 'San Nicola'], ['weihnachten', 'Natale'], ['silvester', 'San Silvestro'], ['ostern', 'Pasqua'], ['halloween', 'Halloween']],
+      besuchTitel: 'Invita qualcuno',
+      gaeste: [['post', 'Postino'], ['paket', 'Corriera dei pacchi'], ['nachbar', 'Vicino con cane'], ['kaffee', 'Visita per il caffè'], ['nachbarin', 'Vicina con torta'], ['freund', 'Amico a cena'], ['pizza', 'Fattorino della pizza'], ['klempner', 'Tecnico del riscaldamento'], ['feger', 'Spazzacamino'], ['kamerad', 'Collega pompiere'], ['wanderer', 'Escursionista'], ['kinder', 'Bambini dei vicini']], schippen: 'Spala la neve',
+      sterneTitel: 'Nel telescopio: il cielo sopra Stockhausen',
+      konfetti: 'Trappola di coriandoli', schwerkraft: 'Gravità spenta', disco: 'Disco in cantina', discoAus: 'Basta disco',
+      chaos: 'Non premere!', einkaufen: 'Manda a fare la spesa', zoom: 'Zoom', zoomAus: 'Tutta la casa',
+      essen: 'Servi da mangiare', licht: 'Luce sì/no', klopfen: 'Bussa', brief: 'Scrivi una lettera', zeitung: 'Giornale del paese',
+      futter: 'Dai da mangiare alla gatta', knaeuel: 'Lancia un gomitolo',
+      briefPlatz: 'Cosa vuoi scrivere a Mario?', senden: 'Imbuca',
+      briefHinweis: 'La lettera resta nel tuo browser; non viene inviato né salvato nulla.',
+      zeitungTitel: 'Giornale del paese di Stockhausen', keineTermine: 'Nessun evento in calendario nelle prossime due settimane.',
+      alleTermine: 'Tutti gli eventi su stockhausen-online.de (in tedesco)',
+      hunger: 'Fame', energie: 'Energia', spass: 'Divertimento', hygiene: 'Igiene',
+    }
+  : de
   ? {
       titel: 'Haus-Männchen', zurueck: 'Zurück zu ahne.de',
       beschreibung: 'Herr Hausmann und seine Katze Minka in ihrem Haus in Stockhausen. Zusehen, Gegenstände anklicken oder mitmachen.',
@@ -70,7 +95,10 @@ const texte = de
 ---
 <Basis sprache={sprache} seite="haus" titel={texte.titel} beschreibung={texte.beschreibung}>
   <section class="haus">
-    <a class="haus__zurueck" href={url(seiten.start[sprache])}>← {texte.zurueck}</a>
+    <div class="haus__oben">
+      <a class="haus__zurueck" href={url(seiten.start[it ? 'en' : sprache])}>← {texte.zurueck}</a>
+      {it ? <a class="haus__zurueck" href={url(seiten.haus.de)} lang="de">Deutsch</a> : <a class="haus__zurueck" href={url('it/casa/')} lang="it" hreflang="it">Italiano · Mario &amp; Laura</a>}
+    </div>
     <h1>{texte.titel}</h1>
     <p class="haus__intro">{texte.beschreibung}</p>
     <div class="haus__hud">
@@ -146,7 +174,7 @@ const texte = de
         <ul>
           {termine.map((t) => (
             <li>
-              <b>{new Date(t.tag + 'T12:00:00').toLocaleDateString(de ? 'de-DE' : 'en-GB', { weekday: 'short', day: '2-digit', month: '2-digit' })}</b>
+              <b>{new Date(t.tag + 'T12:00:00').toLocaleDateString(de ? 'de-DE' : it ? 'it-IT' : 'en-GB', { weekday: 'short', day: '2-digit', month: '2-digit' })}</b>
               {' '}{t.titel}{t.ort ? ` – ${t.ort}` : ''}
             </li>
           ))}
@@ -170,9 +198,19 @@ const texte = de
     <p class="haus__hinweis"><small>{texte.hinweis} {texte.keller}</small></p>
     <div id="haus-tagebuch" class="haus__tagebuch" aria-live="polite"></div>
   </section>
-  <script define:vars={{ sprache, wetter }}>
-    const DE = sprache === 'de';
-    const tr = (d, e) => (DE ? d : e);
+  <script define:vars={{ sprache, wetter, itDaten }}>
+    const DE = sprache === 'de', IT = sprache === 'it';
+    // Italienisch: jeder englische Text wird über das Wörterbuch (src/lib/haus-it.json) ersetzt – genaue Texte und
+    // Vorlagen mit Platzhaltern (Namen, Zahlen werden mitübersetzt). Herr Hausmann heißt dort Mario, Minka heißt Laura.
+    const IT_EXAKT = IT ? new Map(itDaten.exakt) : null;
+    const IT_MUSTER = IT ? itDaten.muster.map(([q, z]) => [new RegExp('^' + q + '$', 's'), z]) : [];
+    function itTxt(s) {
+      if (!IT || typeof s !== 'string' || !s) return s;
+      const e = IT_EXAKT.get(s); if (e !== undefined) return e;
+      for (const [re, z] of IT_MUSTER) { const m = s.match(re); if (m) return z.replace(/\{(\d)\}/g, (_, i) => itTxt(m[+i + 1])); }
+      return s;
+    }
+    const tr = (d, e) => (DE ? d : IT ? itTxt(e) : e);
     const cv = document.getElementById('haus-canvas');
     const g = cv.getContext('2d');
     // Spielkoordinaten 320×240, gezeichnet wird viermal so fein (1280×960, Viertelpixel), angezeigt 1:1
@@ -334,7 +372,7 @@ const texte = de
       return p.vd ? 'läuft' : 'aus';
     }
     const ARTNAME = { Heizen: tr('Heizen', 'heating'), Warmwasser: tr('Warmwasser', 'hot water'), Abtauen: tr('Abtauen', 'defrosting'), 'läuft': tr('in Betrieb', 'running'), aus: tr('aus', 'off') };
-    const zahl = (v) => (v == null ? '–' : v.toLocaleString(DE ? 'de-DE' : 'en-GB', { maximumFractionDigits: 1 }));
+    const zahl = (v) => (v == null ? '–' : v.toLocaleString(DE ? 'de-DE' : IT ? 'it-IT' : 'en-GB', { maximumFractionDigits: 1 }));
     function wpSatz(name, nr) {
       if (WPDATEN.fehler) return tr('Die Daten der Wärmepumpen konnte ich gerade nicht laden.', "I couldn't load the heat pump data just now.");
       if (!WPDATEN.pumpen) return tr('Moment, die Daten laden noch …', 'Hold on, the data is still loading …');
@@ -493,7 +531,8 @@ const texte = de
       lesen: 'takes a book from the shelf.', naschen: 'grabs a snack from the fridge.', kochen: 'cooks something.', essen: 'eats.',
       zeitung: 'reads the village paper.', fernsehen: 'watches TV.', feuer: 'lights the fireplace.', tuer: 'goes to the door.', brief: 'fetches a letter.',
       fuettern: "fills the cat's bowl.", streicheln: 'strokes Minka.', besuch: 'opens the door.', kaffee: 'has coffee with the neighbour.', pruefen: 'checks the heat pump.', akkupruefen: 'checks the battery.', milch: 'sleepily fetches a glass of milk.', gast: 'shows the heating engineer the heat pumps.', giessen: 'waters the plants.', eisenbahn: 'runs the model railway.', fische: 'feeds the fish in the aquarium.', spieluhr: 'winds up the music box.', eis: 'gets an ice cream from the freezer.', tee: 'makes himself some herbal tea.', maschine: 'fiddles with the weather machine.', disco: 'dances in the cellar disco.', wandelschlaf: 'carries on sleeping somewhere else.', toilette: 'goes to the loo.', aufraeumen: 'tidies up the mess.', einraeumen: 'puts the shopping in the fridge.', fahrrad: 'fixes his bicycle.', gymnastik: 'does his morning exercises.', umziehen: 'puts on a fresh shirt.', baden: 'takes a bubble bath.', rasieren: 'has a shave.', drucken: 'prints some photos.', globus: 'spins the globe.', backen: 'bakes a cake.', kaffeemaschine: 'makes himself a coffee.', sessellesen: 'reads in the armchair.', puzzle: 'does a jigsaw at the coffee table.', truhe: 'rummages in the old chest.', pferd: 'gives the old rocking horse a push.', saugen: 'vacuums the living room.', waesche: 'starts the washing machine.', abwaschen: 'does the washing-up.', zaehne: 'brushes his teeth.', brummi: 'greets Brummi.', auspacken: 'unpacks the parcel.', nachlegen: 'puts more wood on the fire.', vollmond: 'sleepily looks out of the window.',
-    };
+    };    if (IT) for (const k in TUN) TUN[k] = itTxt(TUN[k]);
+
 
     // ---------------------------------------------------------------- Zustand
     const nacht0 = schlafenszeit();
@@ -507,7 +546,7 @@ const texte = de
     let blase = null; // { text, bis }
 
     // ---------------------------------------------------------------- Katze Minka
-    const KNAME = 'Minka';
+    const KNAME = IT ? 'Laura' : 'Minka';
     const katze = { x: nacht0 ? 66 : 214, f: nacht0 ? 2 : 1, y: 0, dir: -1, ziel: null, tun: 'schlafen', zeit: 15 + Math.random() * 20, hunger: 70, klettern: null, schritt: 0, hoch: nacht0 ? 9 : 7, sprung: null, blase: null, laeuft: false, gespielt: 0 };
     katze.y = FOOT[katze.f];
     welt.napf = 0; welt.knaeuel = null;
@@ -527,7 +566,7 @@ const texte = de
     ];
     const NAPF = { f: 1, x: 54 };
     const KSATZ = { miau: tr('Miau!', 'Meow!'), schnurr: tr('Schnurr …', 'Purr …'), hunger: tr('Miau! Miaaau!', 'Meow! Meeeow!') };
-    function kSag(text, sek = 3) { katze.blase = { text, bis: spielzeit + sek }; if (/Fauch|Hiss/.test(text)) ton.fauch(); else if (/Mia|Meo/.test(text)) ton.miau(); }
+    function kSag(text, sek = 3) { text = itTxt(text); katze.blase = { text, bis: spielzeit + sek }; if (/Fauch|Hiss|Fff/.test(text)) ton.fauch(); else if (/Mia|Meo/.test(text)) ton.miau(); }
     function herz(x, y) { herzen.push({ x, y, t0: welt.t }); }
     function katzeRunter() { if (katze.hoch > 0 && !katze.sprung) katze.sprung = { von: katze.hoch, nach: 0, p: 0 }; }
     function katzeWaehle() {
@@ -612,13 +651,13 @@ const texte = de
     const uhrText = () => { const h = stunde(); return `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`; };
     function log(t) {
       const div = document.createElement('div');
-      div.textContent = `${uhrText()} – ${t}`;
+      div.textContent = `${uhrText()} – ${itTxt(t)}`;
       tagebuch.prepend(div);
       while (tagebuch.children.length > 60) tagebuch.lastChild.remove();
     }
     const NAME = tr('Herr Hausmann', 'Mr Hausmann');
     const gesagt = [];
-    function sag(text, sek = 5) { blase = { text, bis: spielzeit + sek }; gesagt.push(text); if (gesagt.length > 6) gesagt.shift(); log(DE ? `„${text}“` : `“${text}”`); }
+    function sag(text, sek = 5) { text = itTxt(text); blase = { text, bis: spielzeit + sek }; gesagt.push(text); if (gesagt.length > 6) gesagt.shift(); log(DE ? `„${text}“` : `“${text}”`); }
     // neuen Satz wählen, der nicht gerade erst gesagt wurde (sonst null)
     function neu(fn) { for (let i = 0; i < 6; i++) { const t = fn(); if (!gesagt.includes(t)) return t; } return null; }
 
@@ -2872,13 +2911,14 @@ const texte = de
         g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillText(r.n.toUpperCase(), x + 1, y + 1);
         g.fillStyle = 'rgba(240,240,220,0.85)'; g.fillText(r.n.toUpperCase(), x, y);
       });
-      zText.forEach((z) => { g.font = `bold ${Math.round(z.gross * 1.6)}px ui-monospace, monospace`; g.fillStyle = `rgba(240,240,255,${z.a})`; g.fillText(z.t, sx(z.x), sy(z.y)); });
+      zText.forEach((z) => { g.font = `bold ${Math.round(z.gross * 1.6)}px ui-monospace, monospace`; g.fillStyle = `rgba(240,240,255,${z.a})`; g.fillText(itTxt(z.t), sx(z.x), sy(z.y)); });
       if (blase && spielzeit < blase.bis) sprechblase(blase.text, sx(man.x), sy(man.y - (man.taetigkeit === 'schlafen' ? 18 : 24)), bp);
       if (besuch && besuch.blase && spielzeit < besuch.blase.bis) sprechblase(besuch.blase.text, sx(besuch.x), sy(besuch.y - (besuch.phase === 'drin' && besuch.g.drin === 'tisch' ? 20 : besuch.g.klein ? 17 : 24)), bp);
       if (welt.brummi && welt.brummi.blase && spielzeit < welt.brummi.blase.bis) sprechblase(welt.brummi.blase.text, sx(welt.brummi.x), sy(welt.brummi.y - 6), Math.round(bp * 0.85));
       if (katze.blase && spielzeit < katze.blase.bis) sprechblase(katze.blase.text, sx(katze.x), sy(katze.y - katze.hoch - 10), Math.round(bp * 0.85));
     }
     function sprechblase(text, kx, ky, bp) {
+      text = itTxt(text);
       g.font = `600 ${bp}px system-ui, sans-serif`;
       const zh = Math.round(bp * 1.25), maxW = Math.min(820, 340 * bp / 22), worte = text.split(' '), zeilen = [];
       let z = '';
@@ -3234,7 +3274,7 @@ const texte = de
         }
         sg.fillStyle = '#E8E0A0'; sg.fillText(tr('Mond', 'Moon'), mx + 15, my + 4);
       }
-      const uhr = new Date(t).toLocaleTimeString(DE ? 'de-DE' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+      const uhr = new Date(t).toLocaleTimeString(DE ? 'de-DE' : IT ? 'it-IT' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
       const mondText = `${tr('Mond', 'Moon')}: ${phasenName(m)} (${Math.round(m.licht * 100)} % ${tr('beleuchtet', 'lit')}), ${mh.alt > 0 ? tr('über dem Horizont', 'above the horizon') : tr('unter dem Horizont', 'below the horizon')}.`;
       document.getElementById('haus-sterne-text').textContent =
         `${tr('Himmel über Stockhausen um', 'Sky over Stockhausen at')} ${uhr} ${tr('Uhr', '')} (${tr('Mitte = senkrecht über dir, Rand = Horizont', 'centre = straight overhead, edge = horizon')}). ${mondText} ` +
@@ -3777,7 +3817,7 @@ const texte = de
         c2.drawImage(cv, 0, 0);
         c2.fillStyle = '#0a0c18'; c2.fillRect(0, cv.height, bild.width, leiste);
         c2.fillStyle = '#f2d27a'; c2.font = '600 26px system-ui, sans-serif'; c2.textBaseline = 'middle';
-        const datum = new Date().toLocaleDateString(DE ? 'de-DE' : 'en-GB');
+        const datum = new Date().toLocaleDateString(DE ? 'de-DE' : IT ? 'it-IT' : 'en-GB');
         c2.fillText(`${tr('Herr Hausmann', 'Mr Hausmann')} · www.ahne.de/haus · ${datum} ${uhrText()}`, 20, cv.height + leiste / 2);
         bild.toBlob((blob) => {
           if (!blob) return;
@@ -3999,6 +4039,7 @@ const texte = de
     .haus__aktionen button.haus__verboten { background: linear-gradient(180deg, #d8402f, #8a1a14); border-color: #ff8a7a; color: #fff; font-weight: 700; box-shadow: 0 0 14px rgb(255 80 60 / .35); }
     .haus__aktionen button.haus__verboten:hover { background: linear-gradient(180deg, #f0503a, #a8201a); }
     .haus__aktionen button[hidden] { display: none; }
+    .haus__oben { display: flex; flex-wrap: wrap; gap: 8px; }
     .haus__zurueck { display: inline-block; margin: .25rem 0 .75rem; font-size: .9rem; color: var(--akzent); border-color: rgb(242 210 122 / .35); }
     .haus__tonknopf { font-size: .85rem; }
     .haus__brief { margin-top: .75rem; display: grid; gap: .4rem; }

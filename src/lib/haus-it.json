@@ -1,0 +1,2162 @@
+{
+"exakt": [
+[
+"Happy New Year!",
+"Buon anno!"
+],
+[
+"It's New Year's Eve! I'm looking forward to the fireworks.",
+"È San Silvestro! Non vedo l'ora dei fuochi d'artificio."
+],
+[
+"Happy New Year, Stockhausen!",
+"Buon anno, Stockhausen!"
+],
+[
+"Merry Christmas! There are presents under the tree.",
+"Buon Natale! Ci sono regali sotto l'albero."
+],
+[
+"The Christmas tree looks so pretty.",
+"L'albero di Natale è proprio bello."
+],
+[
+"It's St Nicholas Day! Let's see what's in the boot.",
+"È San Nicola! Vediamo cosa c'è nello stivale."
+],
+[
+"The first Advent candle is lit.",
+"È accesa la prima candela dell'Avvento."
+],
+[
+"The pumpkin by the door is grinning.",
+"La zucca davanti alla porta sorride."
+],
+[
+"Happy Easter! There are eggs hidden in the garden.",
+"Buona Pasqua! In giardino ci sono uova nascoste."
+],
+[
+"The tree in the garden is in blossom!",
+"L'albero in giardino è in fiore!"
+],
+[
+"Lovely summer in the Vogelsberg.",
+"Che bella estate nel Vogelsberg."
+],
+[
+"The leaves are turning.",
+"Le foglie cambiano colore."
+],
+[
+"It's wintry outside.",
+"Fuori è proprio inverno."
+],
+[
+"hot water",
+"acqua calda"
+],
+[
+"en-GB",
+"it-IT"
+],
+[
+"I couldn't load the heat pump data just now.",
+"Non sono riuscito a caricare i dati delle pompe di calore."
+],
+[
+"Hold on, the data is still loading …",
+"Un attimo, i dati si stanno ancora caricando …"
+],
+[
+"Attic",
+"Soffitta"
+],
+[
+"Bedroom",
+"Camera da letto"
+],
+[
+"Bath",
+"Bagno"
+],
+[
+"Study",
+"Studio"
+],
+[
+"Hall",
+"Ingresso"
+],
+[
+"Kitchen",
+"Cucina"
+],
+[
+"Living room",
+"Soggiorno"
+],
+[
+"Cellar",
+"Cantina"
+],
+[
+"Old chest",
+"Vecchio baule"
+],
+[
+"Record player",
+"Giradischi"
+],
+[
+"Workbench",
+"Banco da lavoro"
+],
+[
+"Telescope",
+"Telescopio"
+],
+[
+"Rocking chair",
+"Sedia a dondolo"
+],
+[
+"Model railway",
+"Trenino elettrico"
+],
+[
+"Rocking horse",
+"Cavallo a dondolo"
+],
+[
+"Bed",
+"Letto"
+],
+[
+"Bedside table",
+"Comodino"
+],
+[
+"Chest with music box",
+"Cassettone con carillon"
+],
+[
+"Dumbbells and mat",
+"Manubri e tappetino"
+],
+[
+"Wardrobe",
+"Armadio"
+],
+[
+"Bathtub",
+"Vasca da bagno"
+],
+[
+"Toilet",
+"WC"
+],
+[
+"Mirror cabinet",
+"Armadietto a specchio"
+],
+[
+"Sink",
+"Lavandino"
+],
+[
+"Pinboard",
+"Bacheca"
+],
+[
+"Computer",
+"Computer"
+],
+[
+"Photo printer",
+"Stampante fotografica"
+],
+[
+"Bookshelf",
+"Libreria"
+],
+[
+"Globe",
+"Mappamondo"
+],
+[
+"Coat rack",
+"Appendiabiti"
+],
+[
+"Fridge",
+"Frigorifero"
+],
+[
+"Stove",
+"Fornello"
+],
+[
+"Oven",
+"Forno"
+],
+[
+"Coffee machine",
+"Macchina del caffè"
+],
+[
+"Table",
+"Tavolo"
+],
+[
+"TV",
+"TV"
+],
+[
+"Aquarium",
+"Acquario"
+],
+[
+"Pendulum clock",
+"Orologio a pendolo"
+],
+[
+"Sofa",
+"Divano"
+],
+[
+"Coffee table",
+"Tavolino"
+],
+[
+"Armchair",
+"Poltrona"
+],
+[
+"Floor lamp",
+"Lampada da terra"
+],
+[
+"Fireplace",
+"Camino"
+],
+[
+"Heat pump 1",
+"Pompa di calore 1"
+],
+[
+"Heat pump 2",
+"Pompa di calore 2"
+],
+[
+"Hot water tank",
+"Bollitore"
+],
+[
+"Battery",
+"Batteria"
+],
+[
+"Weather machine",
+"Macchina del meteo"
+],
+[
+"Bicycle",
+"Bicicletta"
+],
+[
+"Chest freezer",
+"Congelatore"
+],
+[
+"Inverter",
+"Inverter"
+],
+[
+"Washing machine",
+"Lavatrice"
+],
+[
+"Shelf",
+"Scaffale"
+],
+[
+"Houseplant",
+"Pianta"
+],
+[
+"Vacuum cleaner",
+"Aspirapolvere"
+],
+[
+"goes to bed.",
+"va a letto."
+],
+[
+"puts on a record.",
+"mette su un disco."
+],
+[
+"tinkers with a little drone.",
+"armeggia con un piccolo drone."
+],
+[
+"looks through the telescope.",
+"guarda nel telescopio."
+],
+[
+"has a rest.",
+"si riposa."
+],
+[
+"takes a shower.",
+"fa la doccia."
+],
+[
+"washes his hands.",
+"si lava le mani."
+],
+[
+"sits down at the computer.",
+"si siede al computer."
+],
+[
+"takes a book from the shelf.",
+"prende un libro dalla libreria."
+],
+[
+"grabs a snack from the fridge.",
+"prende uno spuntino dal frigo."
+],
+[
+"cooks something.",
+"cucina qualcosa."
+],
+[
+"eats.",
+"mangia."
+],
+[
+"reads the village paper.",
+"legge il giornale del paese."
+],
+[
+"watches TV.",
+"guarda la TV."
+],
+[
+"lights the fireplace.",
+"accende il camino."
+],
+[
+"goes to the door.",
+"va alla porta."
+],
+[
+"fetches a letter.",
+"va a prendere una lettera."
+],
+[
+"fills the cat's bowl.",
+"riempie la ciotola della gatta."
+],
+[
+"strokes Minka.",
+"accarezza Laura."
+],
+[
+"opens the door.",
+"apre la porta."
+],
+[
+"has coffee with the neighbour.",
+"prende un caffè con il vicino."
+],
+[
+"checks the heat pump.",
+"controlla la pompa di calore."
+],
+[
+"checks the battery.",
+"controlla la batteria."
+],
+[
+"sleepily fetches a glass of milk.",
+"va a prendersi un bicchiere di latte, mezzo addormentato."
+],
+[
+"shows the heating engineer the heat pumps.",
+"mostra le pompe di calore al tecnico."
+],
+[
+"waters the plants.",
+"annaffia le piante."
+],
+[
+"runs the model railway.",
+"fa girare il trenino."
+],
+[
+"feeds the fish in the aquarium.",
+"dà da mangiare ai pesci dell'acquario."
+],
+[
+"winds up the music box.",
+"carica il carillon."
+],
+[
+"gets an ice cream from the freezer.",
+"prende un gelato dal congelatore."
+],
+[
+"makes himself some herbal tea.",
+"si prepara una tisana."
+],
+[
+"fiddles with the weather machine.",
+"armeggia con la macchina del meteo."
+],
+[
+"dances in the cellar disco.",
+"balla nella discoteca in cantina."
+],
+[
+"carries on sleeping somewhere else.",
+"continua a dormire da un'altra parte."
+],
+[
+"goes to the loo.",
+"va in bagno."
+],
+[
+"tidies up the mess.",
+"mette in ordine."
+],
+[
+"puts the shopping in the fridge.",
+"mette la spesa nel frigo."
+],
+[
+"fixes his bicycle.",
+"ripara la bicicletta."
+],
+[
+"does his morning exercises.",
+"fa la ginnastica del mattino."
+],
+[
+"puts on a fresh shirt.",
+"si mette una camicia pulita."
+],
+[
+"takes a bubble bath.",
+"fa un bagno di schiuma."
+],
+[
+"has a shave.",
+"si fa la barba."
+],
+[
+"prints some photos.",
+"stampa alcune foto."
+],
+[
+"spins the globe.",
+"fa girare il mappamondo."
+],
+[
+"bakes a cake.",
+"prepara una torta."
+],
+[
+"makes himself a coffee.",
+"si fa un caffè."
+],
+[
+"reads in the armchair.",
+"legge in poltrona."
+],
+[
+"does a jigsaw at the coffee table.",
+"fa un puzzle al tavolino."
+],
+[
+"rummages in the old chest.",
+"fruga nel vecchio baule."
+],
+[
+"gives the old rocking horse a push.",
+"dà una spinta al vecchio cavallo a dondolo."
+],
+[
+"vacuums the living room.",
+"passa l'aspirapolvere in soggiorno."
+],
+[
+"starts the washing machine.",
+"accende la lavatrice."
+],
+[
+"does the washing-up.",
+"lava i piatti."
+],
+[
+"brushes his teeth.",
+"si lava i denti."
+],
+[
+"greets Brummi.",
+"saluta Brummi."
+],
+[
+"unpacks the parcel.",
+"apre il pacco."
+],
+[
+"puts more wood on the fire.",
+"mette altra legna sul fuoco."
+],
+[
+"sleepily looks out of the window.",
+"guarda dalla finestra, mezzo addormentato."
+],
+[
+"Meow!",
+"Miao!"
+],
+[
+"Purr …",
+"Rrrr …"
+],
+[
+"Meow! Meeeow!",
+"Miao! Miaaao!"
+],
+[
+"Mr Hausmann",
+"Mario"
+],
+[
+"Lovely weather today!",
+"Che bel tempo oggi!"
+],
+[
+"A few clouds over the Vogelsberg.",
+"Qualche nuvola sul Vogelsberg."
+],
+[
+"Grey skies today.",
+"Cielo grigio oggi."
+],
+[
+"So foggy I can hardly see next door.",
+"C'è così tanta nebbia che non vedo nemmeno la casa accanto."
+],
+[
+"It's drizzling. Glad I'm indoors.",
+"Pioviggina. Meno male che sono in casa."
+],
+[
+"It's raining. Glad I'm indoors.",
+"Piove. Meno male che sono in casa."
+],
+[
+"It's snowing! Everything's turning white.",
+"Nevica! Diventa tutto bianco."
+],
+[
+"Whoa, a thunderstorm!",
+"Accidenti, un temporale!"
+],
+[
+"I'm doing great, thanks!",
+"Sto benissimo, grazie!"
+],
+[
+"Not bad, but I'm hungry.",
+"Non male, ma ho fame."
+],
+[
+"I'm pretty tired.",
+"Sono piuttosto stanco."
+],
+[
+"I'm a bit bored.",
+"Mi annoio un po'."
+],
+[
+"I could use a shower.",
+"Una doccia non mi farebbe male."
+],
+[
+"Good morning, Stockhausen!",
+"Buongiorno, Stockhausen!"
+],
+[
+"Coffee first.",
+"Prima un caffè."
+],
+[
+"What shall I do today?",
+"Cosa faccio oggi?"
+],
+[
+"It's cosy in here.",
+"Si sta bene qui dentro."
+],
+[
+"I should clean the windows.",
+"Dovrei pulire le finestre."
+],
+[
+"What an evening sky!",
+"Che cielo stasera!"
+],
+[
+"It'll be dark soon.",
+"Tra poco fa buio."
+],
+[
+"The village is so quiet at night.",
+"Di notte il paese è così tranquillo."
+],
+[
+"I really ought to be asleep.",
+"Dovrei proprio dormire."
+],
+[
+"Hello to you too! Nice of you to write.",
+"Ciao anche a te! Che bello che mi scrivi."
+],
+[
+"Why not serve me a meal?",
+"Perché non mi porti qualcosa da mangiare?"
+],
+[
+"Have a look at the village paper below the house!",
+"Dai un'occhiata al giornale del paese sotto la casa!"
+],
+[
+"My drone in the attic almost flies!",
+"Il mio drone in soffitta vola quasi!"
+],
+[
+"Football? I like watching it on TV.",
+"Il calcio? Mi piace guardarlo in TV."
+],
+[
+"You're welcome!",
+"Prego!"
+],
+[
+"Good question! Let me think about it.",
+"Bella domanda! Ci devo pensare."
+],
+[
+"Thanks for your letter!",
+"Grazie per la tua lettera!"
+],
+[
+"How nice, mail for me!",
+"Che bello, posta per me!"
+],
+[
+"I'll stick your letter on the fridge.",
+"Attacco la tua lettera al frigo."
+],
+[
+"Oh, it's you! Do come again.",
+"Ah, sei tu! Torna pure a trovarmi."
+],
+[
+"Hello? … Nobody there. Odd.",
+"Chi è? … Nessuno. Strano."
+],
+[
+"Hi there! Nice of you to drop by.",
+"Ciao! Che bello che passi."
+],
+[
+"Mr Hausmann turns off the light.",
+"Mario spegne la luce."
+],
+[
+"There, now it'll get nice and warm.",
+"Ecco, adesso si sta bello caldo."
+],
+[
+"I'll put another log on.",
+"Metto un altro ciocco."
+],
+[
+"A new book – great!",
+"Un libro nuovo – fantastico!"
+],
+[
+"Spare parts for my drone!",
+"Pezzi di ricambio per il mio drone!"
+],
+[
+"Cat food for Minka.",
+"Cibo per Laura."
+],
+[
+"A warm woolly jumper!",
+"Un caldo maglione di lana!"
+],
+[
+"New light bulbs for the cellar.",
+"Lampadine nuove per la cantina."
+],
+[
+"What a lovely full moon …",
+"Che bella luna piena …"
+],
+[
+"Let's see if there's any mail.",
+"Vediamo se c'è posta."
+],
+[
+"Where is the off switch … THERE!",
+"Dov'è l'interruttore … ECCOLO!"
+],
+[
+"The weather machine. Better not touch it!",
+"La macchina del meteo. Meglio non toccarla!"
+],
+[
+"A hot tea helps.",
+"Un tè caldo aiuta."
+],
+[
+"Camomile with honey, just the thing.",
+"Camomilla con miele, ci vuole proprio."
+],
+[
+"The chain needs some oil.",
+"La catena ha bisogno di un po' d'olio."
+],
+[
+"The tyre needs a bit more air.",
+"La gomma è un po' sgonfia."
+],
+[
+"An ice cream in this heat!",
+"Un gelato con questo caldo!"
+],
+[
+"There's always room for ice cream.",
+"Per un gelato c'è sempre posto."
+],
+[
+"Feeding time, fishies!",
+"È ora della pappa, pesciolini!"
+],
+[
+"Hungry, are we?",
+"Avete fame, eh?"
+],
+[
+"Time for a cosy read.",
+"Adesso una bella lettura."
+],
+[
+"Now, where was I?",
+"Allora, dov'ero rimasto?"
+],
+[
+"Where does this piece go?",
+"Dove va questo pezzo?"
+],
+[
+"Just a few more pieces …",
+"Ancora qualche pezzo …"
+],
+[
+"All aboard!",
+"In carrozza!"
+],
+[
+"Choo choo! The train is leaving.",
+"Ciuf ciuf! Il treno parte."
+],
+[
+"Oh, the old holiday photos!",
+"Oh, le vecchie foto delle vacanze!"
+],
+[
+"My first teddy – I still have it!",
+"Il mio primo orsacchiotto – ce l'ho ancora!"
+],
+[
+"Letters from long ago … lovely.",
+"Lettere di tanto tempo fa … che belle."
+],
+[
+"My old school exercise books!",
+"I miei vecchi quaderni di scuola!"
+],
+[
+"I used to play with this as a child.",
+"Da bambino ci giocavo sempre."
+],
+[
+"Laundry day.",
+"Giorno di bucato."
+],
+[
+"The plant is thirsty.",
+"La pianta ha sete."
+],
+[
+"There, a little water.",
+"Ecco, un po' d'acqua."
+],
+[
+"Brush my teeth, then off to bed.",
+"Lavo i denti e poi a letto."
+],
+[
+"Hi Brummi! Sure, go ahead and charge.",
+"Ciao Brummi! Certo, ricaricati pure."
+],
+[
+"Let's see what's new.",
+"Vediamo che novità ci sono."
+],
+[
+"I like reading the paper in peace.",
+"Il giornale mi piace leggerlo in pace."
+],
+[
+"Interesting, interesting …",
+"Interessante, interessante …"
+],
+[
+"Thanks, delicious!",
+"Grazie, buonissimo!"
+],
+[
+"A warm soup – just what I needed!",
+"Una zuppa calda – proprio quello che mi serviva!"
+],
+[
+"Huh? How did I get here?",
+"Eh? Come sono arrivato qui?"
+],
+[
+"Whoa! Have I been sleepwalking again?",
+"Accidenti! Sono di nuovo sonnambulo?"
+],
+[
+"What a party!",
+"Che festa!"
+],
+[
+"There, everything back in its place.",
+"Ecco, tutto di nuovo al suo posto."
+],
+[
+"Phew! Who pressed that button again?",
+"Uff! Chi ha premuto di nuovo quel pulsante?"
+],
+[
+"Mr Hausmann switches off the weather machine.",
+"Mario spegne la macchina del meteo."
+],
+[
+"Ah, that tea is lovely.",
+"Ah, che buono questo tè."
+],
+[
+"Runs like clockwork again!",
+"Va di nuovo come un orologio!"
+],
+[
+"There, all put away.",
+"Ecco, tutto sistemato."
+],
+[
+"The cake is ready!",
+"La torta è pronta!"
+],
+[
+"There, a fresh shirt!",
+"Ecco, una camicia pulita!"
+],
+[
+"That goes on the pinboard.",
+"Questa va in bacheca."
+],
+[
+"Ah, that hits the spot!",
+"Ah, ci voleva proprio!"
+],
+[
+"Done! The jigsaw is finished.",
+"Fatto! Il puzzle è finito."
+],
+[
+"Oops, nearly dozed off …",
+"Ops, stavo quasi per addormentarmi …"
+],
+[
+"Well rested!",
+"Che bella dormita!"
+],
+[
+"The fire has burnt down.",
+"Il fuoco si è spento."
+],
+[
+"Mr Hausmann is well again.",
+"Mario è guarito."
+],
+[
+"Finally feeling better!",
+"Finalmente sto meglio!"
+],
+[
+"Atchoo!",
+"Etciù!"
+],
+[
+"Atchoo! Atchoo!",
+"Etciù! Etciù!"
+],
+[
+"Atchoo! … Oh dear.",
+"Etciù! … Povero me."
+],
+[
+"The laundry is done and hangs in the cellar to dry.",
+"Il bucato è pronto e asciuga in cantina."
+],
+[
+"There, lights back on.",
+"Ecco, di nuovo luce."
+],
+[
+"Mr Hausmann reads your letter.",
+"Mario legge la tua lettera."
+],
+[
+"The postman",
+"Il postino"
+],
+[
+"Mail for you!",
+"Posta per te!"
+],
+[
+"Thank you!",
+"Grazie!"
+],
+[
+"Have a nice day!",
+"Buona giornata!"
+],
+[
+"The parcel courier",
+"La corriera dei pacchi"
+],
+[
+"A parcel for you!",
+"Un pacco per te!"
+],
+[
+"Oh, I wonder what's inside?",
+"Oh, chissà cosa c'è dentro?"
+],
+[
+"Enjoy unpacking!",
+"Buon divertimento!"
+],
+[
+"The neighbour",
+"Il vicino"
+],
+[
+"In this rain? Take an umbrella!",
+"Con questa pioggia? Prendi l'ombrello!"
+],
+[
+"Have fun, nice weather for it!",
+"Divertiti, c'è un bel tempo!"
+],
+[
+"Hi! I'm taking the dog for a walk.",
+"Ciao! Porto a spasso il cane."
+],
+[
+"See you soon!",
+"A presto!"
+],
+[
+"Hi! Got time for a coffee?",
+"Ciao! Hai tempo per un caffè?"
+],
+[
+"Sure, come in!",
+"Certo, entra pure!"
+],
+[
+"The coffee is good!",
+"Il caffè è buono!"
+],
+[
+"And the cake is home-made.",
+"E la torta è fatta in casa."
+],
+[
+"How's Minka?",
+"Come sta Laura?"
+],
+[
+"What are you up to this weekend?",
+"Cosa fai questo fine settimana?"
+],
+[
+"Your house is really cosy.",
+"Casa tua è davvero accogliente."
+],
+[
+"Great, she sleeps nearly all day.",
+"Benissimo, dorme quasi tutto il giorno."
+],
+[
+"Maybe a bit of tinkering.",
+"Forse un po' di bricolage."
+],
+[
+"Thanks, I like it here.",
+"Grazie, qui mi trovo bene."
+],
+[
+"Right, I'd better be off. Thanks!",
+"Bene, devo andare. Grazie!"
+],
+[
+"Come again soon!",
+"Torna presto!"
+],
+[
+"I've baked an apple cake – here's a slice for you!",
+"Ho fatto una torta di mele – eccone una fetta per te!"
+],
+[
+"Oh, how kind! Thank you!",
+"Oh, che gentile! Grazie!"
+],
+[
+"Enjoy it!",
+"Buon appetito!"
+],
+[
+"A friend",
+"Un amico"
+],
+[
+"Hi! I'm here for dinner.",
+"Ciao! Sono qui per la cena."
+],
+[
+"Come in, dinner is ready!",
+"Entra, la cena è pronta!"
+],
+[
+"This tastes great!",
+"È buonissimo!"
+],
+[
+"Thanks, home-cooked!",
+"Grazie, fatto in casa!"
+],
+[
+"What's new with you?",
+"Che novità ci sono?"
+],
+[
+"Minka chased a moth the other day.",
+"L'altro giorno Laura ha inseguito una falena."
+],
+[
+"I'm building a little drone.",
+"Sto costruendo un piccolo drone."
+],
+[
+"The heat pumps are running well.",
+"Le pompe di calore funzionano bene."
+],
+[
+"Thanks for a lovely evening!",
+"Grazie per la bella serata!"
+],
+[
+"Any time, see you soon!",
+"Quando vuoi, a presto!"
+],
+[
+"The pizza courier",
+"Il fattorino della pizza"
+],
+[
+"A pizza for Mr Hausmann!",
+"Una pizza per Mario!"
+],
+[
+"Thanks, it smells delicious!",
+"Grazie, che profumo!"
+],
+[
+"Enjoy your meal!",
+"Buon appetito!"
+],
+[
+"The heating engineer",
+"Il tecnico del riscaldamento"
+],
+[
+"Good morning! I've come to check the heat pumps.",
+"Buongiorno! Sono qui per controllare le pompe di calore."
+],
+[
+"Sure, they're in the cellar.",
+"Certo, sono in cantina."
+],
+[
+"Let's have a look …",
+"Diamo un'occhiata …"
+],
+[
+"Pressure and filters look fine. All good!",
+"Pressione e filtri sono a posto. Tutto bene!"
+],
+[
+"Great, thanks a lot!",
+"Ottimo, grazie mille!"
+],
+[
+"The chimney sweep",
+"Lo spazzacamino"
+],
+[
+"Hello! I'm sweeping the chimney today.",
+"Buongiorno! Oggi pulisco il camino."
+],
+[
+"Great – and you bring luck too!",
+"Ottimo – e porti anche fortuna!"
+],
+[
+"So they say. I'll climb onto the roof.",
+"Così si dice. Salgo sul tetto."
+],
+[
+"A fellow firefighter",
+"Un collega dei pompieri"
+],
+[
+"Hi! You remember the next training session?",
+"Ciao! Ti ricordi della prossima esercitazione?"
+],
+[
+"Of course, I'll be there!",
+"Certo, ci sarò!"
+],
+[
+"Great, see you then!",
+"Perfetto, a presto!"
+],
+[
+"A hiker",
+"Un'escursionista"
+],
+[
+"Hello! Could I have a glass of water?",
+"Salve! Potrei avere un bicchiere d'acqua?"
+],
+[
+"Of course, here you go!",
+"Certo, ecco qui!"
+],
+[
+"Thanks! It's lovely here in the Vogelsberg.",
+"Grazie! È bellissimo qui nel Vogelsberg."
+],
+[
+"The neighbours’ children",
+"I bambini dei vicini"
+],
+[
+"Trick or treat!",
+"Dolcetto o scherzetto!"
+],
+[
+"Here, sweets for you!",
+"Ecco, dei dolcetti per voi!"
+],
+[
+"Our ball flew into your garden!",
+"La nostra palla è finita nel tuo giardino!"
+],
+[
+"No problem, go and get it!",
+"Nessun problema, andate a prenderla!"
+],
+[
+"Thanks!",
+"Grazie!"
+],
+[
+"Morning! I'll clear the path.",
+"Buongiorno! Spalo il vialetto."
+],
+[
+"The neighbour is shovelling snow in front of the house.",
+"Il vicino spala la neve davanti alla casa."
+],
+[
+"The doorbell rings.",
+"Suona il campanello."
+],
+[
+"Oh, a visitor!",
+"Oh, una visita!"
+],
+[
+"Hm, nobody home? I'll come back another time.",
+"Mmh, non c'è nessuno? Tornerò un'altra volta."
+],
+[
+"Hiss!",
+"Fff!"
+],
+[
+"The chimney sweep is at work on the roof.",
+"Lo spazzacamino lavora sul tetto."
+],
+[
+"The bakery van! Fresh bread rolls.",
+"Il furgone del panettiere! Panini freschi."
+],
+[
+"The school bus drives through the village.",
+"Lo scuolabus attraversa il paese."
+],
+[
+"The school bus brings the children home.",
+"Lo scuolabus riporta a casa i bambini."
+],
+[
+"The bakery van drives through the village, ringing its bell.",
+"Il furgone del panettiere attraversa il paese suonando la campanella."
+],
+[
+"The farmer is sowing the field.",
+"Il contadino semina il campo."
+],
+[
+"They are harvesting the grain outside.",
+"Fuori si miete il grano."
+],
+[
+"The tractor is ploughing the field.",
+"Il trattore ara il campo."
+],
+[
+"The lights are coming on in the village.",
+"In paese si accendono le luci."
+],
+[
+"Hm? Coming, coming …",
+"Eh? Arrivo, arrivo …"
+],
+[
+"The camera follows Mr Hausmann.",
+"La telecamera segue Mario."
+],
+[
+"Back to the whole house.",
+"Di nuovo tutta la casa."
+],
+[
+"You put a warm soup on the table.",
+"Metti una zuppa calda in tavola."
+],
+[
+"You put a meal on the table.",
+"Metti un pasto in tavola."
+],
+[
+"Do I smell food?",
+"Sento odore di cibo?"
+],
+[
+"You turn the light on.",
+"Accendi la luce."
+],
+[
+"You turn the light off.",
+"Spegni la luce."
+],
+[
+"Hey, I was sleeping!",
+"Ehi, stavo dormendo!"
+],
+[
+"Lights during the day? Fine.",
+"La luce di giorno? Va bene."
+],
+[
+"Guess it's bedtime then. Good night!",
+"Allora vado a dormire. Buonanotte!"
+],
+[
+"Who turned off the light?",
+"Chi ha spento la luce?"
+],
+[
+"You knock on the front door.",
+"Bussi alla porta di casa."
+],
+[
+"Who's knocking?",
+"Chi bussa?"
+],
+[
+"Sound on.",
+"Audio attivo."
+],
+[
+"Sound off.",
+"Audio disattivato."
+],
+[
+"Brummi is already here.",
+"Brummi è già qui."
+],
+[
+"Your letter drops through the letter slot.",
+"La tua lettera cade nella buca."
+],
+[
+"Mail? At this hour?",
+"Posta? A quest'ora?"
+],
+[
+"I'm not feeling too good.",
+"Non mi sento molto bene."
+],
+[
+"I'd better stay in today.",
+"Oggi è meglio che resti in casa."
+],
+[
+"A cup of tea would be nice.",
+"Una tazza di tè sarebbe bella."
+],
+[
+"My nose just keeps running …",
+"Mi cola il naso senza sosta …"
+],
+[
+"Music? Good idea!",
+"Musica? Buona idea!"
+],
+[
+"The calendar shows the real date again.",
+"Il calendario mostra di nuovo la data reale."
+],
+[
+"Oh, what's today?",
+"Oh, che giorno è oggi?"
+],
+[
+"There is already a visitor.",
+"C'è già una visita."
+],
+[
+"Big Dipper",
+"Grande Carro"
+],
+[
+"Cassiopeia",
+"Cassiopea"
+],
+[
+"Orion",
+"Orione"
+],
+[
+"Summer Triangle",
+"Triangolo estivo"
+],
+[
+"Pegasus",
+"Pegaso"
+],
+[
+"Gemini",
+"Gemelli"
+],
+[
+"Pleiades",
+"Pleiadi"
+],
+[
+"Pole Star",
+"Stella Polare"
+],
+[
+"new moon",
+"luna nuova"
+],
+[
+"full moon",
+"luna piena"
+],
+[
+"waxing crescent",
+"luna crescente"
+],
+[
+"waning crescent",
+"luna calante"
+],
+[
+"first quarter",
+"primo quarto"
+],
+[
+"last quarter",
+"ultimo quarto"
+],
+[
+"waxing gibbous",
+"gibbosa crescente"
+],
+[
+"waning gibbous",
+"gibbosa calante"
+],
+[
+"Moon",
+"Luna"
+],
+[
+"above the horizon",
+"sopra l'orizzonte"
+],
+[
+"below the horizon",
+"sotto l'orizzonte"
+],
+[
+"Sky over Stockhausen at",
+"Il cielo sopra Stockhausen alle"
+],
+[
+"centre = straight overhead, edge = horizon",
+"centro = proprio sopra di te, bordo = orizzonte"
+],
+[
+"It's daytime – the stars are too faint to see; the map shows where they are. ",
+"Adesso è giorno – le stelle sono troppo deboli per vederle; la mappa mostra dove sono. "
+],
+[
+"Visible",
+"Visibili"
+],
+[
+"Mr Hausmann is out shopping.",
+"Mario è a fare la spesa."
+],
+[
+"The pager goes off, but Mr Hausmann has a cold and calls in sick.",
+"Suona il cercapersone, ma Mario è raffreddato e si dà malato."
+],
+[
+"I can't go with this cold.",
+"Con questo raffreddore non posso venire."
+],
+[
+"Mr Hausmann is already out on a call.",
+"Mario è già in intervento."
+],
+[
+"The pager goes off: the fire brigade is called out!",
+"Suona il cercapersone: chiamata per i vigili del fuoco!"
+],
+[
+"Call-out! I've got to go!",
+"Intervento! Devo andare!"
+],
+[
+"Oh, a call-out! Good luck!",
+"Oh, un intervento! In bocca al lupo!"
+],
+[
+"I'll be off then. Good luck!",
+"Allora vado. In bocca al lupo!"
+],
+[
+"Mr Hausmann is already out shopping.",
+"Mario è già a fare la spesa."
+],
+[
+"Mr Hausmann is out on a call.",
+"Mario è in intervento."
+],
+[
+"Mr Hausmann is asleep. Shopping can wait.",
+"Mario dorme. La spesa può aspettare."
+],
+[
+"With this cold I'd better stay home.",
+"Con questo raffreddore è meglio che resti a casa."
+],
+[
+"Just popping out to the shops.",
+"Faccio un salto a fare la spesa."
+],
+[
+"The fridge is nearly empty – off to the shops!",
+"Il frigo è quasi vuoto – si va a fare la spesa!"
+],
+[
+"You send Mr Hausmann shopping.",
+"Mandi Mario a fare la spesa."
+],
+[
+"Mr Hausmann drives to the shops.",
+"Mario va a fare la spesa in macchina."
+],
+[
+"The car drives off.",
+"L'auto parte."
+],
+[
+"Mr Hausmann comes back with full shopping bags.",
+"Mario torna con le borse della spesa piene."
+],
+[
+"I'm back! Let's see if I got everything.",
+"Sono tornato! Vediamo se ho preso tutto."
+],
+[
+"Mr Hausmann runs to the fire station.",
+"Mario corre alla caserma dei pompieri."
+],
+[
+"Mr Hausmann is back from the call-out.",
+"Mario è tornato dall'intervento."
+],
+[
+"Atchoo! I must have caught a cold out there.",
+"Etciù! Là fuori devo essermi raffreddato."
+],
+[
+"Call-out over. Everyone is fine!",
+"Intervento finito. Stanno tutti bene!"
+],
+[
+"Phew, done. Shower first.",
+"Uff, fatto. Prima una doccia."
+],
+[
+"Just a small fire – quickly put out.",
+"Solo un piccolo incendio – spento in fretta."
+],
+[
+"Time-lapse: a whole day in two minutes, starting at 6 am.",
+"Tempo accelerato: un giorno intero in due minuti, dalle 6 del mattino."
+],
+[
+"Time-lapse stopped – back to real time.",
+"Tempo accelerato finito – di nuovo tempo reale."
+],
+[
+"A hedgehog rustles through the garden.",
+"Un riccio fruscia in giardino."
+],
+[
+"Mr Hausmann needs the loo – he shuffles sleepily to the bathroom.",
+"Mario deve andare in bagno – ci va strascicando i piedi, mezzo addormentato."
+],
+[
+"in the bathtub",
+"nella vasca da bagno"
+],
+[
+"on the sofa",
+"sul divano"
+],
+[
+"in the armchair",
+"in poltrona"
+],
+[
+"in the rocking chair in the attic",
+"sulla sedia a dondolo in soffitta"
+],
+[
+"An owl lands in the apple tree, bats flutter around the roof.",
+"Un gufo si posa sul melo, i pipistrelli svolazzano intorno al tetto."
+],
+[
+"Mr Hausmann gets up – with his eyes closed. He is sleepwalking!",
+"Mario si alza – con gli occhi chiusi. È sonnambulo!"
+],
+[
+"The confetti cannon is already armed.",
+"Il cannone di coriandoli è già carico."
+],
+[
+"You arm the confetti cannon above the front door. Let's see who rings next …",
+"Carichi il cannone di coriandoli sopra la porta. Vediamo chi suona per primo …"
+],
+[
+"Nobody visits at night – the cannon will wait until tomorrow.",
+"Di notte non viene nessuno – il cannone aspetta fino a domani."
+],
+[
+"Whoa! Now my letters are all colourful!",
+"Oh! Adesso le mie lettere sono tutte colorate!"
+],
+[
+"Confetti! Is today a special day?",
+"Coriandoli! Oggi è un giorno speciale?"
+],
+[
+"Ho ho! My dog has gone spotty!",
+"Oh oh! Il mio cane è diventato a pois!"
+],
+[
+"Now that's what I call a welcome!",
+"Questa sì che è un'accoglienza!"
+],
+[
+"Tee-hee! Just like a wedding!",
+"Ih ih! Come a un matrimonio!"
+],
+[
+"Is that for me? Thanks!",
+"È per me? Grazie!"
+],
+[
+"Oof! Confetti on the pizza costs extra.",
+"Uff! I coriandoli sulla pizza si pagano a parte."
+],
+[
+"I'll never get this out of my toolbox.",
+"Questa roba non la tolgo più dalla cassetta degli attrezzi."
+],
+[
+"Well I never! For once I'm colourful instead of black!",
+"Ma guarda! Per una volta sono colorato invece che nero!"
+],
+[
+"Alarm! … Oh, just confetti.",
+"Allarme! … Ah, solo coriandoli."
+],
+[
+"I didn't expect that on my hike!",
+"Questo non me l'aspettavo durante l'escursione!"
+],
+[
+"Again! Again!",
+"Ancora! Ancora!"
+],
+[
+"Wow! What a welcome!",
+"Wow! Che accoglienza!"
+],
+[
+"Ha ha! Who armed the confetti cannon?",
+"Ah ah! Chi ha caricato il cannone di coriandoli?"
+],
+[
+"Bang! The confetti cannon goes off!",
+"Bum! Il cannone di coriandoli spara!"
+],
+[
+"Everything is already floating!",
+"Sta già fluttuando tutto!"
+],
+[
+"You switch off gravity. Everything in the house starts to float!",
+"Spegni la gravità. Tutto in casa comincia a fluttuare!"
+],
+[
+"Whoa, I'm floating!",
+"Oh, sto fluttuando!"
+],
+[
+"Whoops! I am floating!",
+"Ops! Sto fluttuando!"
+],
+[
+"Wheee! Which way is up?",
+"Uiii! Dov'è il sopra?"
+],
+[
+"Gravity is back – everything comes crashing down.",
+"La gravità è tornata – cade tutto giù."
+],
+[
+"Ouch!",
+"Ahi!"
+],
+[
+"Oof! What a ride.",
+"Uff! Che viaggio."
+],
+[
+"The weather machine switches to party mode: cellar disco!",
+"La macchina del meteo passa alla modalità festa: disco in cantina!"
+],
+[
+"What is that music?",
+"Che musica è questa?"
+],
+[
+"A disco in the cellar? I have to go!",
+"Una disco in cantina? Devo andarci!"
+],
+[
+"The cellar party is over.",
+"La festa in cantina è finita."
+],
+[
+"You switch off the disco.",
+"Spegni la disco."
+],
+[
+"The weather chaos is already going!",
+"Il caos meteo è già in corso!"
+],
+[
+"You press the button you should not press … The weather machine in the cellar starts rattling!",
+"Premi il pulsante che non si deve premere … La macchina del meteo in cantina comincia a sferragliare!"
+],
+[
+"Whoa! What's going on here?!",
+"Oh! Ma cosa succede qui?!"
+],
+[
+"The weather machine! I must get to the cellar!",
+"La macchina del meteo! Devo correre in cantina!"
+],
+[
+"Quick, the umbrella!",
+"Presto, l'ombrello!"
+],
+[
+"Who pressed the button?!",
+"Chi ha premuto il pulsante?!"
+],
+[
+"about flying with Brummi",
+"di volare con Brummi"
+],
+[
+"I dreamt I was flying over the Vogelsberg with Brummi!",
+"Ho sognato di volare sul Vogelsberg con Brummi!"
+],
+[
+"about a giant Minka",
+"di una Laura gigante"
+],
+[
+"I dreamt Minka was as big as the house!",
+"Ho sognato che Laura era grande come la casa!"
+],
+[
+"about a last-minute goal",
+"di un gol all'ultimo minuto"
+],
+[
+"What a dream – a goal in the last minute!",
+"Che sogno – un gol all'ultimo minuto!"
+],
+[
+"about a fridge coming to visit",
+"di un frigorifero che viene in visita"
+],
+[
+"I dreamt my fridge came to visit. Odd …",
+"Ho sognato che il mio frigo veniva a trovarmi. Strano …"
+],
+[
+"about floating in space",
+"di fluttuare nello spazio"
+],
+[
+"I floated through space in my dream!",
+"Nel sogno fluttuavo nello spazio!"
+],
+[
+"about a giant cake",
+"di una torta gigante"
+],
+[
+"I dreamt of a cake as big as a wardrobe!",
+"Ho sognato una torta grande come un armadio!"
+],
+[
+"about driving the big fire engine",
+"di guidare la grande autopompa"
+],
+[
+"In my dream I got to drive the fire engine!",
+"Nel sogno guidavo l'autopompa dei pompieri!"
+],
+[
+"about diving with the fish",
+"di fare immersioni con i pesci"
+],
+[
+"I went diving with the fish in my dream!",
+"Nel sogno facevo immersioni con i pesci!"
+],
+[
+"Goal …",
+"Gooool …"
+],
+[
+"Say cheese!",
+"Sorridi!"
+],
+[
+"Click! The photo has been saved on your device.",
+"Clic! La foto è salvata sul tuo dispositivo."
+],
+[
+"Bzzz! Hello Mr Hausmann!",
+"Bzzz! Ciao Mario!"
+],
+[
+"You call Brummi. The drone buzzes over.",
+"Chiami Brummi. Il drone arriva ronzando."
+],
+[
+"Brummi the drone comes to visit.",
+"Brummi, il drone, viene in visita."
+],
+[
+"Mind if I charge up here?",
+"Posso ricaricarmi qui?"
+],
+[
+"Meow! Mrrr …",
+"Miao! Mrrr …"
+],
+[
+"Thanks, fully charged! See you!",
+"Grazie, carica completa! Ciao!"
+],
+[
+"Brummi is charged and flies off.",
+"Brummi è carico e vola via."
+],
+[
+"Mr Hausmann is asleep. Shhh!",
+"Mario dorme. Ssst!"
+],
+[
+"Mr Hausmann is awake.",
+"Mario è sveglio."
+],
+[
+"Atchoo! I think I've caught a cold.",
+"Etciù! Credo di essermi raffreddato."
+],
+[
+"clear",
+"sereno"
+],
+[
+"cloudy",
+"nuvoloso"
+],
+[
+"overcast",
+"coperto"
+],
+[
+"fog",
+"nebbia"
+],
+[
+"drizzle",
+"pioggerella"
+],
+[
+"rain",
+"pioggia"
+],
+[
+"snow",
+"neve"
+],
+[
+"thunderstorm",
+"temporale"
+],
+[
+"heating",
+"riscaldamento"
+],
+[
+"defrosting",
+"sbrinamento"
+],
+[
+"running",
+"in funzione"
+],
+[
+"off",
+"spento"
+],
+[
+"lit",
+"illuminata"
+],
+[
+"Corsica",
+"Corsica"
+],
+[
+"Norway",
+"Norvegia"
+],
+[
+"Iceland",
+"Islanda"
+],
+[
+"Canada",
+"Canada"
+],
+[
+"New Zealand",
+"Nuova Zelanda"
+],
+[
+"Waltz",
+"Valzer"
+],
+[
+"Minka",
+"Laura"
+],
+[
+"And one, and two …",
+"E uno, e due …"
+],
+[
+"Morning exercise keeps me fit!",
+"La ginnastica del mattino mi tiene in forma!"
+],
+[
+"Lovely, a bubble bath!",
+"Che bello, un bagno di schiuma!"
+],
+[
+"Time to relax.",
+"Adesso un po' di relax."
+],
+[
+"Time for a shave.",
+"È ora di farsi la barba."
+],
+[
+"The old music box still sounds lovely.",
+"Il vecchio carillon suona ancora benissimo."
+],
+[
+"I like this tune.",
+"Questa melodia mi piace."
+],
+[
+"Which shirt shall I wear today?",
+"Che camicia mi metto oggi?"
+],
+[
+"A few nice photos for the pinboard.",
+"Qualche bella foto per la bacheca."
+],
+[
+"Time for a cake!",
+"È ora di una torta!"
+],
+[
+"I'm baking a sponge cake.",
+"Preparo una torta soffice."
+],
+[
+"Nothing works without coffee.",
+"Senza caffè non si va da nessuna parte."
+],
+[
+"it-IT",
+"it-IT"
+]
+],
+"muster": [
+[
+"Pump\\ (.+?)\\ was\\ running\\ at\\ this\\ time\\ yesterday:\\ (.+?),\\ flow\\ (.+?)\\ °C,\\ outside\\ (.+?)\\ °C\\.",
+"Ieri a quest'ora la pompa {0} era in funzione: {1}, mandata {2} °C, fuori {3} °C."
+],
+[
+"There\\ are\\ no\\ readings\\ for\\ pump\\ (.+?)\\ from\\ this\\ time\\ yesterday\\.",
+"Non ci sono misurazioni della pompa {0} di ieri a quest'ora."
+],
+[
+"The\\ battery\\ is\\ (.+?)\\ %\\ full\\.\\ The\\ solar\\ panels\\ are\\ resting\\.",
+"La batteria è carica al {0} %. I pannelli solari riposano."
+],
+[
+"Battery\\ (.+?)\\ %,\\ the\\ panels\\ are\\ making\\ (.+?)\\ kW\\ right\\ now\\.",
+"Batteria al {0} %, i pannelli producono ora {1} kW."
+],
+[
+"Pump\\ (.+?)\\ was\\ off\\ at\\ this\\ time\\ yesterday\\.\\ Flow\\ (.+?)\\ °C\\.",
+"Ieri a quest'ora la pompa {0} era spenta. Mandata {1} °C."
+],
+[
+"Phew,\\ (.+?)\\ degrees!\\ Luckily\\ it's\\ cooler\\ indoors\\.",
+"Uff, {0} gradi! Per fortuna in casa è più fresco."
+],
+[
+"Only\\ (.+?)\\ degrees\\.\\ Time\\ for\\ a\\ warm\\ jumper\\.",
+"Solo {0} gradi. Ci vuole un maglione caldo."
+],
+[
+"(.+?)\\ snuggles\\ up\\ in\\ Mr\\ Hausmann's\\ bed\\ …",
+"{0} si accoccola nel letto di Mario …"
+],
+[
+"(.+?)\\ falls\\ asleep\\ purring\\ on\\ his\\ tummy\\.",
+"{0} si addormenta facendo le fusa sulla sua pancia."
+],
+[
+"Brr,\\ (.+?)\\ degrees!\\ I'd\\ rather\\ stay\\ in\\.",
+"Brr, {0} gradi! Preferisco restare in casa."
+],
+[
+"(.+?)\\ degrees\\ –\\ it's\\ freezing\\ outside\\.",
+"{0} gradi – fuori si gela."
+],
+[
+"You\\ pick\\ (.+?)\\ on\\ the\\ record\\ player\\.",
+"Scegli {0} sul giradischi."
+],
+[
+"You\\ throw\\ a\\ ball\\ of\\ yarn\\ for\\ (.+?)\\.",
+"Lanci un gomitolo a {0}."
+],
+[
+"(.+?)\\ plays\\ with\\ the\\ ball\\ of\\ yarn\\.",
+"{0} gioca con il gomitolo."
+],
+[
+"(.+?)\\ degrees\\ –\\ lovely\\ and\\ warm!",
+"{0} gradi – che bel caldo!"
+],
+[
+"At\\ (.+?)\\ degrees\\?\\ Wrap\\ up\\ warm!",
+"Con {0} gradi? Copriti bene!"
+],
+[
+"You\\ set\\ the\\ calendar\\ to:\\ (.+?)\\.",
+"Imposti il calendario su: {0}."
+],
+[
+"(.+?)\\ degrees,\\ quite\\ pleasant\\.",
+"{0} gradi, abbastanza piacevole."
+],
+[
+"(.+?)\\ goes\\ down\\ to\\ the\\ cellar\\.",
+"{0} scende in cantina."
+],
+[
+"Mr\\ Hausmann\\ is\\ dreaming\\ (.+?)\\.",
+"Mario sogna {0}."
+],
+[
+"(.+?)\\ Advent\\ candles\\ already!",
+"Già {0} candele dell'Avvento!"
+],
+[
+"(.+?)\\ sits\\ by\\ the\\ empty\\ bowl\\.",
+"{0} è seduta vicino alla ciotola vuota."
+],
+[
+"Reply\\ to\\ your\\ letter:\\ “(.+?)”",
+"Risposta alla tua lettera: “{0}”"
+],
+[
+"\\ It's\\ (.+?)\\ degrees\\ outside\\.",
+" Fuori ci sono {0} gradi."
+],
+[
+"I'd\\ love\\ to\\ go\\ there:\\ (.+?)!",
+"Mi piacerebbe andarci: {0}!"
+],
+[
+"Mr\\ Hausmann\\ wakes\\ up\\ (.+?)\\.",
+"Mario si sveglia {0}."
+],
+[
+"(.+?)\\ has\\ had\\ enough\\ play\\.",
+"{0} ha giocato abbastanza."
+],
+[
+"You\\ fill\\ (.+?)'s\\ bowl\\.",
+"Riempi la ciotola di {0}."
+],
+[
+"I'm\\ (.+?)\\ …\\ Strange!",
+"Sono {0} … Strano!"
+],
+[
+"You\\ point\\ at:\\ (.+?)\\.",
+"Indichi: {0}."
+],
+[
+"(.+?)\\ chases\\ a\\ moth\\.",
+"{0} dà la caccia a una falena."
+],
+[
+"next\\ to\\ (.+?)'s\\ bowl",
+"vicino alla ciotola di {0}"
+],
+[
+"Here\\ you\\ go,\\ (.+?)!",
+"Ecco a te, {0}!"
+],
+[
+"(.+?)\\ are\\ coming\\.",
+"{0} arrivano."
+],
+[
+"You\\ stroke\\ (.+?)\\.",
+"Accarezzi {0}."
+],
+[
+"(.+?)\\ has\\ eaten\\.",
+"{0} ha mangiato."
+],
+[
+"(.+?)\\ is\\ coming\\.",
+"{0} arriva."
+],
+[
+"(.+?)\\ comes\\ in\\.",
+"{0} entra."
+]
+]
+}

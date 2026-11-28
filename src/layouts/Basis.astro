@@ -4,7 +4,8 @@ import { url, person } from '../lib/site';
 import { seiten, ui, type Seite, type Sprache } from '../lib/sprache';
 
 interface Props {
-  sprache?: Sprache;
+  // 'it' nur für das Haus-Männchen (/it/casa/); Rahmentexte dann auf Englisch
+  sprache?: Sprache | 'it';
   // Seitenpaar für den Sprachumschalter; ohne Angabe (404) springt er auf die Startseiten
   seite?: Seite;
   titel?: string;
@@ -14,19 +15,22 @@ interface Props {
   verborgen?: boolean;
 }
 
-const { sprache = 'de', seite = 'start', titel, beschreibung = ui[sprache].beschreibung, schlicht = false, verborgen = false } = Astro.props;
-const t = ui[sprache];
+const { sprache = 'de', seite = 'start', titel, beschreibung: b0, schlicht = false, verborgen = false } = Astro.props;
+const rs: Sprache = sprache === 'it' ? 'en' : sprache; // Sprache für Rahmentexte und Seitenpaare
+const beschreibung = b0 ?? ui[rs].beschreibung;
+const t = ui[rs];
 const seitentitel = titel ? `${titel} · ${person.name}` : person.name;
 const kanonisch = new URL(Astro.url.pathname, Astro.site).href;
 const fehlerseite = Astro.url.pathname.startsWith(url('404'));
-const fassungen = (['de', 'en'] as const).map((s) => ({ sprache: s, href: url(seiten[seite][s]) }));
+const fassungen: { sprache: Sprache | 'it'; href: string }[] = (['de', 'en'] as const).map((s) => ({ sprache: s, href: url(seiten[seite][s]) }));
+if (seite === 'haus') fassungen.push({ sprache: 'it', href: url('it/casa/') }); // Haus-Männchen auch auf Italienisch (Mario und Laura)
 // Strukturierte Daten (schema.org) für Suchmaschinen: wer hinter der Seite steht
 const strukturiert = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: person.name,
   address: { '@type': 'PostalAddress', addressLocality: 'Herbstein-Stockhausen', addressCountry: 'DE' },
-  url: new URL(url(seiten.start[sprache]), Astro.site).href,
+  url: new URL(url(seiten.start[rs]), Astro.site).href,
 };
 ---
 <!doctype html>
@@ -59,7 +63,7 @@ const strukturiert = {
       <nav class="sprachen" aria-label={t.sprachwahl}>
         {fassungen.map((f) => (
           <a data-sprache-wechsel href={f.href} hreflang={f.sprache} lang={f.sprache} aria-current={f.sprache === sprache ? 'true' : undefined}>
-            {f.sprache === 'de' ? 'Deutsch' : 'English'}
+            {f.sprache === 'de' ? 'Deutsch' : f.sprache === 'it' ? 'Italiano' : 'English'}
           </a>
         ))}
       </nav>
@@ -69,13 +73,13 @@ const strukturiert = {
     </main>
     <footer class="fuss">
       <div class="huelle">
-        <span>© {new Date().getFullYear()} {person.name} · <a href={url(seiten.haus[sprache])}>{sprache === 'de' ? 'Haus-Männchen' : 'House figure'}</a>
+        <span>© {new Date().getFullYear()} {person.name} · <a href={sprache === 'it' ? url('it/casa/') : url(seiten.haus[sprache])}>{sprache === 'de' ? 'Haus-Männchen' : sprache === 'it' ? 'La casa di Mario' : 'House figure'}</a>
           · <a href={url('waermepumpe/')}>{sprache === 'de' ? 'Wärmepumpe' : 'Heat pump (German)'}</a>
           · <a href="http://192.168.178.95:8080/" title={sprache === 'de' ? 'Live-Dashboard, nur im Heimnetz erreichbar' : 'Live dashboard, home network only'}>{sprache === 'de' ? 'Wärmepumpen live' : 'Heat pumps live'}</a>
           · <a href={url('unterlagen/')} rel="nofollow" title={sprache === 'de' ? 'Dokumentenablage, passwortgeschützt' : 'Document archive, password protected'}>{sprache === 'de' ? 'Unterlagen' : 'Documents'}</a></span>
         <nav aria-label={t.rechtliches}>
-          <a href={url(seiten.impressum[sprache])}>{t.impressum}</a>
-          <a href={url(seiten.datenschutz[sprache])}>{t.datenschutz}</a>
+          <a href={url(seiten.impressum[rs])}>{t.impressum}</a>
+          <a href={url(seiten.datenschutz[rs])}>{t.datenschutz}</a>
         </nav>
       </div>
     </footer>

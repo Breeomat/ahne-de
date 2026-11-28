@@ -193,6 +193,13 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Schulbus-Hupe, Bäckerglocke, Martinshorn, Piepser, Staubsauger, Brummi-Summen, eigene kleine Melodien am Plattenspieler.
   Sprechen: jede Sprechblase klingt als kurze Fantasiesprache (Silbentöne, Tonhöhe je Figur, `STIMME`, `ton.plappern`),
   dazu bewegt sich der Mund (`KOPF_OFFEN`, `redet()`); Kinder hoch, Heizungsbauer tief, Brummi piepsig.
+  Italienische Fassung „La casa di Mario“ (`/it/casa/`, `src/pages/it/casa/`, Haus.astro mit `sprache="it"`): Herr Hausmann
+  heißt Mario, Minka heißt Laura. „Italiano“ erscheint nur auf den Haus-Seiten in der Sprachwahl oben (`Basis.astro`:
+  `sprache` darf 'it' sein, Rahmentexte dann englisch) und als Knopf neben „Zurück“. Seitentexte im `texte`-Zweig `it`;
+  Spieltexte laufen über das Wörterbuch `src/lib/haus-it.json` (englischer Text → italienisch; `exakt` und `muster`
+  mit Platzhaltern), angewandt in `tr()`, `sag()`, `kSag()`, Tagebuch und Sprechblasen (`itTxt`). Neue englische
+  Spieltexte immer auch dort übersetzen; `node scripts/haus-it-luecken.mjs` listet fehlende (Satzlisten der Form
+  `[[deutsch…], [englisch…]][DE ? 0 : 1]` erkennt es nicht – die von Hand prüfen).
   Test: `?wetter=…` wie beim Drohnenflug, `?zeit=nacht|morgen|tag|abend`, `?datum=JJJJ-MM-TT`,
   `?besuch=post|paket|nachbar|kaffee|nachbarin|freund|pizza|klempner|feger|kamerad|wanderer|kinder|schippen` (Besuch nach 3 s), `?igel=links|rechts`.
 - Logo: goldener Stempel „MA“ mit „Stockhausen · Vogelsberg“ im Ring, `src/components/Logo.astro` (Startseite neben dem
