@@ -3345,15 +3345,16 @@ const texte = de
       }
       if (welt.motte && welt.t > welt.motte.bis) welt.motte = null;
       if (!nacht || man.alarm || besuch || welt.t < welt.naechsteNacht) return;
-      if (welt.eule || welt.decke || welt.igel || welt.motte || man.schlafwandel || man.taetigkeit === 'wandelschlaf' || ['milch', 'vollmond'].includes(man.taetigkeit)) { welt.naechsteNacht = welt.t + 20; return; } // erst das laufende Ereignis zu Ende, dann Pause
-      welt.naechsteNacht = welt.t + 60 + Math.random() * 50;
+      if (welt.eule || welt.decke || welt.igel || welt.motte || man.schlafwandel || man.taetigkeit === 'wandelschlaf' || ['milch', 'vollmond'].includes(man.taetigkeit)) { welt.naechsteNacht = welt.t + 60 + Math.random() * 30; return; } // läuft noch etwas: nie gleichzeitig, danach erst Pause
+      welt.naechsteNacht = welt.t + 150 + Math.random() * 90; // alle 2,5–4 Minuten
       const schlaeft = man.taetigkeit === 'schlafen', m = mondJetzt(), vollmond = m.elong > 160;
       const moeglich = ['igel', 'motte', 'eule', 'eule'];
       if (schlaeft && man.tut === O.bett) moeglich.push('decke', 'decke');
-      if (schlaeft && man.tut === O.bett && schlafenszeit() && vorStunden(welt.wandelStunde) > 2.5) moeglich.push('wandeln', 'wandeln');
-      if (schlaeft && schlafenszeit() && vorStunden(welt.milchStunde) > 9) moeglich.push('milch'); // höchstens einmal pro Nacht
+      if (schlaeft && man.tut === O.bett && schlafenszeit()) moeglich.push('wandeln', 'wandeln');
+      if (schlaeft && schlafenszeit()) moeglich.push('milch', 'milch');
       if (schlaeft && schlafenszeit() && vollmond && !welt.vollmondGesehen) moeglich.push('vollmond', 'vollmond');
-      const was = zufall(moeglich);
+      const auswahl = moeglich.filter((m2) => m2 !== welt.letzteNacht); // nie dasselbe zweimal hintereinander
+      const was = zufall(auswahl.length ? auswahl : moeglich); welt.letzteNacht = was;
       if (['eule', 'wandeln', 'decke'].includes(was)) { nachtStarten(was); return; }
       if (was === 'igel') {
         const links = Math.random() < 0.5;
