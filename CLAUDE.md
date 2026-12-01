@@ -124,6 +124,14 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   kommt mit Tüten wieder und räumt den Kühlschrank ein (`einraeumen`). Platz für eine Garage gibt es neben dem Haus nicht,
   das Auto steht außerhalb des Bildes. Fahrrad im Keller (`fahrrad`: repariert, Hinterrad dreht sich, Werkzeug, Ölkanne).
   Test: `?tun=einkaufen`, `?tun=fahrrad`.
+  Feine Figuren (Achtelpixel): Herr Hausmann, Gäste, Kinder und Minka werden ab Zeichenmaßstab `RS` ≥ 8 doppelt so fein
+  gemalt (`figurFein`, `katzeFein`, glattere Umrisse mit `ellipseFein`; eigener Cache-Schlüssel `|fein`): Augen mit Iris,
+  Pupille, Lid und Glanz, Haarsträhnen, Ohrmuschel, Nasenloch, Unterlippe, kariertes Hemd, glänzende Knöpfe, Gürtellöcher,
+  Finger, Schnürsenkel und Sohlen; Minka mit Fellhärchen, Schlitzpupillen, Innenohr, feinen Schnurrhaaren und Zehen. Alles
+  andere bleibt im Viertelpixel-Raster. `RS` = 8 beim Heranzoomen (die Ansicht wird dann direkt in den Puffer gezeichnet,
+  `frame()`; während des weichen Übergangs wie früher vergrößert) und auf großen Bildschirmen (`aufloesung()`: Leinwand
+  2560×1920 bei ≥ 1500 Gerätepixeln Breite, S = 8). Läuft die große Leinwand zu langsam (unter ca. 35 Bildern/s, gemessen über 60 Bilder), schaltet sie
+  auf 1280×960 zurück (`zuLangsam`). Sprechblasen und Schrift wachsen mit (`S / 4`). Hund und Brummi noch nicht fein.
   Zoom (Knopf „Heranzoomen“/„Ganzes Haus“): zeigt den Raum, in dem Herr Hausmann ist, doppelt so groß und folgt ihm weich
   (`ZOOM`, `ansicht()`, `ANS`); Schrift, Sprechblasen, Computer-Video und Klicks werden über `ANS` umgerechnet. Ist er
   außer Haus, zeigt die Kamera das ganze Haus.

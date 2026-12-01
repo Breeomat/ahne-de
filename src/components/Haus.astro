@@ -217,12 +217,20 @@ const texte = it
     const tr = (d, e) => (DE ? d : IT ? itTxt(e) : e);
     const cv = document.getElementById('haus-canvas');
     const g = cv.getContext('2d');
-    // Spielkoordinaten 320×240, gezeichnet wird viermal so fein (1280×960, Viertelpixel), angezeigt 1:1
-    const W = 320, H = 240, F = 4, S = 4;
+    // Spielkoordinaten 320×240, gezeichnet wird viermal so fein (1280×960, Viertelpixel), angezeigt 1:1.
+    // Auf großen Bildschirmen ist die Leinwand doppelt so groß (S = 8); RS = Maßstab, mit dem gerade in den Puffer gezeichnet
+    // wird (beim Heranzoomen doppelt). Ab RS 8 werden die Figuren in Achtelpixeln gemalt, alles andere bleibt im Viertelpixel-Raster.
+    const W = 320, H = 240, F = 4;
+    let S = 4, RS = F, zuLangsam = false, messZeit = 0, messBilder = 0;
     const buf = document.createElement('canvas');
     buf.width = W * F; buf.height = H * F;
     let b = buf.getContext('2d');
     b.setTransform(F, 0, 0, F, 0, 0);
+    function aufloesung() {
+      const breit = cv.clientWidth * (window.devicePixelRatio || 1), s2 = zuLangsam ? 4 : breit >= 1500 ? 8 : breit > 0 && breit < 1300 ? 4 : S; // mit etwas Spielraum, damit es nicht hin- und herspringt
+      if (s2 === S && cv.width === W * S) return;
+      S = s2; cv.width = W * S; cv.height = H * S; buf.width = W * S; buf.height = H * S;
+    }
     const reduziert = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const params = new URLSearchParams(location.search);
 
@@ -1013,7 +1021,7 @@ const texte = it
     function bildAusCache(key, w, h, malen) {
       let c = FIGUREN.get(key);
       if (!c) {
-        if (FIGUREN.size > 600) FIGUREN.clear();
+        if (FIGUREN.size > 900) FIGUREN.clear();
         c = document.createElement('canvas'); c.width = w; c.height = h;
         const g2 = c.getContext('2d'); malen(g2, (x, y, ww, hh, f) => { g2.fillStyle = f; g2.fillRect(x, y, ww, hh); });
         FIGUREN.set(key, c);
@@ -1021,15 +1029,83 @@ const texte = it
       return c;
     }
     // Ellipse zeilenweise füllen (für Kopf, Körper)
-    function ellipse(P, cx, cy, rx, ry, f, y0 = -1e9, y1 = 1e9) {
+    let ellipse = function (P, cx, cy, rx, ry, f, y0 = -1e9, y1 = 1e9) {
       for (let y = Math.ceil(cy - ry); y <= Math.floor(cy + ry); y++) {
         if (y < y0 || y > y1) continue;
         const t = (y + 0.5 - cy) / ry; if (Math.abs(t) > 1) continue;
         const hw = rx * Math.sqrt(1 - t * t); P(Math.round(cx - hw), y, Math.max(1, Math.round(hw * 2)), 1, f);
       }
+    };
+    // ---- Feine Figuren (Achtelpixel): nur beim Heranzoomen und auf großen Bildschirmen (RS ≥ 8), sonst wie bisher
+    function ellipseFein(P, cx, cy, rx, ry, f, y0 = -1e9, y1 = 1e9) {
+      for (let y = Math.ceil((cy - ry) * 2) / 2; y <= cy + ry; y += 0.5) {
+        if (y < y0 || y >= y1 + 1) continue;
+        const t = (y + 0.25 - cy) / ry; if (Math.abs(t) > 1) continue;
+        const hw = rx * Math.sqrt(1 - t * t); P(Math.round((cx - hw) * 2) / 2, y, Math.max(0.5, Math.round(hw * 4) / 2), 0.5, f);
+      }
+    }
+    function figurFein(P, o) { // zusätzliche Einzelheiten in halben Viertelpixeln über der normalen Figur
+      const f = o.f, sitz = o.pose === 'sitz', geh = o.pose === 'geh', m = o.mimik || 'normal';
+      const dunkel = 'rgba(0,0,0,0.22)', licht = 'rgba(255,255,255,0.25)';
+      // Kopf mit glatterem Umriss neu anlegen (Gesicht wird danach wieder darübergemalt)
+      if (o.hinten) {
+        for (let i = 0; i < 6; i++) P(14 + i * 2.5, 4 + (i % 2), 0.5, 9 - (i % 3), 'rgba(0,0,0,0.16)'); // Haarsträhnen am Hinterkopf
+        P(16, 2.5, 5, 0.5, f.H);
+        return;
+      }
+      if (!o.kopfNur) {
+        for (let y = 31; y < 46; y += 2) P(12.5, y, 17, 0.5, 'rgba(255,255,255,0.07)'); // feines Karo im Hemd
+        for (let x = 13.5; x < 29; x += 2) P(x, 30, 0.5, 16, 'rgba(0,0,0,0.07)');
+        P(18, 30.5, 2, 0.5, dunkel); P(22, 30.5, 2, 0.5, dunkel); P(18, 28, 0.5, 3, licht); // Kragenkante
+        for (const yy of [32, 36, 40, 44]) P(21, yy, 0.5, 0.5, 'rgba(255,255,255,0.65)'); // Knöpfe glänzen
+        P(14.5, 35.5, 2.5, 0.5, licht); // Naht der Brusttasche
+        P(15, 46.5, 0.5, 0.5, '#120A04'); P(17, 46.5, 0.5, 0.5, '#120A04'); P(26, 46.5, 0.5, 0.5, '#120A04'); P(21.5, 46.25, 0.5, 0.5, '#FFE48A'); // Gürtellöcher, Schnalle
+        if (sitz) {
+          P(30, 61.5, 0.5, 0.5, '#E8E0D0'); P(31.5, 61.5, 0.5, 0.5, '#E8E0D0'); P(29, 63.5, 9, 0.5, '#0A0604'); // Schnürsenkel, Sohle
+          P(34.5, 37.5, 0.5, 2.5, f.d); P(35.5, 37.5, 0.5, 2.5, f.d); // Finger
+        } else {
+          const schritt = geh ? (o.schritt ? 4 : -4) : 0;
+          for (const fx of [Math.round(15 - schritt), Math.round(20 + schritt)]) { P(fx + 1, 72.5, 0.5, 0.5, '#E8E0D0'); P(fx + 2.5, 72.5, 0.5, 0.5, '#E8E0D0'); P(fx + 1.5, 73, 1, 0.5, '#E8E0D0'); P(fx - 1, 75.5, 9, 0.5, '#0A0604'); P(fx + 4, 72.5, 2, 0.5, 'rgba(255,255,255,0.15)'); }
+          P(23, 49, 2.5, 0.5, dunkel); P(19.5, 61, 0.5, 6, 'rgba(255,255,255,0.08)'); // Hosentasche, Knie
+          const armSchwung = geh ? (o.schritt ? 3 : -3) : 0;
+          if (o.arme === 'hoch') { P(26, 9.5, 0.5, 1.5, f.d); P(27.5, 9.5, 0.5, 1.5, f.d); }
+          else if (o.arme === 'vorn') { P(34.5, 37.5, 0.5, 2.5, f.d); P(35.5, 37.5, 0.5, 2.5, f.d); P(33, 37, 1, 0.5, licht); }
+          else { const ax = 24 + armSchwung; P(ax + 1.5, 46, 0.5, 2, f.d); P(ax + 2.5, 46, 0.5, 2, f.d); P(ax, 42.5, 5, 0.5, licht); } // Finger, Ärmelaufschlag
+        }
+      }
+      // Haare: Strähnen und Glanz
+      [[14, 4, 6], [16.5, 3, 7], [19, 2.5, 6], [21.5, 3, 4], [25, 5, 2.5], [27.5, 5.5, 2], [12.5, 8, 8]].forEach(([x, y, h]) => P(x, y, 0.5, h, 'rgba(0,0,0,0.18)'));
+      [[15.5, 2.5, 2], [19.5, 2, 2.5], [24.5, 4.5, 2]].forEach(([x, y, w]) => P(x, y, w, 0.5, f.H));
+      P(14.5, 13.5, 0.5, 3, 'rgba(120,60,40,0.35)'); P(13.5, 12.5, 1, 0.5, licht); // Ohrmuschel
+      P(29.5, 17.5, 0.5, 0.5, 'rgba(90,40,30,0.6)'); P(29.5, 14.5, 0.5, 1.5, 'rgba(255,255,255,0.28)'); // Nasenloch, Glanz
+      P(21.5, 18.5, 4, 1, 'rgba(240,140,140,0.22)'); // Wange weicher
+      if (!['zu', 'muede', 'schreck'].includes(m)) { // Augen: Lid, Iris, Pupille, Glanz
+        const iris = '#5A7AA8';
+        P(25, 12.5, 3, 0.5, '#3A2A1A'); P(27.5, 12, 0.5, 0.5, '#3A2A1A'); P(25.5, 13.5, 2, 2.5, iris); P(26, 14, 1, 1.5, '#101014'); P(26, 13.5, 0.5, 0.5, '#FFFFFF');
+        P(19, 12.5, 2, 0.5, '#3A2A1A'); P(19.5, 13.5, 1.5, 2.5, iris); P(20, 14, 1, 1.5, '#101014'); P(20, 13.5, 0.5, 0.5, '#FFFFFF');
+        if (m === 'froh') { P(25, 15, 3, 1, f.s); P(19, 15, 2, 1, f.s); P(25, 15, 3, 0.5, 'rgba(0,0,0,0.15)'); }
+      } else if (m === 'zu') { P(24, 14.5, 4, 0.5, 'rgba(0,0,0,0.25)'); P(27.5, 14.5, 0.5, 0.5, f.e); }
+      P(24, brauenFein(m), 4, 0.5, 'rgba(0,0,0,0.2)'); // Brauen mit Härchen
+      if (m !== 'offen' && m !== 'schreck') P(24.5, 20.5, 3, 0.5, 'rgba(210,110,110,0.5)'); // Unterlippe
+    }
+    const brauenFein = (m) => (m === 'schreck' ? 8.5 : m === 'froh' ? 9.5 : 10.5);
+    function katzeFein(g2, P, pose) { // Minka fein: Fellhärchen, Schlitzpupillen, Innenohr, Nasenglanz, Zehen, feine Schnurrhaare
+      const [cx, cy, zu] = pose === 'schlaf' ? [43, 29, true] : pose === 'sitz' ? [35, 12, false] : pose === 'fressen' ? [48, 26, false] : [48, 14, false];
+      const k = pose === 'schlaf' ? [30, 31, 15, 7] : pose === 'sitz' ? [30, 26, 9, 11] : [31, 22, 15, 6.5];
+      for (let i = 0; i < 46; i++) { const a = i * 2.39996, r = Math.sqrt((i + 0.5) / 46) * 0.85; P(Math.round((k[0] + Math.cos(a) * r * k[2]) * 2) / 2, Math.round((k[1] + Math.sin(a) * r * k[3]) * 2) / 2, 0.5, 1, i % 3 ? 'rgba(80,80,92,0.35)' : 'rgba(235,235,240,0.45)'); }
+      P(cx - 3.5, cy - 6.5, 0.5, 1.5, '#F8D0D8'); P(cx + 2.5, cy - 6.5, 0.5, 1.5, '#F8D0D8');
+      if (!zu) {
+        P(cx - 2, cy - 2, 3, 3, KF.auge); P(cx - 0.75, cy - 2, 0.5, 3, '#101010'); P(cx - 1.5, cy - 1.5, 0.5, 0.5, '#FFFFFF'); P(cx - 2, cy - 2.5, 3, 0.5, '#4A4A52');
+        P(cx + 3, cy - 2, 3, 3, KF.auge); P(cx + 4.25, cy - 2, 0.5, 3, '#101010'); P(cx + 3.5, cy - 1.5, 0.5, 0.5, '#FFFFFF'); P(cx + 3, cy - 2.5, 3, 0.5, '#4A4A52');
+      } else { P(cx - 2, cy - 0.5, 3, 0.5, '#6A6A72'); P(cx + 3, cy - 0.5, 3, 0.5, '#6A6A72'); }
+      P(cx + 2, cy + 1, 0.5, 0.5, '#FFD0D8');
+      g2.fillStyle = 'rgba(255,255,255,0.85)'; [[cx + 5, cy + 1.5, 6, -0.12], [cx + 5, cy + 2.5, 6, 0], [cx + 5, cy + 3.5, 5.5, 0.12]].forEach(([x, y, l, s]) => { for (let i = 0; i < l * 2; i++) g2.fillRect(x + i * 0.5, y + i * 0.5 * s, 0.5, 0.3); });
+      if (pose === 'sitz') { for (const x of [32.5, 33.5, 37.5, 38.5]) P(x, 36, 0.5, 1, '#C8C8CC'); }
+      else if (pose !== 'schlaf') for (const x of [19, 25, 38, 44]) { P(x + 1, 34.5, 0.5, 1.5, '#C8C8CC'); P(x + 2.5, 34.5, 0.5, 1.5, '#C8C8CC'); }
     }
     // o = { pose: 'steh'|'geh'|'sitz', schritt: 0|1, arme: 'normal'|'hoch'|'vorn', hinten, mimik, kopfNur, f: Farben }
-    function figurMalen(g2, P, o) {
+    function figurMalen(g2, P, o, fein = false) {
+      if (fein) { const grob = ellipse; ellipse = ellipseFein; try { figurMalen(g2, P, o); } finally { ellipse = grob; } figurFein(P, o); return; }
       const f = o.f, sitz = o.pose === 'sitz', geh = o.pose === 'geh';
       const schritt = geh ? (o.schritt ? 4 : -4) : 0;
       if (!o.kopfNur) {
@@ -1118,10 +1194,11 @@ const texte = it
     // Figur zeichnen: Füße bei (x, fuss), Blick nach rechts (dir > 0) oder links, skala für Kinder
     function figur(x, fuss, dir, o, skala = 1) {
       const key = `F|${o.pose}|${o.schritt ? 1 : 0}|${o.arme || ''}|${o.hinten ? 1 : 0}|${o.mimik || ''}|${o.kopfNur ? 1 : 0}|${farbSchluessel(o.f)}`;
-      const c = bildAusCache(key, 40, 80, (g2, P) => figurMalen(g2, P, o));
+      const fein = RS * skala >= 7, z = fein ? 2 : 1;
+      const c = bildAusCache(key + (fein ? '|fein' : ''), 40 * z, 80 * z, (g2, P) => { if (fein) g2.scale(2, 2); figurMalen(g2, P, o, fein); });
       const w = 10 * skala, h = 20 * skala, top = o.kopfNur ? fuss - 6.5 : fuss - 19 * skala;
       b.save(); b.translate(halb(x), halb(top)); if (dir < 0) b.scale(-1, 1);
-      if (o.kopfNur) b.drawImage(c, 0, 0, 40, 27, -5, 0, 10, 6.75); else b.drawImage(c, -w / 2, 0, w, h);
+      if (o.kopfNur) b.drawImage(c, 0, 0, 40 * z, 27 * z, -5, 0, 10, 6.75); else b.drawImage(c, -w / 2, 0, w, h);
       b.restore();
     }
     // Mimik: blinzeln, sprechen, Laune
@@ -1182,7 +1259,11 @@ const texte = it
       if (pose === 'fressen') kopf(48, 26, 'auf'); else kopf(48, 14, 'auf');
     }
     function katzeBild(x, fuss, dir, pose, phase = 0, putzen = false) {
-      const c = bildAusCache(`K|${pose}|${phase}|${putzen ? 1 : 0}`, 64, 40, (g2, P) => katzeMalen(g2, P, pose, phase, putzen));
+      const fein = RS >= 8, z = fein ? 2 : 1;
+      const c = bildAusCache(`K|${pose}|${phase}|${putzen ? 1 : 0}${fein ? '|fein' : ''}`, 64 * z, 40 * z, (g2, P) => {
+        if (!fein) return katzeMalen(g2, P, pose, phase, putzen);
+        g2.scale(2, 2); const grob = ellipse; ellipse = ellipseFein; try { katzeMalen(g2, P, pose, phase, putzen); } finally { ellipse = grob; } katzeFein(g2, P, pose);
+      });
       b.save(); b.translate(halb(x), halb(fuss - 10)); if (dir < 0) b.scale(-1, 1); b.drawImage(c, -8, 0, 16, 10); b.restore();
     }
 
@@ -2947,7 +3028,7 @@ const texte = it
         g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillText(r.n.toUpperCase(), x + 1, y + 1);
         g.fillStyle = 'rgba(240,240,220,0.85)'; g.fillText(r.n.toUpperCase(), x, y);
       });
-      zText.forEach((z) => { g.font = `bold ${Math.round(z.gross * 1.6)}px ui-monospace, monospace`; g.fillStyle = `rgba(240,240,255,${z.a})`; g.fillText(itTxt(z.t), sx(z.x), sy(z.y)); });
+      zText.forEach((z) => { g.font = `bold ${Math.round(z.gross * 1.6 * S / 4)}px ui-monospace, monospace`; g.fillStyle = `rgba(240,240,255,${z.a})`; g.fillText(itTxt(z.t), sx(z.x), sy(z.y)); });
       if (blase && spielzeit < blase.bis) sprechblase(blase.text, sx(man.x), sy(man.y - (man.taetigkeit === 'schlafen' ? 18 : 24)), bp);
       if (besuch && besuch.blase && spielzeit < besuch.blase.bis) sprechblase(besuch.blase.text, sx(besuch.x), sy(besuch.y - (besuch.phase === 'drin' && besuch.g.drin === 'tisch' ? 20 : besuch.g.klein ? 17 : 24)), bp);
       if (welt.brummi && welt.brummi.blase && spielzeit < welt.brummi.blase.bis) sprechblase(welt.brummi.blase.text, sx(welt.brummi.x), sy(welt.brummi.y - 6), Math.round(bp * 0.85));
@@ -2955,19 +3036,20 @@ const texte = it
     }
     function sprechblase(text, kx, ky, bp) {
       text = itTxt(text);
+      const u = S / 4; // auf der doppelt großen Leinwand (große Bildschirme) alles mitwachsen lassen
       g.font = `600 ${bp}px system-ui, sans-serif`;
-      const zh = Math.round(bp * 1.25), maxW = Math.min(820, 340 * bp / 22), worte = text.split(' '), zeilen = [];
+      const zh = Math.round(bp * 1.25), maxW = Math.min(820 * u, 340 * bp / 22), worte = text.split(' '), zeilen = [];
       let z = '';
       worte.forEach((w) => { const t = z ? z + ' ' + w : w; if (g.measureText(t).width > maxW && z) { zeilen.push(z); z = w; } else z = t; });
       zeilen.push(z);
-      const bw = Math.max(...zeilen.map((l) => g.measureText(l).width)) + 20, bh = zeilen.length * zh + 14;
-      let bx = Math.max(6, Math.min(cv.width - bw - 6, kx - bw / 2)), by = ky - bh - 16;
-      if (by < 6) by = 6;
-      g.fillStyle = '#FFFFF4'; g.strokeStyle = '#101014'; g.lineWidth = 3;
-      g.beginPath(); g.roundRect(bx, by, bw, bh, 10); g.fill(); g.stroke();
-      g.beginPath(); g.moveTo(kx - 8, by + bh - 1); g.lineTo(kx, by + bh + 12); g.lineTo(kx + 8, by + bh - 1); g.fill();
-      g.beginPath(); g.moveTo(kx - 8, by + bh + 1); g.lineTo(kx, by + bh + 12); g.lineTo(kx + 8, by + bh + 1); g.stroke();
-      g.fillStyle = '#101014'; zeilen.forEach((l, i) => g.fillText(l, bx + 10, by + 8 + i * zh));
+      const bw = Math.max(...zeilen.map((l) => g.measureText(l).width)) + 20 * u, bh = zeilen.length * zh + 14 * u;
+      let bx = Math.max(6 * u, Math.min(cv.width - bw - 6 * u, kx - bw / 2)), by = ky - bh - 16 * u;
+      if (by < 6 * u) by = 6 * u;
+      g.fillStyle = '#FFFFF4'; g.strokeStyle = '#101014'; g.lineWidth = 3 * u;
+      g.beginPath(); g.roundRect(bx, by, bw, bh, 10 * u); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(kx - 8 * u, by + bh - u); g.lineTo(kx, by + bh + 12 * u); g.lineTo(kx + 8 * u, by + bh - u); g.fill();
+      g.beginPath(); g.moveTo(kx - 8 * u, by + bh + u); g.lineTo(kx, by + bh + 12 * u); g.lineTo(kx + 8 * u, by + bh + u); g.stroke();
+      g.fillStyle = '#101014'; zeilen.forEach((l, i) => g.fillText(l, bx + 10 * u, by + 8 * u + i * zh));
     }
 
     // ---------------------------------------------------------------- Anzeige oben
@@ -4256,7 +4338,7 @@ const texte = it
     }
 
     // ---------------------------------------------------------------- Schleife
-    let last = performance.now();
+    let last = performance.now(), bildZaehler = 0;
     // Kamera: „Heranzoomen“ zeigt den Raum, in dem Herr Hausmann ist, doppelt so groß und folgt ihm weich
     const ZOOM = { an: false, x: 0, y: 0, s: 1 };
     let ANS = { x: 0, y: 0, s: 1 };
@@ -4288,11 +4370,18 @@ const texte = it
       if (!reduziert) { update(dt * (RAFFER.an ? 5 : 1)); plaudern(); }
       if (!sternePanel.hidden && now - sterneZuletzt > 30000) { sterneZuletzt = now; sterneZeichnen(); }
       welt.t += dt;
+      if (++bildZaehler % 60 === 1) aufloesung();
+      if (S === 8 && !zuLangsam && bildZaehler > 20) { // große Leinwand zu langsam (unter ca. 35 Bildern/s)? Dann zurück auf die normale Größe
+        messZeit += dt; messBilder++;
+        if (messBilder === 60) { if (messZeit / messBilder > 0.028) { zuLangsam = true; aufloesung(); } messZeit = 0; messBilder = 0; }
+      }
+      const an = ansicht(dt), ganz = an.s === 1 || an.s === 2; // ganzzahliger Zoom: direkt fein in den Puffer zeichnen
+      RS = ganz ? S * an.s : S;
+      b.setTransform(RS, 0, 0, RS, ganz ? -Math.round(an.x * RS) : 0, ganz ? -Math.round(an.y * RS) : 0); b.imageSmoothingEnabled = false;
       bild();
       g.imageSmoothingEnabled = false;
-      const an = ansicht(dt);
-      if (an.s === 1) g.drawImage(buf, 0, 0, cv.width, cv.height);
-      else g.drawImage(buf, an.x * F, an.y * F, W / an.s * F, H / an.s * F, 0, 0, cv.width, cv.height);
+      if (ganz) g.drawImage(buf, 0, 0);
+      else g.drawImage(buf, an.x * S, an.y * S, W / an.s * S, H / an.s * S, 0, 0, cv.width, cv.height);
       g.save(); g.setTransform(an.s, 0, 0, an.s, -an.x * S * an.s, -an.y * S * an.s); bildschirmVideo(); g.restore();
       schrift();
       hud();
