@@ -2155,7 +2155,8 @@ const texte = it
           R(x + 12, y - 8.5, 3, 2, '#C83A2A'); R(x + 12.5, y - 9, 2, 0.5, METALL[1]); // Zange
           R(x + 17, y - 9, 0.25, 3.5, METALL[1]); R(x + 18, y - 9, 0.25, 3, METALL[1]); R(x + 19, y - 9, 0.25, 2.5, METALL[1]); // Schlüssel
           b.strokeStyle = METALL[0]; b.lineWidth = 0.35; b.beginPath(); b.arc(x + 23, y - 7, 1.5, 0, Math.PI * 2); b.stroke(); // Kabelrolle
-          K(x + w - 6, y + 1.5, 4, 2.5, METALL[0], METALL[1], METALL[2]); R(x + w - 2.5, y + 2.5, 1.5, 0.5, METALL[2]); // Schraubstock
+          K(x + w - 6, y + 1.5, 4, 2.5, METALL[0], METALL[1], METALL[2]); R(x + w - 2.5, y + 2.5, 1.5, 0.5, METALL[2]); // Kiste rechts (Drohnenkiste der Lichtshow)
+          if (welt.show) { R(x + w - 6, y - 0.5, 4, 2, METALL[2]); R(x + w - 5.5, y + 1.5, 3, 0.5, Math.floor(spielzeit * 4) % 2 ? '#FFE8A0' : '#FFC860'); b.globalAlpha = 0.25; R(x + w - 7, y - 1, 6, 3, '#FFE8A0'); b.globalAlpha = 1; } // Deckel auf, leuchtet
           R(x + 1.5, y - 2.5, 0.5, 6.5, C.dunkelgrau); R(x + 1.5, y - 2.75, 4, 0.5, C.dunkelgrau); poly([[x + 4.5, y - 2.5], [x + 6.5, y - 2.5], [x + 6, y - 1], [x + 5, y - 1]], '#3A6AC8'); // Schreibtischlampe
           if (an === 'basteln') { b.fillStyle = 'rgba(255,240,180,0.25)'; b.beginPath(); b.moveTo(x + 5, y - 1); b.lineTo(x + 2, y + 4); b.lineTo(x + 12, y + 4); b.lineTo(x + 6, y - 1); b.fill(); }
           const dy = an === 'basteln' ? Math.round(Math.sin(welt.t * 3) * 8) / 4 - 2 : 0, dx = x + 4;
@@ -3682,7 +3683,7 @@ const texte = it
       const t = spielzeit - s.t0, K = SHOW_FORM.length, TF = SHOW_START + K * SHOW_BILD;
       if (t > showDauer()) { welt.show = null; return; }
       if (!s.hallo && t > SHOW_START + (K - 1) * SHOW_BILD + 1.5) { s.hallo = true; if (man.taetigkeit === 'show') sag(tr('Hallo Stockhausen!', 'Hello Stockhausen!'), 3); }
-      const A = [123, 72], Fe = [160, 46], gl = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)), zw = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u], bz = (p, c, q, u) => zw(zw(p, c, u), zw(c, q, u), u);
+      const A = [134, 75.25], Fe = [160, 46], gl = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)), zw = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u], bz = (p, c, q, u) => zw(zw(p, c, u), zw(c, q, u), u);
       for (let i = 0; i < SHOW_N; i++) {
         const ti = t - i * 0.05; if (ti < 0) continue; // einzeln nacheinander starten, nicht als Strahl
         let pos, farbe;
