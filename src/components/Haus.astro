@@ -3644,7 +3644,7 @@ const texte = it
     // ---------------------------------------------------------------- Drohnen-Lichtshow (Knopf): startet vom Drohnentisch (Werkbank) auf dem Dachboden
     // 180 Leuchtdrohnen fliegen durchs Rundfenster und formen am Himmel Herz, Katze, Feuerwehrhelm, Haus, Stern und „STOCKHAUSEN“.
     welt.show = null;
-    const SHOW_N = 180, SHOW_START = 16, SHOW_BILD = 10, SHOW_FORM = ['herz', 'katze', 'helm', 'haus', 'stern', 'text'];
+    const SHOW_N = 180, SHOW_START = 16, SHOW_BILD = 10, SHOW_FORM = ['herz', 'katze', 'haus', 'stern', 'text'];
     const SHOW_FARBE = {
       herz: () => '#FF4A6A', katze: () => '#FFA040', helm: (i) => (i % 3 ? '#FF3A3A' : '#FFFFFF'), haus: () => '#FFE070',
       stern: (i, t) => (Math.floor(t * 6 + i) % 5 ? '#FFD84A' : '#FFFFFF'), text: (i, t) => (Math.floor(t * 4 + i) % 7 ? '#F2D27A' : '#FFFFFF'),
