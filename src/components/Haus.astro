@@ -798,7 +798,7 @@ const texte = it
         kaffeemaschine: [['Erst mal einen Kaffee.', 'Ohne Kaffee geht nichts.'], ['Coffee first.', 'Nothing works without coffee.']] }[z.tun];
       if (zs) sag(zufall(zs[DE ? 0 : 1]), 3);
       if (z.tun === 'show') {
-        welt.show = { t0: welt.t }; man.zeit = showDauer(); man.dir = 1;
+        welt.show = { t0: spielzeit }; man.zeit = showDauer() * (RAFFER.an ? 5 : 1); man.dir = 1;
         sag(tr('Achtung … drei, zwei, eins – Start!', 'Ready … three, two, one – lift-off!'), 3);
         log(tr('Vom Drohnentisch auf dem Dachboden starten die Drohnen durchs Rundfenster.', 'The drones take off from the drone workbench in the attic, out through the round window.'));
         if (!katze.sprung && !katze.klettern) { katze.tun = null; katzeRunter(); katze.ziel = { f: 3, x: 150, h: 0, tun: 'sitzen' }; }
@@ -3643,13 +3643,13 @@ const texte = it
     // ---------------------------------------------------------------- Drohnen-Lichtshow (Knopf): startet vom Drohnentisch (Werkbank) auf dem Dachboden
     // 180 Leuchtdrohnen fliegen durchs Rundfenster und formen am Himmel Herz, Katze, Feuerwehrhelm, Haus, Stern und „STOCKHAUSEN“.
     welt.show = null;
-    const SHOW_N = 180, SHOW_START = 4, SHOW_BILD = 6.5, SHOW_FORM = ['herz', 'katze', 'helm', 'haus', 'stern', 'text'];
+    const SHOW_N = 180, SHOW_START = 16, SHOW_BILD = 10, SHOW_FORM = ['herz', 'katze', 'helm', 'haus', 'stern', 'text'];
     const SHOW_FARBE = {
       herz: () => '#FF4A6A', katze: () => '#FFA040', helm: (i) => (i % 3 ? '#FF3A3A' : '#FFFFFF'), haus: () => '#FFE070',
       stern: (i, t) => (Math.floor(t * 6 + i) % 5 ? '#FFD84A' : '#FFFFFF'), text: (i, t) => (Math.floor(t * 4 + i) % 7 ? '#F2D27A' : '#FFFFFF'),
     };
     const showCache = {};
-    const showDauer = () => SHOW_START + SHOW_FORM.length * SHOW_BILD + 5;
+    const showDauer = () => SHOW_START + SHOW_FORM.length * SHOW_BILD + 16;
     function showPunkte(art) { // Form auf einer kleinen Leinwand zeichnen und SHOW_N gleichmäßig verteilte Punkte daraus wählen
       if (showCache[art]) return showCache[art];
       const c = document.createElement('canvas'); c.width = 160; c.height = 48; const g2 = c.getContext('2d');
@@ -3668,7 +3668,7 @@ const texte = it
       const gew = [px[0]], abst = px.map((p) => (p[0] - px[0][0]) ** 2 + (p[1] - px[0][1]) ** 2); // am weitesten entfernte Punkte nacheinander
       while (gew.length < SHOW_N && px.length) { let best = 0; for (let k = 1; k < px.length; k++) if (abst[k] > abst[best]) best = k; const q = px[best]; gew.push(q); for (let k = 0; k < px.length; k++) abst[k] = Math.min(abst[k], (px[k][0] - q[0]) ** 2 + (px[k][1] - q[1]) ** 2); }
       gew.sort((p, q) => p[0] - q[0]);
-      return (showCache[art] = gew.map(([x, y]) => [160 + (x - 80) * 1.2, 22 + (y - 24) * 0.85]));
+      return (showCache[art] = gew.map(([x, y]) => [54 + (x - 80) * 0.62, 21 + (y - 24) * 0.62]));
     }
     function showStarten() {
       if (welt.show || man.taetigkeit === 'show' || (man.ziel && man.ziel.tun === 'show')) { log(tr('Die Lichtshow läuft doch schon!', 'The light show is already running!')); return; }
@@ -3679,21 +3679,21 @@ const texte = it
     }
     function showZeichnen() {
       const s = welt.show; if (!s) return;
-      const t = welt.t - s.t0, K = SHOW_FORM.length, TF = SHOW_START + K * SHOW_BILD;
+      const t = spielzeit - s.t0, K = SHOW_FORM.length, TF = SHOW_START + K * SHOW_BILD;
       if (t > showDauer()) { welt.show = null; return; }
       if (!s.hallo && t > SHOW_START + (K - 1) * SHOW_BILD + 1.5) { s.hallo = true; if (man.taetigkeit === 'show') sag(tr('Hallo Stockhausen!', 'Hello Stockhausen!'), 3); }
-      const A = [123, 72], Fe = [160, 46], gl = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)), zw = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+      const A = [123, 72], Fe = [160, 46], gl = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)), zw = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u], bz = (p, c, q, u) => zw(zw(p, c, u), zw(c, q, u), u);
       for (let i = 0; i < SHOW_N; i++) {
-        const ti = t - i * 0.01; if (ti < 0) continue;
+        const ti = t - i * 0.05; if (ti < 0) continue; // einzeln nacheinander starten, nicht als Strahl
         let pos, farbe;
-        if (t < SHOW_START) { const F0 = showPunkte(SHOW_FORM[0])[i]; pos = ti < 0.7 ? zw(A, Fe, gl(ti / 0.7)) : zw(Fe, F0, gl((ti - 0.7) / 1.6)); farbe = SHOW_FARBE[SHOW_FORM[0]](i, t); }
+        if (t < SHOW_START) { const F0 = showPunkte(SHOW_FORM[0])[i]; const C = [Fe[0] - 20 + Math.sin(i * 1.7) * 30, Fe[1] - 25 + Math.cos(i * 2.3) * 18]; const W = [A[0] + Math.sin(i * 2.9) * 6, A[1] - 8 - Math.abs(Math.cos(i * 1.3)) * 6]; pos = ti < 1.4 ? bz(A, [A[0], A[1] - 6], W, gl(ti / 1.4)) : ti < 3 ? bz(W, [W[0] + 12, W[1] - 10], Fe, gl((ti - 1.4) / 1.6)) : bz(Fe, C, F0, gl((ti - 3) / 3.5)); farbe = SHOW_FARBE[SHOW_FORM[0]](i, t); }
         else if (t < TF) {
           const k = Math.floor((t - SHOW_START) / SHOW_BILD), u = t - SHOW_START - k * SHOW_BILD, Fk = showPunkte(SHOW_FORM[k])[i], Fv = k > 0 ? showPunkte(SHOW_FORM[k - 1])[i] : Fk;
-          pos = zw(Fv, Fk, gl(u / 1.3)); pos = [pos[0] + Math.sin(t * 2 + i) * 0.15, pos[1] + Math.cos(t * 1.7 + i) * 0.15]; farbe = SHOW_FARBE[SHOW_FORM[k]](i, t);
+          pos = zw(Fv, Fk, gl(u / 2.5)); pos = [pos[0] + Math.sin(t * 2 + i) * 0.15, pos[1] + Math.cos(t * 1.7 + i) * 0.15]; farbe = SHOW_FARBE[SHOW_FORM[k]](i, t);
         } else {
           const L = showPunkte(SHOW_FORM[K - 1])[i], w = i * 2.399, u = t - TF;
-          if (u < 2.5) { pos = [L[0] + Math.cos(w) * u * 16, L[1] + Math.sin(w) * u * 10 - u * 2]; farbe = KONFETTI[i % 6]; } // Finale: auseinanderstieben
-          else { const B = [L[0] + Math.cos(w) * 40, L[1] + Math.sin(w) * 25 - 5], v = u - 2.5 - i * 0.008; if (v > 2) continue; pos = v < 1.2 ? zw(B, Fe, gl(v / 1.2)) : zw(Fe, A, gl((v - 1.2) / 0.8)); farbe = '#FFFFFF'; }
+          if (u < 3) { pos = [L[0] + Math.cos(w) * u * 10, L[1] + Math.sin(w) * u * 6 - u * 1.5]; farbe = KONFETTI[i % 6]; } // Finale: auseinanderstieben
+          else { const B = [L[0] + Math.cos(w) * 30, L[1] + Math.sin(w) * 18 - 4.5], v = u - 3 - i * 0.04; if (v > 5.2) continue; const C = [Fe[0] - 20 + Math.sin(i * 1.3) * 25, Fe[1] - 25 + Math.cos(i * 1.9) * 15]; const W = [A[0] + Math.sin(i * 2.9) * 6, A[1] - 8 - Math.abs(Math.cos(i * 1.3)) * 6]; pos = v < 0 ? B : v < 2.5 ? bz(B, C, Fe, gl(v / 2.5)) : v < 4 ? bz(Fe, [W[0] + 12, W[1] - 10], W, gl((v - 2.5) / 1.5)) : bz(W, [A[0], A[1] - 6], A, gl((v - 4) / 1.2)); farbe = '#FFFFFF'; }
         }
         b.globalAlpha = 0.28; R(pos[0] - 1.1, pos[1] - 1.1, 2.2, 2.2, farbe); b.globalAlpha = 1; R(pos[0] - 0.4, pos[1] - 0.4, 0.8, 0.8, farbe); R(pos[0] - 0.15, pos[1] - 0.15, 0.3, 0.3, '#FFFFFF');
       }

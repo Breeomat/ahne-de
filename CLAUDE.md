@@ -140,8 +140,8 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   schaltet sich die Maschine selbst ab (z. B. wenn er außer Haus ist). Töne: Sirene, Summen, Regen, Donner.
   Drohnen-Lichtshow (Knopf „Drohnen-Lichtshow“, `showStarten`, `showPunkte`, `showZeichnen`, `welt.show`, Tätigkeit `show`):
   Herr Hausmann geht an den Drohnentisch (Werkbank im Dachboden) und nimmt die Fernbedienung; 180 Leuchtdrohnen (`SHOW_N`)
-  steigen auf, fliegen durchs Rundfenster und formen über dem Dach nacheinander Herz, Katze, Feuerwehrhelm, Haus, Stern und
-  „STOCKHAUSEN“ (`SHOW_FORM`, je 6,5 s; Punkte aus einer kleinen Leinwand gewählt), Finale stiebt bunt auseinander, dann
+  steigen einzeln über dem Tisch auf (kein „Laserstrahl“), schweben in einer kleinen Wolke zum Rundfenster und fliegen in Bögen hinaus und formen am Himmel links oben
+  nacheinander Herz, Katze, Feuerwehrhelm, Haus, Stern und „STOCKHAUSEN“ (`SHOW_FORM`, je 10 s, gemächlich auf Wunsch, ca. 95 s gesamt, in echten Sekunden über `spielzeit` – `welt.t` läuft doppelt so schnell; Punkte aus einer kleinen Leinwand gewählt), Finale stiebt bunt auseinander, dann
   landen alle wieder auf dem Tisch. Minka schaut im Dachboden zu, Walzer bei Ton an. Hell auch nachts (nach der Abdunklung gezeichnet).
   Konfetti-Falle (Knopf): macht die Kanone über der Haustür scharf (`konfettiScharfMachen`, holt den nächsten Besuch
   näher heran); beim Türöffnen Knall, Konfettiregen, der bleibt eine Weile liegen, Konfetti auf der Kleidung, je Gast ein
