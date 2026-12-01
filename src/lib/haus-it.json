@@ -2043,6 +2043,94 @@
 [
 "The drones land back on the drone workbench.",
 "I droni atterrano di nuovo sul banco."
+],
+[
+"One thing at a time – something crazy is already going on!",
+"Una cosa alla volta – sta già succedendo qualcosa di pazzo!"
+],
+[
+"Gurgling from the cellar: the house is turning into a submarine!",
+"Gorgoglia dalla cantina: la casa diventa un sottomarino!"
+],
+[
+"Huh? Why are my feet wet?",
+"Eh? Perché ho i piedi bagnati?"
+],
+[
+"Water in the house? Quick, where is my snorkel?",
+"Acqua in casa? Presto, dov'è il mio boccaglio?"
+],
+[
+"What was that flash?",
+"Che cos'era quel lampo?"
+],
+[
+"Good heavens! Oil lamps and a carriage – where is my telly?",
+"Santo cielo! Lampade a petrolio e una carrozza – dov'è il mio televisore?"
+],
+[
+"Flying cars! And a vacuum cleaner that drives itself!",
+"Auto volanti! E un aspirapolvere che va da solo!"
+],
+[
+"Rocket engines extend beneath the cellar. Countdown running!",
+"Sotto la cantina escono i motori a razzo. Conto alla rovescia!"
+],
+[
+"What is that rumbling?",
+"Cos'è questo rombo?"
+],
+[
+"Hold on tight! Three … two … one …",
+"Tenetevi forte! Tre … due … uno …"
+],
+[
+"Blub! Good thing I can snorkel.",
+"Blub! Per fortuna so fare snorkeling."
+],
+[
+"The water drains out through the letterbox.",
+"L'acqua defluisce dalla buca delle lettere."
+],
+[
+"Phew! All dry again – almost.",
+"Uff! Di nuovo tutto asciutto – quasi."
+],
+[
+"The pendulum clock ticks normally again – back in the present.",
+"L'orologio a pendolo ticchetta di nuovo normalmente – ritorno al presente."
+],
+[
+"Nice to be back in the present.",
+"Che bello essere di nuovo nel presente."
+],
+[
+"Ignition! The whole house lifts off.",
+"Accensione! Tutta la casa decolla."
+],
+[
+"We have lift-off!",
+"Decollo!"
+],
+[
+"In space: everything in the house floats, Earth and Moon drift past outside.",
+"Nello spazio: in casa fluttua tutto, fuori passano la Terra e la Luna."
+],
+[
+"The parachute opens and the house floats back down to Stockhausen.",
+"Il paracadute si apre e la casa scende dolcemente su Stockhausen."
+],
+[
+"Parachute open!",
+"Paracadute aperto!"
+],
+[
+"A soft landing in the old spot.",
+"Atterraggio morbido al vecchio posto."
+],
+[
+"Home again! What a trip.",
+"Di nuovo a casa! Che gita."
 ]
 ],
 "muster": [
@@ -2197,6 +2285,18 @@
 [
 "(.+?)\\ comes\\ in\\.",
 "{0} entra."
+],
+[
+"(.+?) flees to the chimney in a huff\\.",
+"{0} scappa offesa sul comignolo."
+],
+[
+"The pendulum clock strikes thirteen – the house travels to the year (.+?)!",
+"L'orologio a pendolo batte tredici colpi – la casa viaggia nell'anno {0}!"
+],
+[
+"Everything is dry again – (.+?) comes down from the chimney\\.",
+"Tutto di nuovo asciutto – {0} scende dal comignolo."
 ]
 ]
 }

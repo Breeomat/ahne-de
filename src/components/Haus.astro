@@ -37,7 +37,7 @@ const texte = it
       besuchTitel: 'Invita qualcuno',
       gaeste: [['post', 'Postino'], ['paket', 'Corriera dei pacchi'], ['nachbar', 'Vicino con cane'], ['kaffee', 'Visita per il caffè'], ['nachbarin', 'Vicina con torta'], ['freund', 'Amico a cena'], ['pizza', 'Fattorino della pizza'], ['klempner', 'Tecnico del riscaldamento'], ['feger', 'Spazzacamino'], ['kamerad', 'Collega pompiere'], ['wanderer', 'Escursionista'], ['kinder', 'Bambini dei vicini']], schippen: 'Spala la neve',
       sterneTitel: 'Nel telescopio: il cielo sopra Stockhausen',
-      show: 'Spettacolo di droni', konfetti: 'Trappola di coriandoli', schwerkraft: 'Gravità spenta', disco: 'Disco in cantina', discoAus: 'Basta disco',
+      show: 'Spettacolo di droni', flut: 'Immersione!', zeitreise: 'Viaggio nel tempo', rakete: 'Decollo!', konfetti: 'Trappola di coriandoli', schwerkraft: 'Gravità spenta', disco: 'Disco in cantina', discoAus: 'Basta disco',
       chaos: 'Non premere!', einkaufen: 'Manda a fare la spesa', zoom: 'Zoom', zoomAus: 'Tutta la casa',
       essen: 'Servi da mangiare', licht: 'Luce sì/no', klopfen: 'Bussa', brief: 'Scrivi una lettera', zeitung: 'Giornale del paese',
       futter: 'Dai da mangiare alla gatta', knaeuel: 'Lancia un gomitolo',
@@ -60,7 +60,7 @@ const texte = it
       besuchTitel: 'Besuch einladen',
       gaeste: [['post', 'Postbote'], ['paket', 'Paketbotin'], ['nachbar', 'Nachbar mit Hund'], ['kaffee', 'Kaffeebesuch'], ['nachbarin', 'Nachbarin mit Kuchen'], ['freund', 'Freund zum Essen'], ['pizza', 'Pizzabote'], ['klempner', 'Heizungsbauer'], ['feger', 'Schornsteinfeger'], ['kamerad', 'Feuerwehrkamerad'], ['wanderer', 'Wanderin'], ['kinder', 'Nachbarskinder']], schippen: 'Schnee schippen',
       sterneTitel: 'Blick durchs Fernrohr: Himmel über Stockhausen',
-      show: 'Drohnen-Lichtshow', konfetti: 'Konfetti-Falle', schwerkraft: 'Schwerkraft aus', disco: 'Disco im Keller', discoAus: 'Disco aus',
+      show: 'Drohnen-Lichtshow', flut: 'Abtauchen!', zeitreise: 'Zeitreise', rakete: 'Abheben!', konfetti: 'Konfetti-Falle', schwerkraft: 'Schwerkraft aus', disco: 'Disco im Keller', discoAus: 'Disco aus',
       chaos: 'Nicht drücken!', einkaufen: 'Einkaufen schicken', zoom: 'Heranzoomen', zoomAus: 'Ganzes Haus',
       essen: 'Essen hinstellen', licht: 'Licht an/aus', klopfen: 'Anklopfen', brief: 'Brief schreiben', zeitung: 'Dorfzeitung',
       futter: 'Katze füttern', knaeuel: 'Wollknäuel werfen',
@@ -82,7 +82,7 @@ const texte = it
       besuchTitel: 'Invite a visitor',
       gaeste: [['post', 'Postman'], ['paket', 'Parcel courier'], ['nachbar', 'Neighbour with dog'], ['kaffee', 'Coffee visit'], ['nachbarin', 'Neighbour with cake'], ['freund', 'Friend for dinner'], ['pizza', 'Pizza courier'], ['klempner', 'Heating engineer'], ['feger', 'Chimney sweep'], ['kamerad', 'Fellow firefighter'], ['wanderer', 'Hiker'], ['kinder', 'Neighbours’ children']], schippen: 'Shovel snow',
       sterneTitel: 'Through the telescope: the sky over Stockhausen',
-      show: 'Drone light show', konfetti: 'Confetti trap', schwerkraft: 'Gravity off', disco: 'Cellar disco', discoAus: 'Stop disco',
+      show: 'Drone light show', flut: 'Dive!', zeitreise: 'Time travel', rakete: 'Lift-off!', konfetti: 'Confetti trap', schwerkraft: 'Gravity off', disco: 'Cellar disco', discoAus: 'Stop disco',
       chaos: 'Do not press!', einkaufen: 'Send shopping', zoom: 'Zoom in', zoomAus: 'Whole house',
       essen: 'Serve a meal', licht: 'Lights on/off', klopfen: 'Knock', brief: 'Write a letter', zeitung: 'Village paper',
       futter: 'Feed the cat', knaeuel: 'Throw a ball of yarn',
@@ -149,6 +149,9 @@ const texte = it
           <button type="button" data-aktion="foto">{texte.foto}</button>
           <button type="button" data-aktion="konfetti">{texte.konfetti}</button>
           <button type="button" data-aktion="schwerkraft">{texte.schwerkraft}</button>
+          <button type="button" data-aktion="flut">{texte.flut}</button>
+          <button type="button" data-aktion="zeitreise">{texte.zeitreise}</button>
+          <button type="button" data-aktion="rakete">{texte.rakete}</button>
           <button type="button" data-aktion="disco" data-an={texte.disco} data-aus={texte.discoAus} aria-pressed="false">{texte.disco}</button>
           <button type="button" data-aktion="chaos" class="haus__verboten">{texte.chaos}</button>
         </div>
@@ -881,6 +884,7 @@ const texte = it
 
     function update(dt) {
       welt.t += dt;
+      sonderUpdate();
       katzeUpdate(dt);
       besuchUpdate(dt);
       pvUpdate(dt);
@@ -1293,6 +1297,11 @@ const texte = it
         R(dir > 0 ? kxx + 2.25 : kxx - 2.75, kb - 15.5, 0.5, 1, '#E8504A');
         R(kxx - 2.25, kb - 12.75, 4.5, 1, '#3A6AC8'); R(kxx - 2.25, kb - 12.75, 4.5, 0.25, '#5A8AE8'); R(dir > 0 ? kxx - 2.5 : kxx + 1.5, kb - 12, 1, 2.75, '#3A6AC8'); R(dir > 0 ? kxx - 2.5 : kxx + 1.5, kb - 9.5, 1, 0.25, '#E8E8F0');
       }
+      { const kb = fy - (sitzt ? 3 : 0) - hopp, kxx = x + schaukel + dx;
+        if (welt.zeit && welt.zeit.ziel === '1900') { R(dir > 0 ? kxx + 0.25 : kxx - 2.75, kb - 14.25, 2.5, 0.6, '#3A2414'); R(dir > 0 ? kxx - 0.25 : kxx - 3.25, kb - 14.6, 0.6, 0.6, '#3A2414'); R(dir > 0 ? kxx + 2.65 : kxx - 0.35, kb - 14.6, 0.6, 0.6, '#3A2414'); R(kxx - 3.25, kb - 19.5, 6.5, 0.75, '#1A1A1E'); R(kxx - 2.25, kb - 22, 4.5, 2.6, '#1A1A1E'); R(kxx - 2.25, kb - 20.25, 4.5, 0.5, '#6A2A2A'); }
+        if (welt.zeit && welt.zeit.ziel === '2200') { b.globalAlpha = 0.85; R(kxx - 2.5, kb - 17, 5, 1.25, '#40E8FF'); b.globalAlpha = 1; R(kxx - 2.75, kb - 17.25, 5.5, 0.3, '#D8E0F0'); }
+        if (welt.flut && flutPegel() < kb - 12) { R(dir > 0 ? kxx - 0.5 : kxx - 2.5, kb - 17.25, 3, 2, 'rgba(160,220,255,0.75)'); R(dir > 0 ? kxx - 0.75 : kxx - 2.75, kb - 17.5, 3.5, 0.4, '#202028'); R(dir > 0 ? kxx - 3 : kxx + 2.5, kb - 21.5, 0.6, 6, '#F8D040'); R(dir > 0 ? kxx - 3 : kxx + 2.1, kb - 21.9, 1, 0.5, '#E84A4A'); }
+      }
       // Gegenstände in der Hand
       const hx = Math.round(x) + (dir > 0 ? 4 : -6), hy = Math.round(fy) - (sitzt ? 11 : 9);
       if (t === 'sessellesen' && man.zeit < 9) zText.push({ t: 'z', x: x - 2 - ((welt.t * 0.4) % 1) * 4, y: fy - 22 - ((welt.t * 0.4) % 1) * 8, a: 1 - ((welt.t * 0.4) % 1), gross: 6 });
@@ -1411,7 +1420,7 @@ const texte = it
     function besuchUpdate(dt) {
       if (!besuch) {
         const h = stunde(), test = params.get('besuch');
-        if (!man.alarm && !RAFFER.an && welt.t > welt.naechsterBesuch && (test || (!schlafenszeit() && h >= 7.5 && h <= 21 && man.taetigkeit !== 'schlafen'))) {
+        if (!man.alarm && !RAFFER.an && !welt.rakete && !welt.flut && welt.t > welt.naechsterBesuch && (test || (!schlafenszeit() && h >= 7.5 && h <= 21 && man.taetigkeit !== 'schlafen'))) {
           welt.naechsterBesuch = welt.t + 140 + Math.random() * 160;
           const art = test && GAST[test] ? test : gastWaehlen();
           if (test) params.delete('besuch');
@@ -1629,6 +1638,12 @@ const texte = it
     }
     function dorfFahrzeuge() {
       const nachts = tageszeit() === 'nacht', rad = (rx, ry, r0) => { b.fillStyle = '#1A1A1A'; b.beginPath(); b.arc(rx, ry, r0, 0, Math.PI * 2); b.fill(); b.fillStyle = '#A8A8B0'; b.beginPath(); b.arc(rx, ry, r0 * 0.45, 0, Math.PI * 2); b.fill(); };
+      if (welt.zeit) { // Zeitreise: Kutsche (1900) bzw. schwebendes Auto (2200) statt Bus und Bäckerwagen
+        const z = welt.zeit, p = ((spielzeit - z.t0) * (z.ziel === '1900' ? 0.04 : 0.1)) % 1, x = -25 + p * 370, y = 158;
+        if (z.ziel === '1900') zeitKutsche(x, y, true);
+        else { const yy = y - 6 + Math.sin(spielzeit * 2) * 0.75; b.fillStyle = '#C8CCD8'; b.beginPath(); b.ellipse(x + 5, yy, 6, 1.8, 0, 0, Math.PI * 2); b.fill(); b.fillStyle = 'rgba(160,220,255,0.9)'; b.beginPath(); b.ellipse(x + 6, yy - 1.3, 2.6, 1.4, 0, Math.PI, 0); b.fill(); R(x, yy + 2.5, 10, 0.5, 'rgba(64,232,255,0.5)'); R(x + 10.5, yy - 0.3, 0.75, 0.6, '#FFF4C0'); }
+        return;
+      }
       for (const f of welt.fahrzeuge) {
         const p = (welt.t - f.t0) / f.dauer, x = f.dir > 0 ? -25 + p * 370 : 345 - p * 370, y = 158, vorn = f.dir > 0;
         if (f.art === 'bus') { // Schulbus: gelb, Fensterreihe, Streifen, Scheinwerfer
@@ -1654,6 +1669,7 @@ const texte = it
     // Landschaft: unbewegte Teile liegen in LANDSTATISCH (Weltkoordinaten y −60 … 300), bewegte Teile (Wolken, Fahrzeuge,
     // Niederschlag …) werden je Ausschnitt darübergezeichnet; dy verschiebt den Ausschnitt, damit Fenster den Horizont zeigen
     function draussen(x0, y0, w, h, dy = 0) {
+      if (welt.rakete) { const rk = raketeLage(); if (rk.hoehe > 0.1) { raketeHimmel(x0, y0, w, h, rk.hoehe); return; } }
       landStatischPruefen();
       b.drawImage(LANDSTATISCH, x0 * F, (y0 - dy + 60) * F, w * F, h * F, x0, y0, w, h);
       b.save(); b.beginPath(); b.rect(x0, y0, w, h); b.clip(); b.translate(0, dy);
@@ -2843,23 +2859,29 @@ const texte = it
     let zText = [];
     function bild() {
       zText = [];
-      aussenseiten();
-      garten();
+      const rk = raketeLage();
+      if (rk && !rk.boden) { raketeHintergrund(rk); if (rk.fall < 240) { b.save(); b.translate(0, rk.fall); garten(); b.restore(); } }
+      else { aussenseiten(); zeitAutos(); garten(); }
+      if (rk) { b.save(); b.translate(160 + rk.dx, rk.Y); b.scale(rk.s, rk.s); b.translate(-160, -12); raketeFlammen(rk); }
       const nacht = zeichneHaus();
+      if (welt.flut) flutKatze();
       OBJ.forEach(zeichneObjekt);
       festDeko();
       krempelZeichnen();
       konfettiZeichnen();
-      schwebend(katze.x, katze.y - katze.hoch - 4, 1.7, zeichneKatze);
+      if (!welt.flut) schwebend(katze.x, katze.y - katze.hoch - 4, 1.7, zeichneKatze);
       if (besuch) schwebend(besuch.x, besuch.y - 10, 3.1, zeichneBesuch); else zeichneBesuch();
       energieFluss();
       nachtZeichnen();
       brummiZeichnen();
       zeichneBrief();
-      schwebend(man.x, man.y - 10, 0, zeichneMann);
+      schwebend(man.x, man.y - 10, 0, () => getaucht(man.y, zeichneMann));
+      zeitZukunft();
       zeichneHerzen();
       chaosZeichnen();
       discoZeichnen();
+      flutZeichnen();
+      zeitLampen();
       lampenLicht();
       // Licht aus (nachts): Räume dunkel, Fenster bleiben hell vom Mond
       const dunkel = nacht && !welt.licht ? 'rgba(4,4,24,0.72)' : nacht ? 'rgba(255,200,90,0.06)' : !welt.licht ? 'rgba(10,10,30,0.28)' : null;
@@ -2871,6 +2893,8 @@ const texte = it
       }
       traumZeichnen(); // Traumblase hell über der nächtlichen Abdunklung
       showZeichnen(); // Lichtshow leuchtet auch nachts hell
+      if (rk) { fallschirm(rk); b.restore(); }
+      zeitTon();
       if (welt.blitz > 0) { b.fillStyle = 'rgba(255,255,255,0.18)'; b.fillRect(0, 0, W, H); }
       if (welt.fotoBlitz > 0) { b.fillStyle = `rgba(255,255,255,${Math.min(0.85, welt.fotoBlitz * 2)})`; b.fillRect(0, 0, W, H); }
       if (welt.feuerwehr && welt.t - welt.feuerwehr.t0 > 0 && welt.t - welt.feuerwehr.t0 < 28 && Math.floor(welt.t * 6) % 2) { b.fillStyle = 'rgba(60,100,255,0.08)'; b.fillRect(0, 0, W, H); } // Blaulicht-Schein
@@ -2914,7 +2938,8 @@ const texte = it
       g.textBaseline = 'top';
       // Schriftgröße an die angezeigte Breite anpassen (auf dem Handy wird die Leinwand stark verkleinert)
       const k = Math.max(0.2, cv.clientWidth / cv.width), lp = Math.round(Math.max(17, 6.5 / k)), bp = Math.round(Math.max(22, 13 / k));
-      const sx = (x) => (x - ANS.x) * ANS.s * S, sy = (y) => (y - ANS.y) * ANS.s * S; // Spielkoordinaten → Leinwand (mit Zoom)
+      const rk = welt.rakete ? raketeLage() : null, rx = (x) => (rk ? 160 + rk.dx + (x - 160) * rk.s : x), ry = (y) => (rk ? rk.Y + (y - 12) * rk.s : y); // Hausrakete verkleinert das Haus
+      const sx = (x) => (rx(x) - ANS.x) * ANS.s * S, sy = (y) => (ry(y) - ANS.y) * ANS.s * S; // Spielkoordinaten → Leinwand (mit Zoom)
       g.font = `bold ${lp}px ui-monospace, Menlo, Consolas, monospace`;
       ROOMS.forEach((r) => {
         if (!r.n) return;
@@ -2970,6 +2995,7 @@ const texte = it
         log(tr(`Du streichelst ${KNAME}.`, `You stroke ${KNAME}.`));
         return;
       }
+      if (sx >= 196 && sx <= 208 && sy >= 150 && sy <= 184) { zeitreiseStarten(); return; } // Pendeluhr: Zeitreise
       const o = OBJ.filter((o) => o.act && sx >= o.x - 2 && sx <= o.x + o.w + 2 && sy >= FOOT[o.f] - (o.ab || 0) - o.h - 4 && sy <= FOOT[o.f] - (o.ab || 0) + 1).sort((a, b) => a.w * a.h - b.w * b.h)[0]; // kleinstes Objekt zuerst (Couchtisch vor Sofa)
       if (!o) return;
       const panel = { teleskop: sternePanel, stereo: musikPanel }[o.id];
@@ -2983,6 +3009,9 @@ const texte = it
       const a = k.dataset.aktion;
       if (a === 'chaos') chaosStarten();
       else if (a === 'show') showStarten();
+      else if (a === 'flut') flutStarten();
+      else if (a === 'zeitreise') zeitreiseStarten();
+      else if (a === 'rakete') raketeStarten();
       else if (a === 'konfetti') konfettiScharfMachen();
       else if (a === 'schwerkraft') schwerkraftAus();
       else if (a === 'disco') { if (welt.disco) discoAus(false); else discoAn(); }
@@ -3044,7 +3073,7 @@ const texte = it
     function plaudern() {
       if (welt.t < naechstesPlaudern) return;
       naechstesPlaudern = welt.t + 50 + Math.random() * 40;
-      if (man.alarm || welt.schwerelos || welt.chaos || schlafenszeit() || man.taetigkeit === 'schlafen' || (blase && spielzeit < blase.bis) || (besuch && ['wartet', 'tuer', 'rein', 'drin'].includes(besuch.phase))) return;
+      if (man.alarm || welt.schwerelos || welt.chaos || welt.flut || welt.rakete || schlafenszeit() || man.taetigkeit === 'schlafen' || (blase && spielzeit < blase.bis) || (besuch && ['wartet', 'tuer', 'rein', 'drin'].includes(besuch.phase))) return;
       const t = welt.krank > 0.15 && Math.random() < 0.6 ? zufall(DE ? ['Mir geht es nicht so gut.', 'Ich bleibe heute lieber drinnen.', 'Ein Tee wäre jetzt schön.', 'Meine Nase läuft und läuft …'] : ["I'm not feeling too good.", "I'd better stay in today.", 'A cup of tea would be nice.', 'My nose just keeps running …']) : neu(plauderSatz); if (t) sag(t);
     }
 
@@ -3114,6 +3143,8 @@ const texte = it
         blubb: () => { piep(420, 0.08, 'sine', 0.02, 0, 700); piep(520, 0.06, 'sine', 0.015, 0.12, 820); },
         tick: () => rauschen(0.015, 0.05, 3000, 0, 'highpass'),
         schwerelos: () => { piep(700, 1.4, 'sine', 0.03, 0, 180); piep(1050, 1.4, 'sine', 0.015, 0.2, 260); },
+        rakete: () => { rauschen(1.6, 0.3, 140); rauschen(1, 0.12, 700, 0.15); },
+        zeitreise: () => { piep(180, 1.3, 'sine', 0.05, 0, 1800); piep(1800, 1.3, 'triangle', 0.03, 0.2, 140); },
         plumps: () => { for (let i = 0; i < 5; i++) rauschen(0.15, 0.12, 220, i * 0.09, 'lowpass'); },
         summ: () => piep(110, 0.5, 'square', 0.012),
         chaos: () => { piep(200, 0.6, 'sawtooth', 0.04, 0, 900); piep(900, 0.6, 'sawtooth', 0.03, 0.6, 200); piep(200, 0.6, 'sawtooth', 0.03, 1.2, 900); },
@@ -3551,15 +3582,16 @@ const texte = it
     }
     // ---------------------------------------------------------------- Schwerkraft aus: alles schwebt 20 s, dann plumpst es hin und wird aufgeräumt
     welt.schwerelos = null; welt.krempel = [];
-    function schwerkraftAus() {
+    function schwerkraftAus(still = false, dauer = 20) {
       if (welt.schwerelos) { log(tr('Es schwebt doch schon alles!', 'Everything is already floating!')); return; }
-      welt.schwerelos = { t0: welt.t, dauer: 20 };
+      welt.schwerelos = { t0: welt.t, dauer };
       const sorten = ['buch', 'kissen', 'teller', 'tasse', 'apfel', 'socke', 'papier', 'ball'];
       welt.krempel = [];
       ROOMS.filter((r) => r.n).forEach((r) => { const xa = r.f === 3 ? 80 : r.x1 + 8, xb = r.f === 3 ? 240 : r.x2 - 8; for (let i = 0; i < 3; i++) welt.krempel.push({ art: zufall(sorten), f: r.f, x: xa + Math.random() * (xb - xa), y0: FOOT[r.f] - 3 - Math.random() * 6, hoch: 7 + Math.random() * 12, p: Math.random() * 6, rot: (Math.random() - 0.5) * 3, c: KONFETTI[Math.floor(Math.random() * 6)] }); });
       welt.krempel.push({ art: 'fischblase', f: 1, x: 193, y0: FOOT[1] - 12, hoch: 10, p: 1, rot: 0 });
       welt.krempelBis = welt.t + 140;
       ton.schwerelos();
+      if (still) return; // Hausrakete: eigene Meldungen
       log(tr('Du schaltest die Schwerkraft aus. Alles im Haus beginnt zu schweben!', 'You switch off gravity. Everything in the house starts to float!'));
       if (!man.alarm) { if (!aufwecken(tr('Huch, ich schwebe ja!', "Whoa, I'm floating!"))) sag(zufall(DE ? ['Hoppla! Ich schwebe!', 'Huiii! Wo ist oben?'] : ['Whoops! I am floating!', 'Wheee! Which way is up?']), 3); man.tut = null; man.taetigkeit = null; man.ziel = null; man.folge = null; }
       if (katze.tun === 'schlafen') katze.tun = null;
@@ -3697,6 +3729,206 @@ const texte = it
           else { const B = [L[0] + Math.cos(w) * 30, L[1] + Math.sin(w) * 18 - 4.5], v = u - 3 - i * 0.04; if (v > 5.2) continue; const C = [Fe[0] - 20 + Math.sin(i * 1.3) * 25, Fe[1] - 25 + Math.cos(i * 1.9) * 15]; const W = [A[0] + Math.sin(i * 2.9) * 6, A[1] - 8 - Math.abs(Math.cos(i * 1.3)) * 6]; pos = v < 0 ? B : v < 2.5 ? bz(B, C, Fe, gl(v / 2.5)) : v < 4 ? bz(Fe, [W[0] + 12, W[1] - 10], W, gl((v - 2.5) / 1.5)) : bz(W, [A[0], A[1] - 6], A, gl((v - 4) / 1.2)); farbe = '#FFFFFF'; }
         }
         b.globalAlpha = 0.28; R(pos[0] - 1.1, pos[1] - 1.1, 2.2, 2.2, farbe); b.globalAlpha = 1; R(pos[0] - 0.4, pos[1] - 0.4, 0.8, 0.8, farbe); R(pos[0] - 0.15, pos[1] - 0.15, 0.3, 0.3, '#FFFFFF');
+      }
+    }
+    // ---------------------------------------------------------------- U-Boot, Zeitreise, Hausrakete (Knöpfe; laufen in echten Sekunden über spielzeit)
+    welt.flut = null; welt.zeit = null; welt.rakete = null; welt.zeitBlitz = -99; welt.letzteEpoche = Math.random() < 0.5 ? '2200' : '1900';
+    const glatt = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+    const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const mische = (h1, h2, u) => { const a = hexRgb(h1), c = hexRgb(h2); return `rgb(${a.map((v, i) => Math.round(v + (c[i] - v) * u)).join(',')})`; };
+    function sonderFrei() {
+      if (welt.flut || welt.zeit || welt.rakete || welt.chaos || welt.schwerelos || welt.show) { log(tr('Eins nach dem anderen – gerade passiert schon etwas Verrücktes!', 'One thing at a time – something crazy is already going on!')); return false; }
+      return true;
+    }
+    function hausClip() {
+      b.beginPath();
+      ROOMS.forEach((r) => { if (r.f === 3) { b.moveTo(34, 88); b.lineTo(160, 26); b.lineTo(286, 88); b.closePath(); } else b.rect(r.x1, TOP[r.f], r.x2 - r.x1, FOOT[r.f] - TOP[r.f]); });
+      b.clip();
+    }
+    // --- U-Boot: Wasser steigt Stockwerk für Stockwerk, Fische schwimmen durchs Haus, Abfluss durch den Briefschlitz
+    const FLUT_STEIG = 24, FLUT_HALT = 40, FLUT_ENDE = 56;
+    function flutStarten() {
+      if (!sonderFrei()) return;
+      welt.flut = { t0: spielzeit };
+      log(tr('Aus dem Keller gluckert es: Das Haus wird zum U-Boot!', 'Gurgling from the cellar: the house is turning into a submarine!'));
+      log(tr(`${KNAME} flüchtet beleidigt auf den Schornstein.`, `${KNAME} flees to the chimney in a huff.`));
+      if (!man.alarm) {
+        if (!aufwecken(tr('Hä? Warum sind meine Füße nass?', 'Huh? Why are my feet wet?'))) sag(tr('Wasser im Haus? Schnell, wo ist mein Schnorchel?', 'Water in the house? Quick, where is my snorkel?'), 3);
+        man.tut = null; man.taetigkeit = null; man.ziel = null; man.folge = null;
+      }
+    }
+    function flutPegel() { // Wasseroberfläche (y), 240 = trocken
+      const f = welt.flut; if (!f) return 240;
+      const t = spielzeit - f.t0;
+      return t < FLUT_STEIG ? 240 - glatt(t / FLUT_STEIG) * 214 : t < FLUT_HALT ? 26 + Math.sin(t * 1.3) * 1 : 26 + glatt((t - FLUT_HALT) / (FLUT_ENDE - FLUT_HALT)) * 214;
+    }
+    const FISCHE = [['#FF8A2A', 0.09, 0, 60], ['#F8D040', 0.07, 0.6, 120], ['#4AA8FF', 0.11, 1.3, 175], ['#FF5A7A', 0.08, 0.3, 200], ['#5AE86A', 0.06, 1.7, 140], ['#FF8A2A', 0.1, 1, 228]];
+    function flutZeichnen() {
+      const f = welt.flut; if (!f) return;
+      const p = flutPegel(), t = spielzeit - f.t0;
+      b.save(); hausClip();
+      b.fillStyle = 'rgba(30,110,220,0.48)'; b.fillRect(0, p, W, 240 - p);
+      for (let x = 30; x < 290; x += 2) R(x, p + Math.sin(x * 0.3 + spielzeit * 3) * 0.5 - 0.25, 2, 0.5, 'rgba(200,235,255,0.75)'); // Wellen an der Oberfläche
+      for (let i = 0; i < 16; i++) { const h = 240 - p; if (h < 4) break; const y = 240 - ((spielzeit * 10 + i * 37) % h), x = 38 + ((i * 53) % 244) + Math.sin(spielzeit * 2 + i) * 1.5; b.fillStyle = 'rgba(230,248,255,0.7)'; b.beginPath(); b.arc(x, y, 0.4 + (i % 3) * 0.2, 0, Math.PI * 2); b.fill(); }
+      FISCHE.forEach(([c, v, off, y0], i) => { // Fische aus dem Aquarium schwimmen frei durchs Haus
+        const y = y0 + Math.sin(spielzeit * 0.8 + i) * 4; if (y < p + 3) return;
+        const q = (spielzeit * v + off) % 2, x = 40 + 240 * (q < 1 ? q : 2 - q), d = q < 1 ? 1 : -1;
+        b.fillStyle = c; b.beginPath(); b.ellipse(x, y, 2, 1.1, 0, 0, Math.PI * 2); b.fill();
+        poly([[x - d * 1.6, y], [x - d * 3.2, y - 1.2 + (Math.floor(spielzeit * 5 + i) % 2) * 0.3], [x - d * 3.2, y + 1.2]], c);
+        R(x + d * 1 - 0.2, y - 0.5, 0.4, 0.4, '#101014');
+      });
+      b.restore();
+      if (t > FLUT_HALT && p < 230) for (let i = 0; i < 10; i++) { const u = ((spielzeit * 1.6 + i / 10) % 1), x = 23 - u * 18, y = 196.5 + u * u * 18; R(x, y, 1, 0.75, 'rgba(120,190,255,0.85)'); } // Abfluss durch den Briefschlitz
+    }
+    function flutKatze() { katzeBild(232, 23, -1, 'sitz', 0, Math.floor(spielzeit * 1.5) % 4 === 0); } // beleidigt auf dem Schornstein
+    function getaucht(y, fn) { // Herr Hausmann schwebt unter Wasser leicht auf und ab
+      if (!welt.flut || flutPegel() > y - 18) return fn();
+      b.save(); b.translate(0, -1.5 + Math.sin(spielzeit * 1.5) * 1.5); fn(); b.restore();
+    }
+    // --- Zeitreise: Klick auf die Pendeluhr oder Knopf; eine Minute im Jahr 1900 oder 2200
+    function zeitreiseStarten() {
+      if (!sonderFrei()) return;
+      const ziel = welt.letzteEpoche === '1900' ? '2200' : '1900'; welt.letzteEpoche = ziel;
+      welt.zeit = { t0: spielzeit, ziel, dauer: 60 }; welt.zeitBlitz = spielzeit; ton.zeitreise();
+      log(tr(`Die Pendeluhr schlägt dreizehn – das Haus reist ins Jahr ${ziel}!`, `The pendulum clock strikes thirteen – the house travels to the year ${ziel}!`));
+      if (man.alarm) return;
+      aufwecken(tr('Was war das für ein Blitz?', 'What was that flash?'));
+      sag(ziel === '1900' ? tr('Donnerwetter! Petroleumlampen und eine Kutsche – wo ist mein Fernseher?', 'Good heavens! Oil lamps and a carriage – where is my telly?') : tr('Fliegende Autos! Und ein Staubsauger, der von selbst fährt!', 'Flying cars! And a vacuum cleaner that drives itself!'), 4);
+    }
+    function zeitLampen() { // 1900: Petroleumlampen statt elektrischem Licht
+      if (!welt.zeit || welt.zeit.ziel !== '1900') return;
+      ROOMS.filter((r) => r.n).forEach((r, i) => {
+        const x = r.f === 3 ? 200 : (r.x1 + r.x2) / 2 + (r.id === 'wohn' ? 12 : 0), y = r.f === 3 ? 62 : TOP[r.f] + 4;
+        R(x - 0.15, y - 4, 0.3, 4, '#3A3A3A'); R(x - 1.25, y, 2.5, 0.75, '#8A6A2A'); R(x - 0.9, y + 0.75, 1.8, 2.5, 'rgba(255,240,200,0.75)'); R(x - 0.3, y + 1.4 + Math.sin(spielzeit * 9 + i) * 0.15, 0.6, 1.1, '#FFB030'); R(x - 1.25, y + 3.25, 2.5, 0.5, '#8A6A2A');
+        const gl = b.createRadialGradient(x, y + 2, 0.5, x, y + 2, 16); gl.addColorStop(0, 'rgba(255,200,110,0.3)'); gl.addColorStop(1, 'rgba(255,200,110,0)'); b.fillStyle = gl; b.fillRect(x - 16, y - 14, 32, 32);
+      });
+    }
+    function zeitZukunft() { // 2200: Roboter-Staubsauger und goldener Brummi
+      if (!welt.zeit || welt.zeit.ziel !== '2200') return;
+      [[1, 180, 282, 0.12], [2, 32, 146, 0.09]].forEach(([f, xa, xb, v], i) => {
+        const q = (spielzeit * v + i * 0.5) % 2, x = xa + (xb - xa) * (q < 1 ? q : 2 - q), y = FOOT[f];
+        R(x - 2.5, y - 1.25, 5, 1.25, '#C8CCD8'); R(x - 2.25, y - 1.5, 4.5, 0.25, '#E8ECF8'); R(x - 0.5, y - 1.5, 1, 0.25, Math.floor(spielzeit * 3) % 2 ? '#40E8FF' : '#2080A0');
+        R(x + (q < 1 ? 2.5 : -3), y - 0.5, 0.5, 0.5, '#40E8FF');
+      });
+      if (man.alarm && man.alarm.phase === 'weg') return;
+      const bx = man.x + 9 * (Math.sin(spielzeit * 0.7) > 0 ? 1 : -1), by = man.y - 26 + Math.sin(spielzeit * 2.3) * 1.5;
+      R(bx - 2, by - 0.5, 4, 1.5, '#E8B830'); R(bx - 2, by - 0.5, 4, 0.4, '#FFE070'); R(bx - 4, by - 1, 2, 0.4, '#C89820'); R(bx + 2, by - 1, 2, 0.4, '#C89820');
+      R(bx - 4.5, by - 1.5, 3, 0.25, 'rgba(255,240,180,0.7)'); R(bx + 1.5, by - 1.5, 3, 0.25, 'rgba(255,240,180,0.7)'); R(bx - 0.4, by + 1, 0.8, 0.4, '#40E8FF');
+    }
+    function zeitAutos() { // 2200: fliegende Autos am Himmel (hinter dem Haus)
+      if (!welt.zeit || welt.zeit.ziel !== '2200') return;
+      [[18, 14, '#E84A6A', 1], [34, 10, '#4AA8FF', -1], [48, 17, '#F8D040', 1]].forEach(([y, v, c, d], i) => {
+        const x = d > 0 ? ((spielzeit * v + i * 90) % 380) - 30 : 350 - ((spielzeit * v + i * 90) % 380), yy = y + Math.sin(spielzeit * 1.5 + i) * 1.5;
+        b.fillStyle = c; b.beginPath(); b.ellipse(x, yy, 5, 1.6, 0, 0, Math.PI * 2); b.fill();
+        b.fillStyle = 'rgba(180,230,255,0.85)'; b.beginPath(); b.ellipse(x + d * 0.5, yy - 1.2, 2.2, 1.2, 0, Math.PI, 0); b.fill();
+        R(x - 3.5, yy + 1.4, 7, 0.5, 'rgba(64,232,255,0.6)'); R(x + d * 4.5, yy - 0.3, 0.6, 0.6, '#FFF4C0');
+      });
+    }
+    function zeitTon() { // Farbstimmung über das ganze Bild und Blitz beim Zeitsprung
+      const z = welt.zeit;
+      if (z) {
+        b.save();
+        if (z.ziel === '1900') { b.globalCompositeOperation = 'color'; b.fillStyle = 'rgba(140,105,60,0.85)'; b.fillRect(0, 0, W, H); b.globalCompositeOperation = 'multiply'; const v = b.createRadialGradient(160, 120, 90, 160, 120, 210); v.addColorStop(0, 'rgba(255,255,255,0)'); v.addColorStop(1, 'rgba(90,60,30,0.6)'); b.fillStyle = v; b.fillRect(0, 0, W, H); }
+        else { b.globalCompositeOperation = 'soft-light'; b.fillStyle = 'rgba(64,200,255,0.55)'; b.fillRect(0, 0, W, H); b.globalCompositeOperation = 'source-over'; for (let y = 0; y < H; y += 3) R(0, y, W, 0.25, 'rgba(120,230,255,0.05)'); }
+        b.restore();
+      }
+      const u = (spielzeit - welt.zeitBlitz) / 1.4;
+      if (u >= 0 && u < 1) { // Zeitstrudel
+        b.fillStyle = `rgba(255,255,255,${0.8 * (1 - u)})`; b.fillRect(0, 0, W, H);
+        b.lineWidth = 1.5; for (let k = 0; k < 6; k++) { b.strokeStyle = `rgba(${k % 2 ? '120,200,255' : '255,220,120'},${0.7 * (1 - u)})`; b.beginPath(); b.arc(202, 166, (u * 260 + k * 22) % 260, 0, Math.PI * 2); b.stroke(); }
+      }
+    }
+    function zeitKutsche(x, y, vorn) { // 1900: Pferdekutsche auf der Dorfstraße
+      const d = vorn ? 1 : -1, hx = vorn ? x + 11 : x - 6, bein = Math.floor(spielzeit * 6) % 2;
+      R(hx, y - 5, 6, 2.5, '#6A4020'); R(hx + (vorn ? 5 : -1.5), y - 7, 2, 3, '#6A4020'); R(hx + (vorn ? 6 : -2), y - 7.5, 1.5, 1, '#3A2410');
+      R(hx + 0.5, y - 2.5, 0.6, 2.5 - bein * 0.5, '#4A2C14'); R(hx + 4.5, y - 2.5, 0.6, 2 + bein * 0.5, '#4A2C14'); R(hx + (vorn ? -0.5 : 5.5), y - 5, 1, 2, '#2A1A0A');
+      R(x, y - 7, 10, 5, '#2A2A30'); R(x + 1, y - 6.25, 3, 2, '#E8D8A0'); R(x + 6, y - 6.25, 3, 2, '#E8D8A0'); R(x - 0.5, y - 7.5, 11, 0.75, '#1A1A1E');
+      R(vorn ? x + 10 : x - 1, y - 4, 1.5 * d, 0.4, '#5A3A1A'); R(x + (vorn ? 8 : 1), y - 9, 1.5, 2, '#1A1A1E'); R(x + (vorn ? 7.5 : 0.5), y - 9.5, 2.5, 0.5, '#1A1A1E'); // Kutscher mit Zylinder
+      [[x + 2, 1.6], [x + 8.5, 1.2]].forEach(([rx, r0]) => { b.strokeStyle = '#8A5A2A'; b.lineWidth = 0.4; b.beginPath(); b.arc(rx, y - r0 + 0.2, r0, 0, Math.PI * 2); b.stroke(); R(rx - 0.15, y - r0 * 2 + 0.2, 0.3, r0 * 2, '#8A5A2A'); });
+    }
+    // --- Hausrakete: Triebwerke unter dem Keller, ab ins All, zurück am Fallschirm
+    function raketeStarten() {
+      if (!sonderFrei()) return;
+      welt.rakete = { t0: spielzeit };
+      log(tr('Unter dem Keller fahren Triebwerke aus. Countdown läuft!', 'Rocket engines extend beneath the cellar. Countdown running!'));
+      if (!man.alarm) {
+        if (!aufwecken(tr('Was rumpelt denn da?', 'What is that rumbling?'))) sag(tr('Festhalten! Drei … zwei … eins …', 'Hold on tight! Three … two … one …'), 4);
+        man.tut = null; man.taetigkeit = null; man.ziel = null; man.folge = null;
+      }
+    }
+    function raketeLage() {
+      const r = welt.rakete; if (!r) return null;
+      const t = spielzeit - r.t0;
+      let s = 1, Y = 12, fall = 0, hoehe = 0, dx = 0;
+      if (t < 4) dx = Math.sin(t * 40) * t * 0.12;
+      else if (t < 10) { const u = glatt((t - 4) / 6); s = 1 - 0.4 * u; Y = 12 + 58 * u; fall = 280 * ((t - 4) / 6) ** 2; hoehe = u; dx = Math.sin(t * 40) * 0.4 * (1 - u); }
+      else if (t < 28) { s = 0.6; Y = 70 + Math.sin(t * 0.8) * 2; fall = 400; hoehe = 1; }
+      else if (t < 44) { const u = glatt((t - 28) / 16), v = glatt((t - 38) / 6); hoehe = 1 - u; s = 0.6 + 0.4 * v; Y = 70 - 58 * v + Math.sin(t * 0.8) * 2 * (1 - v); fall = 280 * (1 - (t - 28) / 16); }
+      else if (t < 44.6) dx = Math.sin(t * 50) * 0.3;
+      return { t, s, Y, fall, hoehe, dx, boden: t < 4 || t >= 44 };
+    }
+    function raketeHimmel(x0, y0, w, h, hoehe) { // Himmel je nach Flughöhe (auch in den Fenstern)
+      const nacht = tageszeit() === 'nacht', g2 = b.createLinearGradient(0, y0, 0, y0 + h);
+      g2.addColorStop(0, mische(nacht ? '#0A1030' : '#4A88D8', '#02020A', hoehe)); g2.addColorStop(1, mische(nacht ? '#1A2050' : '#A8D0F0', '#0A0A24', hoehe));
+      b.fillStyle = g2; b.fillRect(x0, y0, w, h);
+      const sa = nacht ? 1 : hoehe; if (sa < 0.05) return;
+      for (let i = 0; i < 90; i++) { const sx = (i * 73.3) % 320, sy = (i * 41.7 + (welt.rakete ? (spielzeit - welt.rakete.t0) * 5 * hoehe : 0)) % 240; if (sx < x0 || sx > x0 + w || sy < y0 || sy > y0 + h) continue; b.globalAlpha = sa * (0.5 + (i % 3) * 0.25); R(sx, sy, i % 7 ? 0.5 : 0.75, i % 7 ? 0.5 : 0.75, '#FFFFFF'); b.globalAlpha = 1; }
+    }
+    function raketeHintergrund(rk) {
+      raketeHimmel(0, 0, W, H, rk.hoehe);
+      const t = rk.t;
+      if (rk.hoehe > 0.15 && rk.hoehe < 0.85) for (let i = 0; i < 6; i++) { const y = ((i * 47 + t * 70 * (t < 28 ? 1 : -1)) % 300) - 30; b.fillStyle = `rgba(255,255,255,${0.5 * Math.sin(rk.hoehe * Math.PI)})`; b.beginPath(); b.ellipse((i * 97) % 320, y, 18, 4, 0, 0, Math.PI * 2); b.fill(); } // Wolken ziehen vorbei
+      if (t > 8 && t < 32) { // Erde und Mond
+        const a = Math.min(1, (t - 8) / 3, (32 - t) / 3); b.globalAlpha = a;
+        const ex = 60, ey = 255 + (t - 8) * 2.5, er = 95;
+        const ge = b.createRadialGradient(ex, ey, er * 0.9, ex, ey, er * 1.12); ge.addColorStop(0, 'rgba(120,190,255,0.5)'); ge.addColorStop(1, 'rgba(120,190,255,0)'); b.fillStyle = ge; b.beginPath(); b.arc(ex, ey, er * 1.12, 0, Math.PI * 2); b.fill();
+        b.fillStyle = '#2A6AC8'; b.beginPath(); b.arc(ex, ey, er, 0, Math.PI * 2); b.fill();
+        b.save(); b.beginPath(); b.arc(ex, ey, er, 0, Math.PI * 2); b.clip();
+        [[30, -70, 28, 14], [80, -60, 22, 10], [-10, -85, 16, 8], [110, -30, 18, 12]].forEach(([dx2, dy2, rx, ry]) => { b.fillStyle = '#4A9A4A'; b.beginPath(); b.ellipse(ex + dx2, ey + dy2, rx, ry, 0.3, 0, Math.PI * 2); b.fill(); });
+        b.fillStyle = 'rgba(255,255,255,0.3)'; [[0, -80, 30], [60, -75, 20], [100, -50, 15]].forEach(([dx2, dy2, rx]) => { b.beginPath(); b.ellipse(ex + dx2 + (t - 8) * 0.6, ey + dy2, rx, 2.5, 0.2, 0, Math.PI * 2); b.fill(); });
+        b.restore();
+        const mx = 340 - (t - 10) * 18, my = 45; b.fillStyle = '#D8D8D0'; b.beginPath(); b.arc(mx, my, 9, 0, Math.PI * 2); b.fill(); b.fillStyle = '#B0B0A8'; [[-3, -2, 2], [3, 1, 1.5], [-1, 4, 1.2]].forEach(([cx, cy, cr]) => { b.beginPath(); b.arc(mx + cx, my + cy, cr, 0, Math.PI * 2); b.fill(); });
+        b.globalAlpha = 1;
+      }
+    }
+    function raketeFlammen(rk) { // in Hauskoordinaten unter dem Keller
+      const t = rk.t;
+      [90, 160, 230].forEach((x, i) => {
+        if (t < 44.5) { K(x - 5, 239, 10, 4, METALL[0], METALL[1], METALL[2]); poly([[x - 4, 243], [x + 4, 243], [x + 6, 248], [x - 6, 248]], '#5A5A64'); }
+        const L = t < 2 ? 0 : t < 4 ? (t - 2) * 4 : t < 12 ? 22 + Math.sin(t * 30 + i) * 3 : t < 14 ? (14 - t) * 11 : t > 41 && t < 44 ? 6 + Math.sin(t * 30 + i) * 2 : 0;
+        if (L <= 0) return;
+        const gf = b.createLinearGradient(0, 248, 0, 248 + L); gf.addColorStop(0, '#FFFFFF'); gf.addColorStop(0.25, '#FFE070'); gf.addColorStop(0.7, '#FF7A20'); gf.addColorStop(1, 'rgba(255,60,20,0)');
+        b.fillStyle = gf; b.beginPath(); b.moveTo(x - 5.5, 248); b.quadraticCurveTo(x + Math.sin(t * 25 + i) * 2, 248 + L * 1.3, x + 5.5, 248); b.fill();
+      });
+      if (t > 2 && t < 7) for (let i = 0; i < 14; i++) { const u = ((t - 2) * 0.5 + i / 14) % 1, side = i % 2 ? 1 : -1; b.fillStyle = `rgba(220,220,225,${0.6 * (1 - u)})`; b.beginPath(); b.arc(160 + side * (20 + u * 150 + (i % 4) * 10), 236 - u * 10, 5 + u * 10, 0, Math.PI * 2); b.fill(); } // Rauch am Boden
+    }
+    function fallschirm(rk) {
+      const t = rk.t; if (t < 28 || t > 45.5) return;
+      const k = Math.min(1, (t - 28) / 1.2), a = t > 44.5 ? 1 - (t - 44.5) : 1, cy = -38, rw = 80 * k;
+      b.globalAlpha = a; b.strokeStyle = 'rgba(240,240,240,0.8)'; b.lineWidth = 0.6;
+      [[34, 88], [100, 54], [160, 26], [220, 54], [286, 88]].forEach(([lx, ly], i) => { b.beginPath(); b.moveTo(160 - rw + i * rw / 2, cy); b.lineTo(lx, ly); b.stroke(); });
+      for (let i = 0; i < 8; i++) { b.fillStyle = i % 2 ? '#F4F4F4' : '#D83A3A'; b.beginPath(); b.moveTo(160, cy); b.arc(160, cy, rw, Math.PI + (i * Math.PI) / 8, Math.PI + ((i + 1) * Math.PI) / 8); b.closePath(); b.fill(); }
+      b.globalAlpha = 1;
+    }
+    function sonderUpdate() {
+      const f = welt.flut;
+      if (f) {
+        const t = spielzeit - f.t0;
+        if (!man.alarm) man.warte = Math.max(man.warte, 0.3);
+        if (!f.tief && flutPegel() < man.y - 20) { f.tief = true; if (!man.alarm) sag(tr('Blubb! Gut, dass ich schnorcheln kann.', 'Blub! Good thing I can snorkel.'), 3); }
+        if (!f.ab && t > FLUT_HALT) { f.ab = true; log(tr('Das Wasser läuft durch den Briefschlitz ab.', 'The water drains out through the letterbox.')); }
+        if (t > FLUT_ENDE) { welt.flut = null; log(tr(`Alles wieder trocken – ${KNAME} kommt vom Schornstein herunter.`, `Everything is dry again – ${KNAME} comes down from the chimney.`)); if (!man.alarm) sag(tr('Puh! Alles wieder trocken – fast.', 'Phew! All dry again – almost.'), 3); }
+      }
+      const z = welt.zeit;
+      if (z && spielzeit - z.t0 > z.dauer) { welt.zeit = null; welt.zeitBlitz = spielzeit; ton.zeitreise(); log(tr('Die Pendeluhr tickt wieder normal – zurück in der Gegenwart.', 'The pendulum clock ticks normally again – back in the present.')); if (!man.alarm && man.taetigkeit !== 'schlafen') sag(tr('Schön, wieder im Jetzt zu sein.', 'Nice to be back in the present.'), 3); }
+      const r = welt.rakete;
+      if (r) {
+        const t = spielzeit - r.t0;
+        if (!man.alarm) man.warte = Math.max(man.warte, 0.3);
+        if (!r.start && t > 4) { r.start = true; log(tr('Zündung! Das ganze Haus hebt ab.', 'Ignition! The whole house lifts off.')); if (!man.alarm) sag(tr('Wir heben ab!', 'We have lift-off!'), 3); }
+        if (!r.all && t > 10) { r.all = true; schwerkraftAus(true, 34); log(tr('Im Weltall: Alles im Haus schwebt, draußen ziehen Erde und Mond vorbei.', 'In space: everything in the house floats, Earth and Moon drift past outside.')); }
+        if (!r.schirm && t > 28) { r.schirm = true; log(tr('Der Fallschirm öffnet sich, das Haus schwebt zurück nach Stockhausen.', 'The parachute opens and the house floats back down to Stockhausen.')); if (!man.alarm) sag(tr('Fallschirm auf!', 'Parachute open!'), 3); }
+        if (t > 46) { welt.rakete = null; log(tr('Sanfte Landung am alten Platz.', 'A soft landing in the old spot.')); if (!man.alarm) sag(tr('Wieder zu Hause! Was für ein Ausflug.', 'Home again! What a trip.'), 3); }
       }
     }
     // ---------------------------------------------------------------- Wetterchaos: Knopf „Nicht drücken!“ startet die Wettermaschine im Keller
@@ -4017,6 +4249,8 @@ const texte = it
       if (t === 'rasieren' && alle('rasieren', 0.4, dt)) ton.tick();
       if (welt.wecker > 0 && alle('wecker', 0.8, dt)) ton.wecker();
       if (welt.eule && welt.t - welt.eule.t0 > 3 && alle('eule', 7, dt)) ton.eule();
+      if (welt.rakete) { const rt = spielzeit - welt.rakete.t0; if (rt > 1.5 && rt < 13 && alle('rakete', 1.1, dt)) ton.rakete(); if (rt > 41 && rt < 44 && alle('retro', 0.8, dt)) ton.rakete(); }
+      if (welt.flut) { if (alle('flutBlubb', 0.9, dt)) ton.blubb(); if (spielzeit - welt.flut.t0 > FLUT_HALT && alle('ablauf', 0.35, dt)) ton.wasser(); }
       if (welt.chaos && !welt.chaos.ende) { const fx = Object.values(welt.chaos.fx); if (alle('chaosSumm', 0.9, dt)) ton.summ(); if ((fx.includes('regen') || fx.includes('gewitter')) && alle('chaosRegen', 0.3, dt)) ton.wasser(); if (fx.includes('gewitter') && alle('chaosDonner', 3.2, dt)) ton.donner(); }
       if ((t === 'pferd' || (katze.f === 3 && Math.abs(katze.x - 255) < 3 && katze.hoch > 0)) && alle('pferd', 1.05, dt)) ton.quietschen();
     }

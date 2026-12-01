@@ -143,6 +143,21 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   steigen einzeln aus der Kiste rechts auf dem Tisch auf (Deckel offen, leuchtet) (kein „Laserstrahl“), schweben in einer kleinen Wolke zum Rundfenster und fliegen in Bögen hinaus und formen am Himmel links oben
   nacheinander Herz, Katze, Haus, Stern und „STOCKHAUSEN“ (`SHOW_FORM`, je 10 s, gemächlich auf Wunsch, ca. 85 s gesamt, in echten Sekunden über `spielzeit` – `welt.t` läuft doppelt so schnell; Punkte aus einer kleinen Leinwand gewählt), Finale stiebt bunt auseinander, dann
   landen alle wieder auf dem Tisch. Minka schaut im Dachboden zu, Walzer bei Ton an. Hell auch nachts (nach der Abdunklung gezeichnet).
+  U-Boot (Knopf „Abtauchen!“, `flutStarten`, `flutZeichnen`, `flutPegel`, `welt.flut`, ca. 56 s): Wasser steigt vom Keller
+  bis unters Dach (nur im Haus, `hausClip`), Wellen, Blasen, sechs Fische schwimmen frei durch die Räume, Herr Hausmann
+  schwebt mit Taucherbrille und Schnorchel (`getaucht`), Minka sitzt beleidigt auf dem Schornstein (`flutKatze`), danach
+  läuft das Wasser durch den Briefschlitz in den Garten ab.
+  Zeitreise (Knopf „Zeitreise“ oder Klick auf die Pendeluhr, `zeitreiseStarten`, `welt.zeit`, 60 s, abwechselnd 1900 und
+  2200, Zeitstrudel beim Sprung `zeitTon`): 1900 in Sepia mit Petroleumlampen (`zeitLampen`), Pferdekutsche auf der
+  Dorfstraße (`zeitKutsche`), Herr Hausmann mit Schnurrbart und Melone; 2200 bläulich mit fliegenden Autos (`zeitAutos`),
+  schwebendem Auto auf der Straße, Roboter-Staubsaugern, goldenem Brummi (`zeitZukunft`) und Visier.
+  Hausrakete (Knopf „Abheben!“, `raketeStarten`, `raketeLage`, `welt.rakete`, ca. 46 s): Countdown mit Rütteln und Rauch,
+  drei Triebwerke unter dem Keller (`raketeFlammen`), das Haus wird kleiner, der Boden fällt weg, Himmel wird zum All
+  (`raketeHimmel`, auch in den Fenstern), Erde und Mond ziehen vorbei (`raketeHintergrund`), drinnen schwebt alles
+  (`schwerkraftAus(true, 34)`), Rückkehr am rot-weißen Fallschirm (`fallschirm`), sanfte Landung. Schrift und
+  Sprechblasen folgen der Verkleinerung (`schrift()`).
+  Die drei schließen sich gegenseitig und mit Chaos, Schwerkraft und Lichtshow aus (`sonderFrei`); währenddessen kein
+  Besuch und kein Plaudern; Ablauf in `sonderUpdate`.
   Konfetti-Falle (Knopf): macht die Kanone über der Haustür scharf (`konfettiScharfMachen`, holt den nächsten Besuch
   näher heran); beim Türöffnen Knall, Konfettiregen, der bleibt eine Weile liegen, Konfetti auf der Kleidung, je Gast ein
   eigener Satz (`konfettiZuenden`), der Schornsteinfeger wird bunt (`BUNT`). Schwerkraft aus (Knopf, `schwerkraftAus`):
