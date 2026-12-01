@@ -1073,20 +1073,88 @@ const texte = it
           else { const ax = 24 + armSchwung; P(ax + 1.5, 46, 0.5, 2, f.d); P(ax + 2.5, 46, 0.5, 2, f.d); P(ax, 42.5, 5, 0.5, licht); } // Finger, Ärmelaufschlag
         }
       }
-      // Haare: Strähnen und Glanz
+      kopfFein(P, o);
+    }
+    // ---- Kopfansichten: 'seite' (Profil, beim Gehen), 'front' (von vorn, beim Sprechen), sonst schräg (dreiviertel)
+    const kopfAnsicht = (o) => o.ansicht || (o.pose === 'geh' ? 'seite' : 'dreiviertel');
+    function mundMalen(P, f, m, x, w) { // Mund mit Mimik, x = linke Kante, w = Breite
+      const mund = f.m, mx = x + w;
+      if (m === 'offen') { P(x, 19, w, 3, '#5A1A1A'); P(x, 19, w, 1, '#F4F4F0'); P(x + 1, 21, Math.max(1, w - 2), 1, '#E07070'); }
+      else if (m === 'schreck') { P(x + 1, 19, Math.max(2, w - 2), 3, '#5A1A1A'); P(x + 1, 19, Math.max(2, w - 2), 1, mund); }
+      else if (m === 'froh') { P(x, 20, w, 1, mund); P(x - 1, 19, 1, 1, mund); P(mx, 19, 1, 1, mund); }
+      else if (m === 'traurig' || m === 'hungrig') { P(x, 20, w, 1, mund); P(x - 1, 21, 1, 1, mund); P(mx, 21, 1, 1, mund); }
+      else P(x, 20, w, 1, mund);
+    }
+    function augeMalen(P, f, m, x, breit, pupilleX) { // ein Auge (3 breit), Pupille an pupilleX
+      if (m === 'zu') { P(x, 14, breit, 1, f.e); return; }
+      if (m === 'muede') { P(x, 13, breit, 3, f.w); P(pupilleX, 14, 1, 2, f.e); P(x, 13, breit, 1, f.d); return; }
+      if (m === 'schreck') { P(x, 12, breit, 4, f.w); P(pupilleX, 13, 1, 2, f.e); return; }
+      P(x, 13, breit, 3, f.w); P(pupilleX, 13, 1, 3, f.e);
+      if (m === 'froh') P(x, 15, breit, 1, f.s);
+    }
+    function kopfFront(P, o) { // von vorn, Achse bei x = 21
+      const f = o.f, m = o.mimik || 'normal', by = m === 'schreck' ? 9 : m === 'froh' ? 10 : 11;
+      P(11, 12, 2, 6, f.s); P(29, 12, 2, 6, f.s); P(12, 13, 1, 4, f.d); P(29, 13, 1, 4, f.d); // beide Ohren
+      ellipse(P, 21, 9, 10, 8, f.h, 0, 8);
+      P(12, 8, 3, 5, f.h); P(27, 8, 3, 5, f.h); P(14, 6, 14, 3, f.h); P(15, 9, 4, 1, f.h); P(25, 9, 2, 1, f.h); // Haar mit Pony, Scheitel links
+      P(18, 5, 1, 4, f.H); P(15, 2, 6, 1, f.H); P(23, 3, 4, 1, f.H);
+      if (m === 'traurig' || m === 'hungrig') { P(15, by + 1, 2, 1, f.h); P(17, by, 2, 1, f.h); P(23, by, 2, 1, f.h); P(25, by + 1, 2, 1, f.h); }
+      else { P(15, by, 4, 1, f.h); P(23, by, 4, 1, f.h); }
+      augeMalen(P, f, m, 16, 3, 17); augeMalen(P, f, m, 23, 3, 24);
+      if (!['zu', 'muede', 'schreck'].includes(m)) { P(17, 13, 1, 1, '#FFFFFF'); P(24, 13, 1, 1, '#FFFFFF'); }
+      P(20, 15, 2, 3, f.s); P(21, 15, 1, 3, f.d); P(20, 17, 2, 1, f.d); // Nase
+      P(14, 18, 3, 2, 'rgba(240,140,140,0.55)'); P(25, 18, 3, 2, 'rgba(240,140,140,0.55)'); // Wangen
+      mundMalen(P, f, m, 19, 4);
+    }
+    function kopfSeite(P, o) { // Profil nach rechts: ein Auge vorn, Nase steht vor, Ohr in der Mitte
+      const f = o.f, m = o.mimik || 'normal', by = m === 'schreck' ? 9 : m === 'froh' ? 10 : 11;
+      ellipse(P, 19, 9, 10, 8.5, f.h, 0, 9);
+      P(11, 9, 7, 10, f.h); P(12, 19, 4, 2, f.h); P(23, 5, 7, 3, f.h); P(28, 7, 2, 2, f.h); // Hinterkopf, Pony
+      P(15, 2, 7, 1, f.H); P(13, 4, 3, 1, f.H); P(24, 4, 4, 1, f.H);
+      P(18, 12, 3, 6, f.s); P(19, 13, 1, 4, f.d); P(18, 17, 2, 1, f.d); // Ohr
+      if (m === 'traurig' || m === 'hungrig') { P(24, by, 2, 1, f.h); P(26, by + 1, 2, 1, f.h); } else P(24, by, 4, 1, f.h);
+      augeMalen(P, f, m, 25, 2, 26);
+      if (!['zu', 'muede', 'schreck'].includes(m)) P(26, 13, 1, 1, '#FFFFFF');
+      P(29, 13, 2, 5, f.s); P(31, 15, 1, 2, f.s); P(30, 17, 2, 1, f.d); P(29, 18, 2, 1, f.d); // Nase
+      P(24, 18, 3, 2, 'rgba(240,140,140,0.55)'); // Wange
+      mundMalen(P, f, m, 26, 3);
+    }
+    function kopfFein(P, o) { // feine Einzelheiten je Kopfansicht
+      const f = o.f, m = o.mimik || 'normal', ans = kopfAnsicht(o), licht = 'rgba(255,255,255,0.25)', iris = '#5A7AA8', offen = !['zu', 'muede', 'schreck'].includes(m);
+      const auge = (x, px) => { P(x, 12.5, 3, 0.5, '#3A2A1A'); P(px - 0.5, 13.5, 2, 2.5, iris); P(px, 14, 1, 1.5, '#101014'); P(px, 13.5, 0.5, 0.5, '#FFFFFF'); };
+      if (ans === 'front') {
+        [[14, 4, 4], [16.5, 3, 5], [19, 3, 5], [23.5, 3, 5], [26, 4, 4]].forEach(([x, y, h]) => P(x, y, 0.5, h, 'rgba(0,0,0,0.18)'));
+        P(16, 2.5, 3, 0.5, f.H); P(23.5, 3.5, 2.5, 0.5, f.H);
+        P(11.5, 13.5, 0.5, 3, 'rgba(120,60,40,0.35)'); P(29.5, 13.5, 0.5, 3, 'rgba(120,60,40,0.35)');
+        if (offen) { auge(16, 17); auge(23, 24); if (m === 'froh') { P(16, 15, 3, 1, f.s); P(23, 15, 3, 1, f.s); } }
+        P(20, 17.5, 0.5, 0.5, 'rgba(90,40,30,0.6)'); P(21.5, 17.5, 0.5, 0.5, 'rgba(90,40,30,0.6)'); P(20, 15, 0.5, 2, licht); // Nasenlöcher, Glanz
+        P(15, brauenFein(m), 4, 0.5, 'rgba(0,0,0,0.2)'); P(23, brauenFein(m), 4, 0.5, 'rgba(0,0,0,0.2)');
+        if (m !== 'offen' && m !== 'schreck') P(19.5, 20.5, 3, 0.5, 'rgba(210,110,110,0.5)');
+        return;
+      }
+      if (ans === 'seite') {
+        [[13, 5, 8], [15.5, 3.5, 8], [18, 2.5, 6], [21, 3, 4], [25, 5, 2.5], [27.5, 5.5, 2]].forEach(([x, y, h]) => P(x, y, 0.5, h, 'rgba(0,0,0,0.18)'));
+        P(15.5, 2.5, 2, 0.5, f.H); P(24.5, 4.5, 2, 0.5, f.H);
+        P(19.5, 13.5, 0.5, 3, 'rgba(120,60,40,0.35)'); P(18.5, 12.5, 1, 0.5, licht);
+        if (offen) { P(25, 12.5, 2, 0.5, '#3A2A1A'); P(25.5, 13.5, 1.5, 2.5, iris); P(26, 14, 1, 1.5, '#101014'); P(26, 13.5, 0.5, 0.5, '#FFFFFF'); if (m === 'froh') P(25, 15, 2, 1, f.s); }
+        P(30.5, 17.5, 0.5, 0.5, 'rgba(90,40,30,0.6)'); P(30, 14, 0.5, 2, licht);
+        P(24, brauenFein(m), 4, 0.5, 'rgba(0,0,0,0.2)');
+        if (m !== 'offen' && m !== 'schreck') P(26, 20.5, 2.5, 0.5, 'rgba(210,110,110,0.5)');
+        return;
+      }
+      // schräg (wie bisher)
       [[14, 4, 6], [16.5, 3, 7], [19, 2.5, 6], [21.5, 3, 4], [25, 5, 2.5], [27.5, 5.5, 2], [12.5, 8, 8]].forEach(([x, y, h]) => P(x, y, 0.5, h, 'rgba(0,0,0,0.18)'));
       [[15.5, 2.5, 2], [19.5, 2, 2.5], [24.5, 4.5, 2]].forEach(([x, y, w]) => P(x, y, w, 0.5, f.H));
-      P(14.5, 13.5, 0.5, 3, 'rgba(120,60,40,0.35)'); P(13.5, 12.5, 1, 0.5, licht); // Ohrmuschel
-      P(29.5, 17.5, 0.5, 0.5, 'rgba(90,40,30,0.6)'); P(29.5, 14.5, 0.5, 1.5, 'rgba(255,255,255,0.28)'); // Nasenloch, Glanz
-      P(21.5, 18.5, 4, 1, 'rgba(240,140,140,0.22)'); // Wange weicher
-      if (!['zu', 'muede', 'schreck'].includes(m)) { // Augen: Lid, Iris, Pupille, Glanz
-        const iris = '#5A7AA8';
-        P(25, 12.5, 3, 0.5, '#3A2A1A'); P(27.5, 12, 0.5, 0.5, '#3A2A1A'); P(25.5, 13.5, 2, 2.5, iris); P(26, 14, 1, 1.5, '#101014'); P(26, 13.5, 0.5, 0.5, '#FFFFFF');
+      P(14.5, 13.5, 0.5, 3, 'rgba(120,60,40,0.35)'); P(13.5, 12.5, 1, 0.5, licht);
+      P(29.5, 17.5, 0.5, 0.5, 'rgba(90,40,30,0.6)'); P(29.5, 14.5, 0.5, 1.5, 'rgba(255,255,255,0.28)');
+      P(21.5, 18.5, 4, 1, 'rgba(240,140,140,0.22)');
+      if (offen) {
+        auge(25, 26); P(27.5, 12, 0.5, 0.5, '#3A2A1A');
         P(19, 12.5, 2, 0.5, '#3A2A1A'); P(19.5, 13.5, 1.5, 2.5, iris); P(20, 14, 1, 1.5, '#101014'); P(20, 13.5, 0.5, 0.5, '#FFFFFF');
         if (m === 'froh') { P(25, 15, 3, 1, f.s); P(19, 15, 2, 1, f.s); P(25, 15, 3, 0.5, 'rgba(0,0,0,0.15)'); }
       } else if (m === 'zu') { P(24, 14.5, 4, 0.5, 'rgba(0,0,0,0.25)'); P(27.5, 14.5, 0.5, 0.5, f.e); }
-      P(24, brauenFein(m), 4, 0.5, 'rgba(0,0,0,0.2)'); // Brauen mit Härchen
-      if (m !== 'offen' && m !== 'schreck') P(24.5, 20.5, 3, 0.5, 'rgba(210,110,110,0.5)'); // Unterlippe
+      P(24, brauenFein(m), 4, 0.5, 'rgba(0,0,0,0.2)');
+      if (m !== 'offen' && m !== 'schreck') P(24.5, 20.5, 3, 0.5, 'rgba(210,110,110,0.5)');
     }
     const brauenFein = (m) => (m === 'schreck' ? 8.5 : m === 'froh' ? 9.5 : 10.5);
     function katzeFein(g2, P, pose) { // Minka fein: Fellhärchen, Schlitzpupillen, Innenohr, Nasenglanz, Zehen, feine Schnurrhaare
@@ -1158,6 +1226,9 @@ const texte = it
         P(16, 3, 8, 1, f.H); P(14, 5, 3, 1, f.H);
         return;
       }
+      const ans = kopfAnsicht(o);
+      if (ans === 'front') return kopfFront(P, o);
+      if (ans === 'seite') return kopfSeite(P, o);
       // Haare: Kappe, Hinterkopf, Koteletten, Strähne, Glanz
       ellipse(P, 20, 9, 10, 8.5, f.h, 0, 9);
       P(11, 9, 6, 9, f.h); P(12, 18, 3, 2, f.h); P(16, 9, 2, 6, f.h);
@@ -1193,7 +1264,7 @@ const texte = it
     const farbSchluessel = (f) => [f.h, f.H, f.s, f.d, f.t, f.T, f.c, f.p, f.P, f.q, f.o, f.O, f.w, f.e, f.m].join('');
     // Figur zeichnen: Füße bei (x, fuss), Blick nach rechts (dir > 0) oder links, skala für Kinder
     function figur(x, fuss, dir, o, skala = 1) {
-      const key = `F|${o.pose}|${o.schritt ? 1 : 0}|${o.arme || ''}|${o.hinten ? 1 : 0}|${o.mimik || ''}|${o.kopfNur ? 1 : 0}|${farbSchluessel(o.f)}`;
+      const key = `F|${kopfAnsicht(o)}|${o.pose}|${o.schritt ? 1 : 0}|${o.arme || ''}|${o.hinten ? 1 : 0}|${o.mimik || ''}|${o.kopfNur ? 1 : 0}|${farbSchluessel(o.f)}`;
       const fein = RS * skala >= 7, z = fein ? 2 : 1;
       const c = bildAusCache(key + (fein ? '|fein' : ''), 40 * z, 80 * z, (g2, P) => { if (fein) g2.scale(2, 2); figurMalen(g2, P, o, fein); });
       const w = 10 * skala, h = 20 * skala, top = o.kopfNur ? fuss - 6.5 : fuss - 19 * skala;
@@ -1371,17 +1442,18 @@ const texte = it
       if (t === 'gymnastik' && !man.laeuft) { arme = Math.floor(welt.t * 2.5) % 2 === 0; hopp = arme ? 1 : 0; } // Hampelmann
       const geht = man.laeuft || schrittBein, schaukel = t === 'ausruhen' && man.tut === O.schaukel ? Math.round(Math.sin(welt.t * 3)) : 0;
       const haende = t === 'show' ? 'vorn' : t === 'toilette' && !schlafenszeit() ? 'vorn' : t === 'maschine' ? 'hoch' : man.schlafwandel && man.laeuft ? 'vorn' : ['aufraeumen', 'tee', 'fahrrad', 'einraeumen', 'eis', 'backen', 'kaffeemaschine', 'drucken', 'globus', 'umziehen', 'spieluhr', 'sessellesen', 'puzzle', 'fische', 'lesen', 'zeitung', 'lesebrief', 'arbeiten', 'abwaschen', 'giessen', 'naschen', 'milch', 'basteln', 'kochen', 'saugen', 'truhe', 'eisenbahn', 'pferd'].includes(t) ? 'vorn' : arme ? 'hoch' : 'normal';
-      figur(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, { pose: sitzt ? 'sitz' : geht ? 'geh' : 'steh', schritt: Math.floor(man.schritt) % 2, arme: haende, mimik: mannMimik(), f: farben });
+      const ans = geht ? 'seite' : blase && spielzeit < blase.bis ? 'front' : 'dreiviertel';
+      figur(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, { pose: sitzt ? 'sitz' : geht ? 'geh' : 'steh', schritt: Math.floor(man.schritt) % 2, arme: haende, mimik: mannMimik(), f: farben, ansicht: ans });
       einsatzKleidung(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, sitzt);
       if (welt.krank > 0.15) { // rote Nase und Schal
         const kb = fy - (sitzt ? 3 : 0) - hopp, kxx = x + schaukel + dx;
-        R(dir > 0 ? kxx + 2.25 : kxx - 2.75, kb - 15.5, 0.5, 1, '#E8504A');
+        R(ans === 'front' ? (dir > 0 ? kxx : kxx - 0.5) : dir > 0 ? kxx + 2.25 : kxx - 2.75, kb - 15.5, 0.5, 1, '#E8504A');
         R(kxx - 2.25, kb - 12.75, 4.5, 1, '#3A6AC8'); R(kxx - 2.25, kb - 12.75, 4.5, 0.25, '#5A8AE8'); R(dir > 0 ? kxx - 2.5 : kxx + 1.5, kb - 12, 1, 2.75, '#3A6AC8'); R(dir > 0 ? kxx - 2.5 : kxx + 1.5, kb - 9.5, 1, 0.25, '#E8E8F0');
       }
       { const kb = fy - (sitzt ? 3 : 0) - hopp, kxx = x + schaukel + dx;
-        if (welt.zeit && welt.zeit.ziel === '1900') { R(dir > 0 ? kxx + 0.25 : kxx - 2.75, kb - 14.25, 2.5, 0.6, '#3A2414'); R(dir > 0 ? kxx - 0.25 : kxx - 3.25, kb - 14.6, 0.6, 0.6, '#3A2414'); R(dir > 0 ? kxx + 2.65 : kxx - 0.35, kb - 14.6, 0.6, 0.6, '#3A2414'); R(kxx - 3.25, kb - 19.5, 6.5, 0.75, '#1A1A1E'); R(kxx - 2.25, kb - 22, 4.5, 2.6, '#1A1A1E'); R(kxx - 2.25, kb - 20.25, 4.5, 0.5, '#6A2A2A'); }
+        if (welt.zeit && welt.zeit.ziel === '1900') { const sb = ans === 'front' ? kxx - 1.25 : dir > 0 ? kxx + 0.25 : kxx - 2.75; R(sb, kb - 14.25, 2.5, 0.6, '#3A2414'); R(sb - 0.5, kb - 14.6, 0.6, 0.6, '#3A2414'); R(sb + 2.4, kb - 14.6, 0.6, 0.6, '#3A2414'); R(kxx - 3.25, kb - 19.5, 6.5, 0.75, '#1A1A1E'); R(kxx - 2.25, kb - 22, 4.5, 2.6, '#1A1A1E'); R(kxx - 2.25, kb - 20.25, 4.5, 0.5, '#6A2A2A'); }
         if (welt.zeit && welt.zeit.ziel === '2200') { b.globalAlpha = 0.85; R(kxx - 2.5, kb - 17, 5, 1.25, '#40E8FF'); b.globalAlpha = 1; R(kxx - 2.75, kb - 17.25, 5.5, 0.3, '#D8E0F0'); }
-        if (welt.flut && flutPegel() < kb - 12) { R(dir > 0 ? kxx - 0.5 : kxx - 2.5, kb - 17.25, 3, 2, 'rgba(160,220,255,0.75)'); R(dir > 0 ? kxx - 0.75 : kxx - 2.75, kb - 17.5, 3.5, 0.4, '#202028'); R(dir > 0 ? kxx - 3 : kxx + 2.5, kb - 21.5, 0.6, 6, '#F8D040'); R(dir > 0 ? kxx - 3 : kxx + 2.1, kb - 21.9, 1, 0.5, '#E84A4A'); }
+        if (welt.flut && flutPegel() < kb - 12) { const bx = ans === 'front' ? kxx - 1.5 : dir > 0 ? kxx - 0.5 : kxx - 2.5, bw = ans === 'front' ? 3.5 : 3; R(bx, kb - 17.25, bw, 2, 'rgba(160,220,255,0.75)'); R(bx - 0.25, kb - 17.5, bw + 0.5, 0.4, '#202028'); R(dir > 0 ? kxx - 3 : kxx + 2.5, kb - 21.5, 0.6, 6, '#F8D040'); R(dir > 0 ? kxx - 3 : kxx + 2.1, kb - 21.9, 1, 0.5, '#E84A4A'); }
       }
       // Gegenstände in der Hand
       const hx = Math.round(x) + (dir > 0 ? 4 : -6), hy = Math.round(fy) - (sitzt ? 11 : 9);
@@ -1615,12 +1687,12 @@ const texte = it
       if (g.klein) { // zwei Kinder, kleiner
         const kids = [[x, fa], [x - 8 * (bs.dir || 1), { ...fa, t: '#5AA84A', T: '#7AC86A', c: '#3A7A2A', h: '#5A3A1A', H: '#7A5A3A' }]];
         if (FEST.halloween) { kids[0][1] = { ...fa, t: '#E87A1A', T: '#FF9A3A', c: '#A84A0A', p: '#1A1A1A', P: '#3A3A3A', q: '#0A0A0A' }; kids[1][1] = { ...fa, t: '#1A1A1A', T: '#3A3A3A', c: '#0A0A0A', p: '#1A1A1A', P: '#3A3A3A', q: '#0A0A0A' }; }
-        kids.forEach(([kx, kf], i) => figur(kx, fy, bs.dir, { pose: bs.laeuft ? 'geh' : 'steh', schritt: Math.floor(bs.schritt + i) % 2, mimik: i === 0 && redet(bs.blase) ? 'offen' : blinzelt(i * 1.7) ? 'zu' : 'froh', f: kf }, 0.7));
+        kids.forEach(([kx, kf], i) => figur(kx, fy, bs.dir, { pose: bs.laeuft ? 'geh' : 'steh', schritt: Math.floor(bs.schritt + i) % 2, mimik: i === 0 && redet(bs.blase) ? 'offen' : blinzelt(i * 1.7) ? 'zu' : 'froh', ansicht: bs.laeuft ? 'seite' : i === 0 && bs.blase && spielzeit < bs.blase.bis ? 'front' : 'dreiviertel', f: kf }, 0.7));
         if (FEST.halloween) { K(x + 3 * bs.dir, fy - 6, 3, 2.5, C.orange, '#FFA050', '#A85A20'); R(x - 8 * bs.dir - 2, fy - 19, 4, 2, C.schwarz); poly([[x - 8 * bs.dir - 1.5, fy - 19], [x - 8 * bs.dir, fy - 23], [x - 8 * bs.dir + 1.5, fy - 19]], C.schwarz); }
         else { b.fillStyle = '#E84A4A'; b.beginPath(); b.arc(x + 4 * bs.dir, fy - 1.2, 1.2, 0, Math.PI * 2); b.fill(); }
         return;
       }
-      figur(x, fy, bs.dir, { pose: sitzt ? 'sitz' : bs.laeuft ? 'geh' : 'steh', schritt: Math.floor(bs.schritt) % 2, arme: sitzt ? 'vorn' : 'normal', mimik: redet(bs.blase) ? 'offen' : blinzelt(2.1) ? 'zu' : 'froh', f: fa });
+      figur(x, fy, bs.dir, { pose: sitzt ? 'sitz' : bs.laeuft ? 'geh' : 'steh', schritt: Math.floor(bs.schritt) % 2, arme: sitzt ? 'vorn' : 'normal', mimik: redet(bs.blase) ? 'offen' : blinzelt(2.1) ? 'zu' : 'froh', f: fa, ansicht: bs.laeuft ? 'seite' : bs.blase && spielzeit < bs.blase.bis ? 'front' : 'dreiviertel' });
       if (bs.konfetti) for (let i = 0; i < 12; i++) R(x - 3 + ((i * 7) % 6), fy - (sitzt ? 15 : 18) + ((i * 5) % 16), 0.5, 0.5, KONFETTI[i % 6]); // Konfetti auf der Kleidung
       const kopfY = fy - (sitzt ? 16 : 19), d = bs.dir || 1;
       if (bs.art === 'post') { R(x - 3.5, kopfY, 7, 1.5, '#2A3A8A'); R(x + (d > 0 ? 1 : -5), kopfY + 1, 4, 0.5, '#1A2050'); K(x + (d > 0 ? -5 : 3), fy - 10, 3, 4, '#7A4A2A', '#9A6A3A', '#4A2A10'); }

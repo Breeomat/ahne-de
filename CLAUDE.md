@@ -124,6 +124,10 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   kommt mit Tüten wieder und räumt den Kühlschrank ein (`einraeumen`). Platz für eine Garage gibt es neben dem Haus nicht,
   das Auto steht außerhalb des Bildes. Fahrrad im Keller (`fahrrad`: repariert, Hinterrad dreht sich, Werkzeug, Ölkanne).
   Test: `?tun=einkaufen`, `?tun=fahrrad`.
+  Kopfansichten (`kopfAnsicht`, `kopfFront`, `kopfSeite`, `kopfFein`, Feld `ansicht` in `figur()`): beim Gehen im Profil
+  (ein Auge, Nase steht vor, Ohr in der Mitte), beim Sprechen (solange die Sprechblase steht) von vorn (zwei Augen, Nase
+  mittig, beide Ohren), sonst schräg wie bisher – auf Wunsch, weil er in der Schrägansicht komisch schaute. Gilt auch für
+  Gäste und Kinder; Zubehör (rote Nase, Schnurrbart, Taucherbrille) richtet sich danach.
   Feine Figuren (Achtelpixel): Herr Hausmann, Gäste, Kinder und Minka werden ab Zeichenmaßstab `RS` ≥ 8 doppelt so fein
   gemalt (`figurFein`, `katzeFein`, glattere Umrisse mit `ellipseFein`; eigener Cache-Schlüssel `|fein`): Augen mit Iris,
   Pupille, Lid und Glanz, Haarsträhnen, Ohrmuschel, Nasenloch, Unterlippe, kariertes Hemd, glänzende Knöpfe, Gürtellöcher,
