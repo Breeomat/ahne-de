@@ -234,6 +234,17 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   schnurrend auf seinem Bauch (`deckeVersatz`). Test: `?zeit=nacht&nacht=eule|wandeln|decke`.
   Foto (Knopf): Blitz, „Bitte lächeln!“, speichert das Bild mit Leiste (Name, Adresse, Datum) als PNG auf dem Gerät des
   Besuchers – nichts wird hochgeladen.
+  Hof links neben dem Haus (`hofZeichnen`): Garage im Querschnitt (`GAR`, x −79…−46, `garageZeichnen`: Regal, Werkzeug,
+  Reifenstapel, Seitentür rechts, Schwingtor links `welt.garage.tor`, Lampe) mit Herrn Hausmanns blauem Auto in
+  Menschengröße (`autoGross`); Einkaufsfahrt startet jetzt dort (Phasen `ausfahrt`/`einfahrt`: Tor auf, er sitzt im Auto
+  `imAuto`, fährt links hinaus bzw. kommt zurück, steigt mit Tüten aus). Hühnerstall (`STALL`, `stallZeichnen`) auf Stelzen
+  mit Hühnerleiter, Legenest mit Eiern (`welt.eier`, morgens 2–3 neue) und Maschendrahtzaun; Hahn und zwei Hühner
+  (`welt.huehner`, `huhnZeichnen`, `huehnerUpdate`) laufen herum und picken, nachts im Stall; der Hahn kräht morgens
+  („Kikeriki!“, `kraehen`, `ton.kraehen`), Pieps antwortet. Arbeiten draußen (`man.alarm` mit `art: 'draussen'`,
+  `DRAUSSEN`, `draussenStarten`, `draussenUpdate`, Requisiten `draussenVorne`): Auto waschen (Schaum, Eimer, danach Glanz),
+  Reifen wechseln (Winter-/Sommerreifen), am Motor schrauben (Haube offen), Eier holen (Korb, danach Rührei wenn hungrig),
+  Hühner füttern (Körner, Hühner laufen herbei). Von selbst (`draussenAuto`: Eier 7–10:30, Füttern vormittags und
+  nachmittags, Garage gelegentlich) oder per Knopf („In die Garage“, „Eier holen“, „Hühner füttern“; Gruppe „Tiere“).
   Nachbarschaftshilfe (Gast `hilfe`, höchstens einmal am Tag, 9–18 Uhr, auch per Besuch-Knopf „Nachbar braucht Hilfe“):
   Der Nachbar klingelt und bittet um Hilfe (`hilfeTuer`), Herr Hausmann geht links hinaus (`man.alarm` mit `art: 'hilfe'`),
   die Szene spielt rechts im Garten am Apfelbaum (`hilfeSzene`, `hilfeZeichnen`, Sprechblase des Nachbarn `welt.hilfeBlase`):

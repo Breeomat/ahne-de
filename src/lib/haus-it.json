@@ -2387,6 +2387,102 @@
 [
 "The magic steam has cleared.",
 "Il vapore magico è svanito."
+],
+[
+"Eggs? Good idea.",
+"Uova? Bella idea."
+],
+[
+"The chickens are hungry? Coming.",
+"Le galline hanno fame? Arrivo."
+],
+[
+"Hm? The garage? All right.",
+"Eh? In garage? Va bene."
+],
+[
+"Cock-a-doodle-doo!",
+"Chicchirichì!"
+],
+[
+"tweet tweet!",
+"cip cip!"
+],
+[
+"Mr Hausmann is asleep right now.",
+"Mario sta dormendo."
+],
+[
+"There are no more eggs in the nest today.",
+"Oggi nel nido non ci sono più uova."
+],
+[
+"My car could do with a wash.",
+"La mia auto ha bisogno di una lavata."
+],
+[
+"Time to change the tyres.",
+"È ora di cambiare le gomme."
+],
+[
+"The engine's rattling – let's take a look.",
+"Il motore fa rumore – diamo un'occhiata."
+],
+[
+"Let's see if the hens have laid any eggs.",
+"Vediamo se le galline hanno fatto le uova."
+],
+[
+"Feeding time for the chickens!",
+"È ora di mangiare, galline!"
+],
+[
+"Lots of suds …",
+"Tanta schiuma …"
+],
+[
+"Spick and span!",
+"Lucida e pulita!"
+],
+[
+"First loosen the wheel nuts …",
+"Prima allento i bulloni …"
+],
+[
+"Winter tyres are on.",
+"Le gomme invernali sono montate."
+],
+[
+"Summer tyres are on.",
+"Le gomme estive sono montate."
+],
+[
+"Aha, there's a loose screw!",
+"Aha, c'è una vite allentata!"
+],
+[
+"Running smoothly again!",
+"Funziona di nuovo bene!"
+],
+[
+"Chook, chook, chook!",
+"Pio, pio, pio!"
+],
+[
+"Scrambled eggs coming up!",
+"Arrivano le uova strapazzate!"
+],
+[
+"The eggs go in the fridge.",
+"Le uova vanno in frigo."
+],
+[
+"Right, done.",
+"Ecco, fatto."
+],
+[
+"That's that done.",
+"E anche questa è fatta."
 ]
 ],
 "muster": [
@@ -2609,6 +2705,14 @@
 [
 "(.+?) flies back into the cage by himself\\.",
 "{0} torna da solo nella gabbia."
+],
+[
+"(.+?) fresh eggs!",
+"{0} uova fresche!"
+],
+[
+"Mr Hausmann collects (.+?) eggs from the henhouse\\.",
+"Mario raccoglie {0} uova dal pollaio."
 ]
 ]
 }
