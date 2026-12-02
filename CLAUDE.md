@@ -71,6 +71,15 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Katze „Minka“: läuft selbst durchs Haus (auch Treppen), schläft auf Sofa/Bett/Kisten, sitzt auf Fensterbänken,
   frisst am Napf im Flur (wartet miauend, wenn er leer ist – dann füttert sie das Männchen), wird vom Männchen gestreichelt.
   Knöpfe „Katze füttern“, „Wollknäuel werfen“; Klick auf die Katze streichelt sie (Herzchen).
+  Wellensittich „Pieps“ (EN „Pip“, IT „Pio“, `VNAME`, `welt.vogel`): Käfig auf dem Kühlschrank (`kaefig` in `OBJ`,
+  `vogelKaefigZeichnen`: Kuppel, Gitter, Sitzstange, Schaukel, Futter- und Wassernapf, Tür; nachts mit Tuch abgedeckt),
+  Vogel (`vogelZeichnen`: grün-gelb mit Wellen, blaue Wachshaut, langer Schwanz) sitzt, schaukelt, pickt. Herr Hausmann
+  füttert ihn (Tätigkeit `vogel`, von selbst wenn der Napf leer wird, Knopf „Pieps füttern“). Büxt alle 7–15 Min. aus
+  (oder Knopf „Käfig öffnen“, `vogelFrei`): fliegt zu Landeplätzen im Erdgeschoss (`VPLATZ`: Gardinenstangen, Lampe,
+  Fernseher, Sofa, Tisch, Garderobe, Kaminsims), Minka jagt hinterher („Mau-mau-mau!“, `vogelJagd`), nach einigen Plätzen
+  holt Herr Hausmann ihn auf die Hand (`vogelfangen`) und setzt ihn zurück (`vogelzurueck`); sonst fliegt er nach einer
+  Weile von selbst heim. Währenddessen kein Besuch. Zwitschern bei Ton an (`ton.zwitschern`), „piep“ über dem Vogel.
+  Minka setzt sich manchmal vor den Kühlschrank und schaut hoch (`KPLATZ` `kaefig`). Knöpfe in der Gruppe „Minka und Pieps“.
   Besuch (7:30–21 Uhr alle 2,5–5 Minuten, `besuchUpdate`, Liste `GAST` mit Uhrzeitfenster, Kleidung, Sätzen; dieselben
   Gäste nicht kurz hintereinander; Post, Paket, Kaffeebesuch, Freund, Pizza, Heizungsbauer und Schornsteinfeger höchstens einmal
   am Tag – `EINMAL_AM_TAG`; passt zur Uhrzeit niemand, kommt keiner): Postbote, Paketbotin (Paket im Flur → Herr Hausmann packt aus), Nachbar mit Hund,

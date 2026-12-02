@@ -2131,6 +2131,42 @@
 [
 "Home again! What a trip.",
 "Di nuovo a casa! Che gita."
+],
+[
+"Birdcage",
+"Gabbia dell'uccellino"
+],
+[
+"Pio",
+"Pio"
+],
+[
+"Pip",
+"Pio"
+],
+[
+"Fresh seeds for you, Pip!",
+"Semi freschi per te, Pio!"
+],
+[
+"Hello, little one! Here's your food.",
+"Ciao, piccolino! Ecco il tuo cibo."
+],
+[
+"Who's a good bird?",
+"Chi è un bravo uccellino?"
+],
+[
+"Hm? Pip is hungry? Coming.",
+"Eh? Pio ha fame? Arrivo."
+],
+[
+"Ack-ack-ack!",
+"Mau-mau-mau!"
+],
+[
+"tweet",
+"cip"
 ]
 ],
 "muster": [
@@ -2297,6 +2333,62 @@
 [
 "Everything is dry again – (.+?) comes down from the chimney\\.",
 "Tutto di nuovo asciutto – {0} scende dal comignolo."
+],
+[
+"feeds (.+?)\\.",
+"dà da mangiare a {0}."
+],
+[
+"catches (.+?)\\.",
+"acchiappa {0}."
+],
+[
+"puts (.+?) back in the cage\\.",
+"rimette {0} nella gabbia."
+],
+[
+"Got you, (.+?)!",
+"Preso, {0}!"
+],
+[
+"There, back home you go, (.+?)\\.",
+"Ecco, torna a casa, {0}."
+],
+[
+"(.+?) is happily back in the cage\\.",
+"{0} è di nuovo contento nella gabbia."
+],
+[
+"You remind Mr Hausmann about (.+?)'s food\\.",
+"Ricordi a Mario il cibo di {0}."
+],
+[
+"(.+?) is already flying around!",
+"{0} sta già volando in giro!"
+],
+[
+"(.+?) is asleep under the cover – better let him sleep\\.",
+"{0} dorme sotto il telo – meglio lasciarlo dormire."
+],
+[
+"You open the cage – (.+?) flies off!",
+"Apri la gabbia – {0} vola via!"
+],
+[
+"(.+?) has nudged the cage door open and escaped!",
+"{0} ha aperto la porticina con il becco ed è scappato!"
+],
+[
+"Whoa! (.+?), where are you off to\\?",
+"Ehi! {0}, dove vai?"
+],
+[
+"Come on, (.+?), come here!",
+"Dai, {0}, vieni qui!"
+],
+[
+"(.+?) flies back into the cage by himself\\.",
+"{0} torna da solo nella gabbia."
 ]
 ]
 }
