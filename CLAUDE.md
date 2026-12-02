@@ -226,6 +226,14 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   schnurrend auf seinem Bauch (`deckeVersatz`). Test: `?zeit=nacht&nacht=eule|wandeln|decke`.
   Foto (Knopf): Blitz, „Bitte lächeln!“, speichert das Bild mit Leiste (Name, Adresse, Datum) als PNG auf dem Gerät des
   Besuchers – nichts wird hochgeladen.
+  Nachbarschaftshilfe (Gast `hilfe`, höchstens einmal am Tag, 9–18 Uhr, auch per Besuch-Knopf „Nachbar braucht Hilfe“):
+  Der Nachbar klingelt und bittet um Hilfe (`hilfeTuer`), Herr Hausmann geht links hinaus (`man.alarm` mit `art: 'hilfe'`),
+  die Szene spielt rechts im Garten am Apfelbaum (`hilfeSzene`, `hilfeZeichnen`, Sprechblase des Nachbarn `welt.hilfeBlase`):
+  „katze“ – Nachbars rot getigerte Katze Mimi sitzt im Apfelbaum (`mimiZeichnen`), Herr Hausmann steigt die Leiter hoch, der
+  Nachbar hält sie; „leiter“ – der Nachbar steigt hoch, pflückt Äpfel in den Korb (nur wenn der Baum Äpfel trägt,
+  `aepfelDa`) oder hängt ein Vogelhäuschen auf (bleibt danach im Baum, `welt.vogelhaus`, `hilfeDeko`); „auto“ – das rote Auto
+  des Nachbarn steckt im Schnee/Matsch fest oder hat eine leere Batterie, Herr Hausmann schiebt, es fährt hupend davon.
+  Danach kommt er links wieder herein, mehr Spaß, etwas müder. Test: `?besuch=hilfe&hilfe=katze|leiter|auto`.
   Besucher kommen und gehen nur über den Weg links neben dem Haus (nicht vor dem Keller entlang).
   Jahreszeit und Feste auch per Knopf (`kalender()`, „Heute (echt)“ setzt zurück; Silvester stellt auf Abend).
   Besuch auch per Knopf (alle Gäste; „Schnee schippen“ nur bei Schnee).
