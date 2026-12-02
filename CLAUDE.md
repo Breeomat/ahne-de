@@ -128,6 +128,10 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   (ein Auge, Nase steht vor, Ohr in der Mitte), beim Sprechen (solange die Sprechblase steht) von vorn (zwei Augen, Nase
   mittig, beide Ohren), sonst schräg wie bisher – auf Wunsch, weil er in der Schrägansicht komisch schaute. Gilt auch für
   Gäste und Kinder; Zubehör (rote Nase, Schnurrbart, Taucherbrille) richtet sich danach.
+  Gehen (`GANG`, `gangBein`, `gangBeine`, Feld `phase` 0–3 in `figur()`): menschlicher Schrittzyklus in vier Phasen –
+  vorderes Bein setzt mit der Ferse auf, hinteres drückt mit der Spitze ab, beim Durchschwingen beugt sich das Knie und der
+  Fuß hebt ab; Bein aus Ober- und Unterschenkel, Schuh rollt ab, Arme schwingen gegenläufig, beim Durchschwingen etwas
+  höher. Gilt für Herrn Hausmann, Gäste und Kinder (Treppe von hinten bleibt wie bisher).
   Feine Figuren (Achtelpixel): Herr Hausmann, Gäste, Kinder und Minka werden ab Zeichenmaßstab `RS` ≥ 8 doppelt so fein
   gemalt (`figurFein`, `katzeFein`, glattere Umrisse mit `ellipseFein`; eigener Cache-Schlüssel `|fein`): Augen mit Iris,
   Pupille, Lid und Glanz, Haarsträhnen, Ohrmuschel, Nasenloch, Unterlippe, kariertes Hemd, glänzende Knöpfe, Gürtellöcher,

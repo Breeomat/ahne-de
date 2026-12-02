@@ -1064,10 +1064,10 @@ const texte = it
           P(30, 61.5, 0.5, 0.5, '#E8E0D0'); P(31.5, 61.5, 0.5, 0.5, '#E8E0D0'); P(29, 63.5, 9, 0.5, '#0A0604'); // Schnürsenkel, Sohle
           P(34.5, 37.5, 0.5, 2.5, f.d); P(35.5, 37.5, 0.5, 2.5, f.d); // Finger
         } else {
-          const schritt = geh ? (o.schritt ? 4 : -4) : 0;
-          for (const fx of [Math.round(15 - schritt), Math.round(20 + schritt)]) { P(fx + 1, 72.5, 0.5, 0.5, '#E8E0D0'); P(fx + 2.5, 72.5, 0.5, 0.5, '#E8E0D0'); P(fx + 1.5, 73, 1, 0.5, '#E8E0D0'); P(fx - 1, 75.5, 9, 0.5, '#0A0604'); P(fx + 4, 72.5, 2, 0.5, 'rgba(255,255,255,0.15)'); }
-          P(23, 49, 2.5, 0.5, dunkel); P(19.5, 61, 0.5, 6, 'rgba(255,255,255,0.08)'); // Hosentasche, Knie
-          const armSchwung = geh ? (o.schritt ? 3 : -3) : 0;
+          const schritt = 0;
+          if (!geh) for (const fx of [Math.round(15 - schritt), Math.round(20 + schritt)]) { P(fx + 1, 72.5, 0.5, 0.5, '#E8E0D0'); P(fx + 2.5, 72.5, 0.5, 0.5, '#E8E0D0'); P(fx + 1.5, 73, 1, 0.5, '#E8E0D0'); P(fx - 1, 75.5, 9, 0.5, '#0A0604'); P(fx + 4, 72.5, 2, 0.5, 'rgba(255,255,255,0.15)'); }
+          P(23, 49, 2.5, 0.5, dunkel); if (!geh) P(19.5, 61, 0.5, 6, 'rgba(255,255,255,0.08)'); // Hosentasche, Knie
+          const armSchwung = geh ? [-3, 0, 3, 0][gangPhase(o) % 4] : 0;
           if (o.arme === 'hoch') { P(26, 9.5, 0.5, 1.5, f.d); P(27.5, 9.5, 0.5, 1.5, f.d); }
           else if (o.arme === 'vorn') { P(34.5, 37.5, 0.5, 2.5, f.d); P(35.5, 37.5, 0.5, 2.5, f.d); P(33, 37, 1, 0.5, licht); }
           else { const ax = 24 + armSchwung; P(ax + 1.5, 46, 0.5, 2, f.d); P(ax + 2.5, 46, 0.5, 2, f.d); P(ax, 42.5, 5, 0.5, licht); } // Finger, Ärmelaufschlag
@@ -1171,9 +1171,35 @@ const texte = it
       if (pose === 'sitz') { for (const x of [32.5, 33.5, 37.5, 38.5]) P(x, 36, 0.5, 1, '#C8C8CC'); }
       else if (pose !== 'schlaf') for (const x of [19, 25, 38, 44]) { P(x + 1, 34.5, 0.5, 1.5, '#C8C8CC'); P(x + 2.5, 34.5, 0.5, 1.5, '#C8C8CC'); }
     }
+    // ---- Gehen wie ein Mensch: vier Phasen (Aufsetzen, Durchschwingen, Aufsetzen andersherum, Durchschwingen), Knie beugen
+    // sich, Füße rollen ab. Bein = Hüfte → Knie → Knöchel, Schuh mit Winkel (positiv = Spitze nach unten). Blick nach rechts.
+    const GANG = {
+      vor:     { knie: [21, 59.5], fuss: [24.5, 71.5], w: -0.22 }, // vorderes Bein setzt mit der Ferse auf
+      hinten:  { knie: [15, 59.5], fuss: [11, 68.5], w: 0.5 },     // hinteres Bein drückt mit der Spitze ab
+      stand:   { knie: [18.5, 60], fuss: [17.5, 72], w: 0 },       // Standbein unter dem Körper
+      schwung: { knie: [23, 57.5], fuss: [16, 65.5], w: 0.65 },    // Schwungbein mit gebeugtem Knie, Fuß angehoben
+    };
+    const gangPhase = (o) => (o.phase !== undefined ? o.phase : o.schritt ? 2 : 0);
+    const gangBeine = (phase) => [['vor', 'hinten'], ['stand', 'schwung'], ['hinten', 'vor'], ['schwung', 'stand']][phase % 4]; // [nahes Bein, fernes Bein]
+    function gangBein(P, f, art, haupt, schatten, fein) {
+      const g0 = GANG[art], hx = 17.5, hy = 48;
+      const glied = (p, q, breit) => { // Oberschenkel bzw. Unterschenkel zeilenweise
+        const n = Math.max(1, Math.round(Math.abs(q[1] - p[1]) * (fein ? 2 : 1)));
+        for (let i = 0; i <= n; i++) { const t = i / n, x = p[0] + (q[0] - p[0]) * t, y = p[1] + (q[1] - p[1]) * t, st = fein ? 0.5 : 1; P(Math.round((x - breit / 2) / st) * st, Math.round(y / st) * st, breit, st + 0.01, haupt); P(Math.round((x + breit / 2 - 1) / st) * st, Math.round(y / st) * st, 1, st + 0.01, schatten); }
+      };
+      glied([hx, hy], g0.knie, 5.5); glied(g0.knie, [g0.fuss[0] + 0.5, g0.fuss[1]], 4.5);
+      // Schuh: von der Ferse zur Spitze, 3 hoch, mit Sohle
+      const [ax, ay] = g0.fuss, c = Math.cos(g0.w), s = Math.sin(g0.w), st = fein ? 0.5 : 1;
+      for (let i = 0; i <= 8; i += st) {
+        const x = ax - 2 + i * c, y = ay + i * s, rx = Math.round(x / st) * st, ry = Math.round(y / st) * st, hoch = i > 6 ? 2.5 : 3;
+        P(rx, ry + (3 - hoch), st, hoch, f.o); P(rx, ry + 3, st, 1, f.O);
+        if (i < 3) P(rx, ry, st, st, 'rgba(255,255,255,0.18)');
+      }
+      if (fein) { P(Math.round((ax + 1 * c) * 2) / 2, Math.round((ay + 1 * s) * 2) / 2, 0.5, 0.5, '#E8E0D0'); P(Math.round((ax + 2.5 * c) * 2) / 2, Math.round((ay + 2.5 * s) * 2) / 2, 0.5, 0.5, '#E8E0D0'); } // Schnürsenkel
+    }
     // o = { pose: 'steh'|'geh'|'sitz', schritt: 0|1, arme: 'normal'|'hoch'|'vorn', hinten, mimik, kopfNur, f: Farben }
     function figurMalen(g2, P, o, fein = false) {
-      if (fein) { const grob = ellipse; ellipse = ellipseFein; try { figurMalen(g2, P, o); } finally { ellipse = grob; } figurFein(P, o); return; }
+      if (fein) { const grob = ellipse; ellipse = ellipseFein; try { figurMalen(g2, P, { ...o, fein: true }); } finally { ellipse = grob; } figurFein(P, o); return; }
       const f = o.f, sitz = o.pose === 'sitz', geh = o.pose === 'geh';
       const schritt = geh ? (o.schritt ? 4 : -4) : 0;
       if (!o.kopfNur) {
@@ -1187,12 +1213,15 @@ const texte = it
             for (let y = 48; y < 72; y++) { const xx = Math.round(x + dx * (y - 48) / 24); P(xx, y, 5, 1, haupt); P(xx + 4, y, 1, 1, schatten); }
             const fx = Math.round(x + dx); P(fx - 1, 72, 8, 3, f.o); P(fx + 5, 73, 2, 2, f.o); P(fx - 1, 75, 9, 1, f.O); P(fx, 72, 3, 1, 'rgba(255,255,255,0.18)');
           };
-          bein(15, -schritt, f.q, 'rgba(0,0,0,0.25)'); // hinteres Bein dunkler
-          bein(20, schritt, f.p, f.q);
-          P(21, 49, 1, 12, f.P); // Bügelfalte
+          if (geh && !o.hinten) { const [nah, fern] = gangBeine(gangPhase(o)); gangBein(P, f, fern, f.q, 'rgba(0,0,0,0.25)', o.fein); gangBein(P, f, nah, f.p, f.q, o.fein); }
+          else {
+            bein(15, -schritt, f.q, 'rgba(0,0,0,0.25)'); // hinteres Bein dunkler
+            bein(20, schritt, f.p, f.q);
+            P(21, 49, 1, 12, f.P); // Bügelfalte
+          }
         }
         // ---- hinterer Arm (hinter dem Körper)
-        const armSchwung = geh ? (o.schritt ? 3 : -3) : 0;
+        const armSchwung = geh && !o.hinten ? [-3, 0, 3, 0][gangPhase(o) % 4] : geh ? (o.schritt ? 3 : -3) : 0;
         if (o.arme === 'hoch') { P(11, 16, 4, 15, f.c); P(11, 12, 4, 4, f.d); }
         else { P(10, 31, 4, 12, f.c); P(10 - Math.round(armSchwung / 2), 43, 4, 3, f.d); }
         // ---- Rumpf (Hemd mit Kragen, Knöpfen, Tasche, Gürtel)
@@ -1264,10 +1293,10 @@ const texte = it
     const farbSchluessel = (f) => [f.h, f.H, f.s, f.d, f.t, f.T, f.c, f.p, f.P, f.q, f.o, f.O, f.w, f.e, f.m].join('');
     // Figur zeichnen: Füße bei (x, fuss), Blick nach rechts (dir > 0) oder links, skala für Kinder
     function figur(x, fuss, dir, o, skala = 1) {
-      const key = `F|${kopfAnsicht(o)}|${o.pose}|${o.schritt ? 1 : 0}|${o.arme || ''}|${o.hinten ? 1 : 0}|${o.mimik || ''}|${o.kopfNur ? 1 : 0}|${farbSchluessel(o.f)}`;
+      const key = `F|${kopfAnsicht(o)}|${o.pose}|${o.schritt ? 1 : 0}|${o.pose === 'geh' && !o.hinten ? gangPhase(o) : ''}|${o.arme || ''}|${o.hinten ? 1 : 0}|${o.mimik || ''}|${o.kopfNur ? 1 : 0}|${farbSchluessel(o.f)}`;
       const fein = RS * skala >= 7, z = fein ? 2 : 1;
       const c = bildAusCache(key + (fein ? '|fein' : ''), 40 * z, 80 * z, (g2, P) => { if (fein) g2.scale(2, 2); figurMalen(g2, P, o, fein); });
-      const w = 10 * skala, h = 20 * skala, top = o.kopfNur ? fuss - 6.5 : fuss - 19 * skala;
+      const w = 10 * skala, h = 20 * skala, top = (o.kopfNur ? fuss - 6.5 : fuss - 19 * skala) - (o.pose === 'geh' && !o.hinten && gangPhase(o) % 2 ? 0.25 * skala : 0); // beim Durchschwingen etwas höher
       b.save(); b.translate(halb(x), halb(top)); if (dir < 0) b.scale(-1, 1);
       if (o.kopfNur) b.drawImage(c, 0, 0, 40 * z, 27 * z, -5, 0, 10, 6.75); else b.drawImage(c, -w / 2, 0, w, h);
       b.restore();
@@ -1443,7 +1472,7 @@ const texte = it
       const geht = man.laeuft || schrittBein, schaukel = t === 'ausruhen' && man.tut === O.schaukel ? Math.round(Math.sin(welt.t * 3)) : 0;
       const haende = t === 'show' ? 'vorn' : t === 'toilette' && !schlafenszeit() ? 'vorn' : t === 'maschine' ? 'hoch' : man.schlafwandel && man.laeuft ? 'vorn' : ['aufraeumen', 'tee', 'fahrrad', 'einraeumen', 'eis', 'backen', 'kaffeemaschine', 'drucken', 'globus', 'umziehen', 'spieluhr', 'sessellesen', 'puzzle', 'fische', 'lesen', 'zeitung', 'lesebrief', 'arbeiten', 'abwaschen', 'giessen', 'naschen', 'milch', 'basteln', 'kochen', 'saugen', 'truhe', 'eisenbahn', 'pferd'].includes(t) ? 'vorn' : arme ? 'hoch' : 'normal';
       const ans = geht ? 'seite' : blase && spielzeit < blase.bis ? 'front' : 'dreiviertel';
-      figur(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, { pose: sitzt ? 'sitz' : geht ? 'geh' : 'steh', schritt: Math.floor(man.schritt) % 2, arme: haende, mimik: mannMimik(), f: farben, ansicht: ans });
+      figur(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, { pose: sitzt ? 'sitz' : geht ? 'geh' : 'steh', schritt: Math.floor(man.schritt) % 2, phase: Math.floor(man.schritt * 2) % 4, arme: haende, mimik: mannMimik(), f: farben, ansicht: ans });
       einsatzKleidung(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, sitzt);
       if (welt.krank > 0.15) { // rote Nase und Schal
         const kb = fy - (sitzt ? 3 : 0) - hopp, kxx = x + schaukel + dx;
@@ -1687,12 +1716,12 @@ const texte = it
       if (g.klein) { // zwei Kinder, kleiner
         const kids = [[x, fa], [x - 8 * (bs.dir || 1), { ...fa, t: '#5AA84A', T: '#7AC86A', c: '#3A7A2A', h: '#5A3A1A', H: '#7A5A3A' }]];
         if (FEST.halloween) { kids[0][1] = { ...fa, t: '#E87A1A', T: '#FF9A3A', c: '#A84A0A', p: '#1A1A1A', P: '#3A3A3A', q: '#0A0A0A' }; kids[1][1] = { ...fa, t: '#1A1A1A', T: '#3A3A3A', c: '#0A0A0A', p: '#1A1A1A', P: '#3A3A3A', q: '#0A0A0A' }; }
-        kids.forEach(([kx, kf], i) => figur(kx, fy, bs.dir, { pose: bs.laeuft ? 'geh' : 'steh', schritt: Math.floor(bs.schritt + i) % 2, mimik: i === 0 && redet(bs.blase) ? 'offen' : blinzelt(i * 1.7) ? 'zu' : 'froh', ansicht: bs.laeuft ? 'seite' : i === 0 && bs.blase && spielzeit < bs.blase.bis ? 'front' : 'dreiviertel', f: kf }, 0.7));
+        kids.forEach(([kx, kf], i) => figur(kx, fy, bs.dir, { pose: bs.laeuft ? 'geh' : 'steh', schritt: Math.floor(bs.schritt + i) % 2, phase: Math.floor(bs.schritt * 2 + i * 2) % 4, mimik: i === 0 && redet(bs.blase) ? 'offen' : blinzelt(i * 1.7) ? 'zu' : 'froh', ansicht: bs.laeuft ? 'seite' : i === 0 && bs.blase && spielzeit < bs.blase.bis ? 'front' : 'dreiviertel', f: kf }, 0.7));
         if (FEST.halloween) { K(x + 3 * bs.dir, fy - 6, 3, 2.5, C.orange, '#FFA050', '#A85A20'); R(x - 8 * bs.dir - 2, fy - 19, 4, 2, C.schwarz); poly([[x - 8 * bs.dir - 1.5, fy - 19], [x - 8 * bs.dir, fy - 23], [x - 8 * bs.dir + 1.5, fy - 19]], C.schwarz); }
         else { b.fillStyle = '#E84A4A'; b.beginPath(); b.arc(x + 4 * bs.dir, fy - 1.2, 1.2, 0, Math.PI * 2); b.fill(); }
         return;
       }
-      figur(x, fy, bs.dir, { pose: sitzt ? 'sitz' : bs.laeuft ? 'geh' : 'steh', schritt: Math.floor(bs.schritt) % 2, arme: sitzt ? 'vorn' : 'normal', mimik: redet(bs.blase) ? 'offen' : blinzelt(2.1) ? 'zu' : 'froh', f: fa, ansicht: bs.laeuft ? 'seite' : bs.blase && spielzeit < bs.blase.bis ? 'front' : 'dreiviertel' });
+      figur(x, fy, bs.dir, { pose: sitzt ? 'sitz' : bs.laeuft ? 'geh' : 'steh', schritt: Math.floor(bs.schritt) % 2, phase: Math.floor(bs.schritt * 2) % 4, arme: sitzt ? 'vorn' : 'normal', mimik: redet(bs.blase) ? 'offen' : blinzelt(2.1) ? 'zu' : 'froh', f: fa, ansicht: bs.laeuft ? 'seite' : bs.blase && spielzeit < bs.blase.bis ? 'front' : 'dreiviertel' });
       if (bs.konfetti) for (let i = 0; i < 12; i++) R(x - 3 + ((i * 7) % 6), fy - (sitzt ? 15 : 18) + ((i * 5) % 16), 0.5, 0.5, KONFETTI[i % 6]); // Konfetti auf der Kleidung
       const kopfY = fy - (sitzt ? 16 : 19), d = bs.dir || 1;
       if (bs.art === 'post') { R(x - 3.5, kopfY, 7, 1.5, '#2A3A8A'); R(x + (d > 0 ? 1 : -5), kopfY + 1, 4, 0.5, '#1A2050'); K(x + (d > 0 ? -5 : 3), fy - 10, 3, 4, '#7A4A2A', '#9A6A3A', '#4A2A10'); }
