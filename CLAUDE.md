@@ -181,7 +181,15 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   (`raketeHimmel`, auch in den Fenstern), Erde und Mond ziehen vorbei (`raketeHintergrund`), drinnen schwebt alles
   (`schwerkraftAus(true, 34)`), Rückkehr am rot-weißen Fallschirm (`fallschirm`), sanfte Landung. Schrift und
   Sprechblasen folgen der Verkleinerung (`schrift()`).
-  Die drei schließen sich gegenseitig und mit Chaos, Schwerkraft und Lichtshow aus (`sonderFrei`); währenddessen kein
+  Im Fernseher (Knopf „Ab in den Fernseher!“, `tvReiseStarten`, `welt.tvreise`, ca. 27 s): Herr Hausmann stellt sich vor
+  den Fernseher und wird mit Drehung hineingesogen (`tvReiseZeichnen`), springt winzig durch drei Programme
+  (`tvReiseBild`, je 8 s mit Rauschen dazwischen): Naturfilm mit Elefant, der ihn nass spritzt, Fußball mit Tor („TOR!“),
+  Nachrichten mit Sprecher, er winkt; Minka sitzt davor und tippt mit der Pfote („Miau? Wo bist du?“), dann purzelt er heraus.
+  Zaubersuppe (Knopf „Zaubersuppe“, Tätigkeit `zaubersuppe` am Herd, `welt.suppe`, 45 s): bunte Blasen über dem Topf,
+  Regenbogendampf breitet sich im Haus aus (`suppeZeichnen`), dann leichter Farbschleier mit Glitzer; Herr Hausmann
+  (Hautfarbe, `mannFarben`), Minka (Fell, `katzeVariante`) und Pieps bekommen je eine andere Farbe aus `SUPPE_FARBEN`
+  (grün, lila, orange, blau, pink, gelb), bei jedem Nieser (alle 5–8 s) wechseln alle weiter.
+  Die drei schließen sich gegenseitig und mit Chaos, Schwerkraft und Lichtshow aus (`sonderFrei`, ebenso Fernseher und Zaubersuppe); währenddessen kein
   Besuch und kein Plaudern; Ablauf in `sonderUpdate`.
   Konfetti-Falle (Knopf): macht die Kanone über der Haustür scharf (`konfettiScharfMachen`, holt den nächsten Besuch
   näher heran); beim Türöffnen Knall, Konfettiregen, der bleibt eine Weile liegen, Konfetti auf der Kleidung, je Gast ein

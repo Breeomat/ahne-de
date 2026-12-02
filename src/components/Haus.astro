@@ -37,7 +37,7 @@ const texte = it
       besuchTitel: 'Invita qualcuno',
       gaeste: [['post', 'Postino'], ['paket', 'Corriera dei pacchi'], ['nachbar', 'Vicino con cane'], ['kaffee', 'Visita per il caffè'], ['nachbarin', 'Vicina con torta'], ['freund', 'Amico a cena'], ['pizza', 'Fattorino della pizza'], ['klempner', 'Tecnico del riscaldamento'], ['feger', 'Spazzacamino'], ['kamerad', 'Collega pompiere'], ['hilfe', 'Il vicino ha bisogno di aiuto'], ['wanderer', 'Escursionista'], ['kinder', 'Bambini dei vicini']], schippen: 'Spala la neve',
       sterneTitel: 'Nel telescopio: il cielo sopra Stockhausen',
-      show: 'Spettacolo di droni', flut: 'Immersione!', zeitreise: 'Viaggio nel tempo', rakete: 'Decollo!', konfetti: 'Trappola di coriandoli', schwerkraft: 'Gravità spenta', disco: 'Disco in cantina', discoAus: 'Basta disco',
+      show: 'Spettacolo di droni', tvreise: 'Dentro la TV!', suppe: 'Zuppa magica', flut: 'Immersione!', zeitreise: 'Viaggio nel tempo', rakete: 'Decollo!', konfetti: 'Trappola di coriandoli', schwerkraft: 'Gravità spenta', disco: 'Disco in cantina', discoAus: 'Basta disco',
       chaos: 'Non premere!', einkaufen: 'Manda a fare la spesa', zoom: 'Zoom', zoomAus: 'Tutta la casa',
       essen: 'Servi da mangiare', licht: 'Luce sì/no', klopfen: 'Bussa', brief: 'Scrivi una lettera', zeitung: 'Giornale del paese',
       futter: 'Dai da mangiare alla gatta', knaeuel: 'Lancia un gomitolo', vogelFutter: 'Dai da mangiare a Pio', kaefigAuf: 'Apri la gabbia',
@@ -60,7 +60,7 @@ const texte = it
       besuchTitel: 'Besuch einladen',
       gaeste: [['post', 'Postbote'], ['paket', 'Paketbotin'], ['nachbar', 'Nachbar mit Hund'], ['kaffee', 'Kaffeebesuch'], ['nachbarin', 'Nachbarin mit Kuchen'], ['freund', 'Freund zum Essen'], ['pizza', 'Pizzabote'], ['klempner', 'Heizungsbauer'], ['feger', 'Schornsteinfeger'], ['kamerad', 'Feuerwehrkamerad'], ['hilfe', 'Nachbar braucht Hilfe'], ['wanderer', 'Wanderin'], ['kinder', 'Nachbarskinder']], schippen: 'Schnee schippen',
       sterneTitel: 'Blick durchs Fernrohr: Himmel über Stockhausen',
-      show: 'Drohnen-Lichtshow', flut: 'Abtauchen!', zeitreise: 'Zeitreise', rakete: 'Abheben!', konfetti: 'Konfetti-Falle', schwerkraft: 'Schwerkraft aus', disco: 'Disco im Keller', discoAus: 'Disco aus',
+      show: 'Drohnen-Lichtshow', tvreise: 'Ab in den Fernseher!', suppe: 'Zaubersuppe', flut: 'Abtauchen!', zeitreise: 'Zeitreise', rakete: 'Abheben!', konfetti: 'Konfetti-Falle', schwerkraft: 'Schwerkraft aus', disco: 'Disco im Keller', discoAus: 'Disco aus',
       chaos: 'Nicht drücken!', einkaufen: 'Einkaufen schicken', zoom: 'Heranzoomen', zoomAus: 'Ganzes Haus',
       essen: 'Essen hinstellen', licht: 'Licht an/aus', klopfen: 'Anklopfen', brief: 'Brief schreiben', zeitung: 'Dorfzeitung',
       futter: 'Katze füttern', knaeuel: 'Wollknäuel werfen', vogelFutter: 'Pieps füttern', kaefigAuf: 'Käfig öffnen',
@@ -82,7 +82,7 @@ const texte = it
       besuchTitel: 'Invite a visitor',
       gaeste: [['post', 'Postman'], ['paket', 'Parcel courier'], ['nachbar', 'Neighbour with dog'], ['kaffee', 'Coffee visit'], ['nachbarin', 'Neighbour with cake'], ['freund', 'Friend for dinner'], ['pizza', 'Pizza courier'], ['klempner', 'Heating engineer'], ['feger', 'Chimney sweep'], ['kamerad', 'Fellow firefighter'], ['hilfe', 'Neighbour needs help'], ['wanderer', 'Hiker'], ['kinder', 'Neighbours’ children']], schippen: 'Shovel snow',
       sterneTitel: 'Through the telescope: the sky over Stockhausen',
-      show: 'Drone light show', flut: 'Dive!', zeitreise: 'Time travel', rakete: 'Lift-off!', konfetti: 'Confetti trap', schwerkraft: 'Gravity off', disco: 'Cellar disco', discoAus: 'Stop disco',
+      show: 'Drone light show', tvreise: 'Into the TV!', suppe: 'Magic soup', flut: 'Dive!', zeitreise: 'Time travel', rakete: 'Lift-off!', konfetti: 'Confetti trap', schwerkraft: 'Gravity off', disco: 'Cellar disco', discoAus: 'Stop disco',
       chaos: 'Do not press!', einkaufen: 'Send shopping', zoom: 'Zoom in', zoomAus: 'Whole house',
       essen: 'Serve a meal', licht: 'Lights on/off', klopfen: 'Knock', brief: 'Write a letter', zeitung: 'Village paper',
       futter: 'Feed the cat', knaeuel: 'Throw a ball of yarn', vogelFutter: 'Feed Pip', kaefigAuf: 'Open the cage',
@@ -154,6 +154,8 @@ const texte = it
           <button type="button" data-aktion="flut">{texte.flut}</button>
           <button type="button" data-aktion="zeitreise">{texte.zeitreise}</button>
           <button type="button" data-aktion="rakete">{texte.rakete}</button>
+          <button type="button" data-aktion="tvreise">{texte.tvreise}</button>
+          <button type="button" data-aktion="suppe">{texte.suppe}</button>
           <button type="button" data-aktion="disco" data-an={texte.disco} data-aus={texte.discoAus} aria-pressed="false">{texte.disco}</button>
           <button type="button" data-aktion="chaos" class="haus__verboten">{texte.chaos}</button>
         </div>
@@ -513,7 +515,7 @@ const texte = it
     ];
     const O = Object.fromEntries(OBJ.map((o) => [o.id, o]));
     // Dauer der Tätigkeiten in Sekunden (auf Wunsch doppelt so lang wie anfangs, damit weniger los ist)
-    const DAUER = { vogel: 7, vogelfangen: 2.5, vogelzurueck: 2.5, show: 50, toilette: 6, wandelschlaf: 70, disco: 999, aufraeumen: 8, maschine: 3, tee: 6, einraeumen: 5, fahrrad: 14, eis: 6, spieluhr: 10, gymnastik: 14, umziehen: 6, baden: 24, rasieren: 8, drucken: 8, globus: 6, backen: 20, kaffeemaschine: 6, fische: 6, sessellesen: 22, puzzle: 18, eisenbahn: 16, truhe: 10, pferd: 8, giessen: 8, saugen: 18, waesche: 5, abwaschen: 12, zaehne: 8, brummi: 5, gast: 999, auspacken: 4, nachlegen: 3, milch: 4, vollmond: 6, pruefen: 4, akkupruefen: 3, besuch: 999, kaffee: 999, fuettern: 2, streicheln: 8, schlafen: 80, musik: 16, basteln: 18, sterne: 16, ausruhen: 16, duschen: 12, waschen: 6, arbeiten: 20, lesen: 16, naschen: 3, kochen: 14, essen: 12, zeitung: 14, fernsehen: 20, feuer: 3, tuer: 5, brief: 3 };
+    const DAUER = { zaubersuppe: 9, vogel: 7, vogelfangen: 2.5, vogelzurueck: 2.5, show: 50, toilette: 6, wandelschlaf: 70, disco: 999, aufraeumen: 8, maschine: 3, tee: 6, einraeumen: 5, fahrrad: 14, eis: 6, spieluhr: 10, gymnastik: 14, umziehen: 6, baden: 24, rasieren: 8, drucken: 8, globus: 6, backen: 20, kaffeemaschine: 6, fische: 6, sessellesen: 22, puzzle: 18, eisenbahn: 16, truhe: 10, pferd: 8, giessen: 8, saugen: 18, waesche: 5, abwaschen: 12, zaehne: 8, brummi: 5, gast: 999, auspacken: 4, nachlegen: 3, milch: 4, vollmond: 6, pruefen: 4, akkupruefen: 3, besuch: 999, kaffee: 999, fuettern: 2, streicheln: 8, schlafen: 80, musik: 16, basteln: 18, sterne: 16, ausruhen: 16, duschen: 12, waschen: 6, arbeiten: 20, lesen: 16, naschen: 3, kochen: 14, essen: 12, zeitung: 14, fernsehen: 20, feuer: 3, tuer: 5, brief: 3 };
     const WIRKUNG = {
       schlafen: (n) => { n.energy = 100; }, musik: (n) => { n.fun = Math.min(100, n.fun + 30); },
       basteln: (n) => { n.fun = Math.min(100, n.fun + 35); }, sterne: (n) => { n.fun = Math.min(100, n.fun + 30); },
@@ -523,7 +525,7 @@ const texte = it
       kochen: () => {}, essen: (n) => { n.hunger = 100; }, zeitung: (n) => { n.fun = Math.min(100, n.fun + 15); },
       fernsehen: (n) => { n.fun = Math.min(100, n.fun + 35); n.energy = Math.min(100, n.energy + 5); }, feuer: () => {}, tuer: () => {}, brief: () => {},
       fuettern: () => {}, streicheln: (n) => { n.fun = Math.min(100, n.fun + 20); },
-      show: (n) => { n.fun = Math.min(100, n.fun + 40); }, vogel: (n) => { n.fun = Math.min(100, n.fun + 15); }, vogelfangen: () => {}, vogelzurueck: (n) => { n.fun = Math.min(100, n.fun + 10); }, toilette: () => {}, wandelschlaf: (n) => { n.energy = Math.min(100, n.energy + 40); }, disco: (n) => { n.fun = Math.min(100, n.fun + 40); }, aufraeumen: () => {}, maschine: () => {}, tee: (n) => { n.fun = Math.min(100, n.fun + 5); }, einraeumen: (n) => { n.fun = Math.min(100, n.fun + 5); }, fahrrad: (n) => { n.fun = Math.min(100, n.fun + 25); },
+      show: (n) => { n.fun = Math.min(100, n.fun + 40); }, vogel: (n) => { n.fun = Math.min(100, n.fun + 15); }, vogelfangen: () => {}, zaubersuppe: (n) => { n.fun = Math.min(100, n.fun + 30); }, vogelzurueck: (n) => { n.fun = Math.min(100, n.fun + 10); }, toilette: () => {}, wandelschlaf: (n) => { n.energy = Math.min(100, n.energy + 40); }, disco: (n) => { n.fun = Math.min(100, n.fun + 40); }, aufraeumen: () => {}, maschine: () => {}, tee: (n) => { n.fun = Math.min(100, n.fun + 5); }, einraeumen: (n) => { n.fun = Math.min(100, n.fun + 5); }, fahrrad: (n) => { n.fun = Math.min(100, n.fun + 25); },
       eis: (n) => { n.hunger = Math.min(100, n.hunger + 20); n.fun = Math.min(100, n.fun + 10); }, spieluhr: (n) => { n.fun = Math.min(100, n.fun + 20); }, gymnastik: (n) => { n.fun = Math.min(100, n.fun + 15); n.hygiene = Math.max(0, n.hygiene - 10); },
       umziehen: (n) => { n.hygiene = Math.min(100, n.hygiene + 15); }, baden: (n) => { n.hygiene = 100; n.energy = Math.min(100, n.energy + 15); }, rasieren: (n) => { n.hygiene = Math.min(100, n.hygiene + 25); },
       drucken: (n) => { n.fun = Math.min(100, n.fun + 15); }, globus: (n) => { n.fun = Math.min(100, n.fun + 15); }, backen: () => {}, kaffeemaschine: (n) => { n.energy = Math.min(100, n.energy + 20); },
@@ -540,13 +542,13 @@ const texte = it
       ausruhen: 'ruht sich aus.', duschen: 'geht duschen.', waschen: 'wäscht sich die Hände.', arbeiten: 'setzt sich an den Computer.',
       lesen: 'nimmt ein Buch aus dem Regal.', naschen: 'holt sich etwas aus dem Kühlschrank.', kochen: 'kocht etwas.', essen: 'isst.',
       zeitung: 'liest die Dorfzeitung.', fernsehen: 'schaut fern.', feuer: 'macht Feuer im Kamin.', tuer: 'geht zur Tür.', brief: 'holt einen Brief.',
-      fuettern: 'füllt den Katzennapf.', streicheln: 'streichelt Minka.', besuch: 'öffnet die Tür.', kaffee: 'trinkt Kaffee mit dem Nachbarn.', pruefen: 'schaut nach der Wärmepumpe.', akkupruefen: 'schaut auf den Stromspeicher.', milch: 'holt sich verschlafen ein Glas Milch.', gast: 'zeigt dem Heizungsbauer die Wärmepumpen.', giessen: 'gießt die Blumen.', eisenbahn: 'lässt die Modelleisenbahn fahren.', fische: 'füttert die Fische im Aquarium.', spieluhr: 'zieht die Spieluhr auf.', eis: 'holt sich ein Eis aus der Gefriertruhe.', tee: 'kocht sich einen Kräutertee.', maschine: 'macht sich an der Wettermaschine zu schaffen.', disco: 'tanzt in der Kellerdisco.', wandelschlaf: 'schläft woanders weiter.', toilette: 'geht aufs Klo.', vogel: `füttert ${VNAME}.`, vogelfangen: `fängt ${VNAME} ein.`, vogelzurueck: `setzt ${VNAME} zurück in den Käfig.`, show: 'startet eine Drohnen-Lichtshow.', aufraeumen: 'räumt das Durcheinander auf.', einraeumen: 'räumt die Einkäufe in den Kühlschrank.', fahrrad: 'repariert sein Fahrrad.', gymnastik: 'macht Morgengymnastik.', umziehen: 'zieht ein frisches Hemd an.', baden: 'nimmt ein Schaumbad.', rasieren: 'rasiert sich.', drucken: 'druckt Fotos aus.', globus: 'dreht am Globus.', backen: 'backt einen Kuchen.', kaffeemaschine: 'macht sich einen Kaffee.', sessellesen: 'liest im Ohrensessel.', puzzle: 'puzzelt am Couchtisch.', truhe: 'stöbert in der alten Truhe.', pferd: 'schubst das alte Schaukelpferd an.', saugen: 'saugt Staub im Wohnzimmer.', waesche: 'stellt die Waschmaschine an.', abwaschen: 'spült das Geschirr ab.', zaehne: 'putzt sich die Zähne.', brummi: 'begrüßt Brummi.', auspacken: 'packt das Paket aus.', nachlegen: 'legt Holz im Kamin nach.', vollmond: 'schaut verschlafen aus dem Fenster.',
+      fuettern: 'füllt den Katzennapf.', streicheln: 'streichelt Minka.', besuch: 'öffnet die Tür.', kaffee: 'trinkt Kaffee mit dem Nachbarn.', pruefen: 'schaut nach der Wärmepumpe.', akkupruefen: 'schaut auf den Stromspeicher.', milch: 'holt sich verschlafen ein Glas Milch.', gast: 'zeigt dem Heizungsbauer die Wärmepumpen.', giessen: 'gießt die Blumen.', eisenbahn: 'lässt die Modelleisenbahn fahren.', fische: 'füttert die Fische im Aquarium.', spieluhr: 'zieht die Spieluhr auf.', eis: 'holt sich ein Eis aus der Gefriertruhe.', tee: 'kocht sich einen Kräutertee.', maschine: 'macht sich an der Wettermaschine zu schaffen.', disco: 'tanzt in der Kellerdisco.', wandelschlaf: 'schläft woanders weiter.', toilette: 'geht aufs Klo.', vogel: `füttert ${VNAME}.`, zaubersuppe: 'kocht eine Zaubersuppe.', vogelfangen: `fängt ${VNAME} ein.`, vogelzurueck: `setzt ${VNAME} zurück in den Käfig.`, show: 'startet eine Drohnen-Lichtshow.', aufraeumen: 'räumt das Durcheinander auf.', einraeumen: 'räumt die Einkäufe in den Kühlschrank.', fahrrad: 'repariert sein Fahrrad.', gymnastik: 'macht Morgengymnastik.', umziehen: 'zieht ein frisches Hemd an.', baden: 'nimmt ein Schaumbad.', rasieren: 'rasiert sich.', drucken: 'druckt Fotos aus.', globus: 'dreht am Globus.', backen: 'backt einen Kuchen.', kaffeemaschine: 'macht sich einen Kaffee.', sessellesen: 'liest im Ohrensessel.', puzzle: 'puzzelt am Couchtisch.', truhe: 'stöbert in der alten Truhe.', pferd: 'schubst das alte Schaukelpferd an.', saugen: 'saugt Staub im Wohnzimmer.', waesche: 'stellt die Waschmaschine an.', abwaschen: 'spült das Geschirr ab.', zaehne: 'putzt sich die Zähne.', brummi: 'begrüßt Brummi.', auspacken: 'packt das Paket aus.', nachlegen: 'legt Holz im Kamin nach.', vollmond: 'schaut verschlafen aus dem Fenster.',
     } : {
       schlafen: 'goes to bed.', musik: 'puts on a record.', basteln: 'tinkers with a little drone.', sterne: 'looks through the telescope.',
       ausruhen: 'has a rest.', duschen: 'takes a shower.', waschen: 'washes his hands.', arbeiten: 'sits down at the computer.',
       lesen: 'takes a book from the shelf.', naschen: 'grabs a snack from the fridge.', kochen: 'cooks something.', essen: 'eats.',
       zeitung: 'reads the village paper.', fernsehen: 'watches TV.', feuer: 'lights the fireplace.', tuer: 'goes to the door.', brief: 'fetches a letter.',
-      fuettern: "fills the cat's bowl.", streicheln: 'strokes Minka.', besuch: 'opens the door.', kaffee: 'has coffee with the neighbour.', pruefen: 'checks the heat pump.', akkupruefen: 'checks the battery.', milch: 'sleepily fetches a glass of milk.', gast: 'shows the heating engineer the heat pumps.', giessen: 'waters the plants.', eisenbahn: 'runs the model railway.', fische: 'feeds the fish in the aquarium.', spieluhr: 'winds up the music box.', eis: 'gets an ice cream from the freezer.', tee: 'makes himself some herbal tea.', maschine: 'fiddles with the weather machine.', disco: 'dances in the cellar disco.', wandelschlaf: 'carries on sleeping somewhere else.', toilette: 'goes to the loo.', vogel: `feeds ${VNAME}.`, vogelfangen: `catches ${VNAME}.`, vogelzurueck: `puts ${VNAME} back in the cage.`, show: 'starts a drone light show.', aufraeumen: 'tidies up the mess.', einraeumen: 'puts the shopping in the fridge.', fahrrad: 'fixes his bicycle.', gymnastik: 'does his morning exercises.', umziehen: 'puts on a fresh shirt.', baden: 'takes a bubble bath.', rasieren: 'has a shave.', drucken: 'prints some photos.', globus: 'spins the globe.', backen: 'bakes a cake.', kaffeemaschine: 'makes himself a coffee.', sessellesen: 'reads in the armchair.', puzzle: 'does a jigsaw at the coffee table.', truhe: 'rummages in the old chest.', pferd: 'gives the old rocking horse a push.', saugen: 'vacuums the living room.', waesche: 'starts the washing machine.', abwaschen: 'does the washing-up.', zaehne: 'brushes his teeth.', brummi: 'greets Brummi.', auspacken: 'unpacks the parcel.', nachlegen: 'puts more wood on the fire.', vollmond: 'sleepily looks out of the window.',
+      fuettern: "fills the cat's bowl.", streicheln: 'strokes Minka.', besuch: 'opens the door.', kaffee: 'has coffee with the neighbour.', pruefen: 'checks the heat pump.', akkupruefen: 'checks the battery.', milch: 'sleepily fetches a glass of milk.', gast: 'shows the heating engineer the heat pumps.', giessen: 'waters the plants.', eisenbahn: 'runs the model railway.', fische: 'feeds the fish in the aquarium.', spieluhr: 'winds up the music box.', eis: 'gets an ice cream from the freezer.', tee: 'makes himself some herbal tea.', maschine: 'fiddles with the weather machine.', disco: 'dances in the cellar disco.', wandelschlaf: 'carries on sleeping somewhere else.', toilette: 'goes to the loo.', vogel: `feeds ${VNAME}.`, zaubersuppe: 'cooks a magic soup.', vogelfangen: `catches ${VNAME}.`, vogelzurueck: `puts ${VNAME} back in the cage.`, show: 'starts a drone light show.', aufraeumen: 'tidies up the mess.', einraeumen: 'puts the shopping in the fridge.', fahrrad: 'fixes his bicycle.', gymnastik: 'does his morning exercises.', umziehen: 'puts on a fresh shirt.', baden: 'takes a bubble bath.', rasieren: 'has a shave.', drucken: 'prints some photos.', globus: 'spins the globe.', backen: 'bakes a cake.', kaffeemaschine: 'makes himself a coffee.', sessellesen: 'reads in the armchair.', puzzle: 'does a jigsaw at the coffee table.', truhe: 'rummages in the old chest.', pferd: 'gives the old rocking horse a push.', saugen: 'vacuums the living room.', waesche: 'starts the washing machine.', abwaschen: 'does the washing-up.', zaehne: 'brushes his teeth.', brummi: 'greets Brummi.', auspacken: 'unpacks the parcel.', nachlegen: 'puts more wood on the fire.', vollmond: 'sleepily looks out of the window.',
     };    if (IT) for (const k in TUN) TUN[k] = itTxt(TUN[k]);
 
 
@@ -792,6 +794,7 @@ const texte = it
       man.ziel = null;
       if (!z.tun) return;
       if (z.tun === 'alarmTuer') { man.alarm.phase = 'raus'; man.alarm.wege = [[24, 208], [17, 214], [-25, 214]]; welt.tuerAuf = 3; man.dir = -1; return; }
+      if (z.tun === 'tvsog') { welt.tvreise = { t0: spielzeit, ev: {} }; man.tut = { pose: 'steh' }; man.taetigkeit = 'tvreise'; man.zeit = 999; man.dir = -1; log(tr('Der Fernseher saugt Herrn Hausmann ein!', 'The TV sucks Mr Hausmann in!')); return; }
       if (z.tun === 'fenster') { man.warte = 3; man.dir = z.x < 160 ? -1 : 1; const t = Math.random() < 0.6 ? neu(() => (Math.random() < 0.5 ? wetterSatz() : festSatz())) : null; if (t) sag(t); return; }
       man.tut = z.o || { pose: 'steh' }; man.taetigkeit = z.tun; man.zeit = DAUER[z.tun] || 5;
       if (z.o && z.o.links) man.dir = -1; else if (z.o) man.dir = (z.o.x + z.o.w / 2) >= man.x ? 1 : -1; else man.dir = -1;
@@ -814,6 +817,7 @@ const texte = it
         backen: [['Zeit für einen Kuchen!', 'Ich backe einen Rührkuchen.'], ['Time for a cake!', "I'm baking a sponge cake."]],
         kaffeemaschine: [['Erst mal einen Kaffee.', 'Ohne Kaffee geht nichts.'], ['Coffee first.', 'Nothing works without coffee.']] }[z.tun];
       if (zs) sag(zufall(zs[DE ? 0 : 1]), 3);
+      if (z.tun === 'zaubersuppe') sag(tr('Eine Prise Sternenstaub, ein Löffel Regenbogen …', 'A pinch of stardust, a spoonful of rainbow …'), 4);
       if (z.tun === 'vogel') { welt.vogel.futter = 1; man.dir = -1; sag(zufall(DE ? ['Frische Körner für dich, Pieps!', 'Na, mein Kleiner? Hier ist Futter.', 'Wer ist ein feiner Vogel?'] : ['Fresh seeds for you, Pip!', "Hello, little one! Here's your food.", "Who's a good bird?"]), 3); if (ton.an()) ton.zwitschern(); }
       if (z.tun === 'vogelfangen') { const f = welt.vogel.frei; if (f) { f.phase = 'hand'; man.dir = Math.sign(f.x - man.x) || 1; sag(tr(`Hab dich, ${VNAME}!`, `Got you, ${VNAME}!`), 3); } else { man.tut = null; man.taetigkeit = null; } }
       if (z.tun === 'vogelzurueck') man.dir = -1;
@@ -864,6 +868,7 @@ const texte = it
       if (t === 'abwaschen') welt.geschirr = false;
       if (t === 'eisenbahn') welt.zugNachlauf = 10;
       if (t === 'vogelfangen' && welt.vogel.frei && welt.vogel.frei.phase === 'hand') { man.ziel = { f: 1, x: O.kaefig.sx, o: O.kaefig, tun: 'vogelzurueck' }; man.warte = 0; return; }
+      if (t === 'zaubersuppe') { welt.suppe = { t0: spielzeit, idx: 0, nieser: spielzeit + 6 }; sag(tr('Hui … was ist das für ein bunter Dampf?', 'Whoa … what is this colourful steam?'), 3); log(tr('Bunter Zauberdampf zieht durchs ganze Haus!', 'Colourful magic steam drifts through the whole house!')); }
       if (t === 'vogelzurueck') { if (welt.vogel.frei) { welt.vogel.frei = null; welt.vogel.tuer = false; } sag(tr(`So, ab nach Hause, ${VNAME}.`, `There, back home you go, ${VNAME}.`), 3); log(tr(`${VNAME} sitzt wieder zufrieden im Käfig.`, `${VNAME} is happily back in the cage.`)); }
       if (t === 'show') { welt.show = null; sag(tr('Was für eine Show!', 'What a show!'), 3); log(tr('Die Drohnen landen wieder auf dem Drohnentisch.', 'The drones land back on the drone workbench.')); }
       if (t === 'toilette') { welt.spuelen = 2; if (ton.an()) ton.spuelung(); man.folgeBett = schlafenszeit(); geheZu(O.waschbecken, 'waschen'); return; } // spülen, dann Hände waschen
@@ -905,6 +910,7 @@ const texte = it
       welt.t += dt;
       sonderUpdate();
       vogelUpdate(dt);
+      tvReiseUpdate(); suppeUpdate();
       katzeUpdate(dt);
       besuchUpdate(dt);
       pvUpdate(dt);
@@ -1371,10 +1377,13 @@ const texte = it
       if (pose === 'fressen') kopf(48, 26, 'auf'); else kopf(48, 14, 'auf');
     }
     function katzeBild(x, fuss, dir, pose, phase = 0, putzen = false) {
-      const fein = RS >= 8, z = fein ? 2 : 1;
-      const c = bildAusCache(`K|${pose}|${phase}|${putzen ? 1 : 0}${fein ? '|fein' : ''}`, 64 * z, 40 * z, (g2, P) => {
-        if (!fein) return katzeMalen(g2, P, pose, phase, putzen);
-        g2.scale(2, 2); const grob = ellipse; ellipse = ellipseFein; try { katzeMalen(g2, P, pose, phase, putzen); } finally { ellipse = grob; } katzeFein(g2, P, pose);
+      const fein = RS >= 8, z = fein ? 2 : 1, kv = katzeVariante();
+      const c = bildAusCache(`K|${pose}|${phase}|${putzen ? 1 : 0}${fein ? '|fein' : ''}${kv ? '|' + kv.fell : ''}`, 64 * z, 40 * z, (g2, P) => {
+        const alt = { ...KF }; if (kv) Object.assign(KF, kv); // Zaubersuppe: andere Fellfarbe
+        try {
+          if (!fein) return katzeMalen(g2, P, pose, phase, putzen);
+          g2.scale(2, 2); const grob = ellipse; ellipse = ellipseFein; try { katzeMalen(g2, P, pose, phase, putzen); } finally { ellipse = grob; } katzeFein(g2, P, pose);
+        } finally { Object.assign(KF, alt); }
       });
       b.save(); b.translate(halb(x), halb(fuss - 10)); if (dir < 0) b.scale(-1, 1); b.drawImage(c, -8, 0, 16, 10); b.restore();
     }
@@ -1456,7 +1465,8 @@ const texte = it
     }
     function zeichneMann() {
       if (man.alarm && man.alarm.phase === 'weg') return;
-      const farben = man.alarm && man.alarm.kleidung ? FW : HEMD_FARBEN[welt.hemd || 0];
+      if (welt.tvreise) return; // im Fernseher bzw. beim Hineinsaugen eigens gezeichnet
+      const farben = mannFarben();
       const t = man.taetigkeit, fy = man.y, x = man.x;
       if (t === 'schlafen') return; // im Bett gezeichnet
       if (t === 'duschen') { // nur Kopf über dem Vorhang
@@ -1617,7 +1627,7 @@ const texte = it
     function besuchUpdate(dt) {
       if (!besuch) {
         const h = stunde(), test = params.get('besuch');
-        if (!man.alarm && !RAFFER.an && !welt.rakete && !welt.flut && !welt.vogel.frei && welt.t > welt.naechsterBesuch && (test || (!schlafenszeit() && h >= 7.5 && h <= 21 && man.taetigkeit !== 'schlafen'))) {
+        if (!man.alarm && !RAFFER.an && !welt.rakete && !welt.flut && !welt.vogel.frei && !welt.tvreise && welt.t > welt.naechsterBesuch && (test || (!schlafenszeit() && h >= 7.5 && h <= 21 && man.taetigkeit !== 'schlafen'))) {
           welt.naechsterBesuch = welt.t + 140 + Math.random() * 160;
           const art = test && GAST[test] ? test : gastWaehlen();
           if (test) params.delete('besuch');
@@ -2882,7 +2892,8 @@ const texte = it
           R(tx + 6, ly - 2.5, 2, 2.5, '#2A2A30'); R(tx + 4, ly - 0.5, 6, 0.5, '#3A3A42'); // Fuß
           K(tx, ty, tw, th, '#1A1A20', '#3A3A42', '#0A0A10'); R(tx + 0.75, ty + 0.75, tw - 1.5, th - 1.75, '#0E0E14');
           const sx0 = tx + 0.75, sy0 = ty + 0.75, sw = tw - 1.5, sh = th - 1.75;
-          if (an === 'fernsehen') {
+          if (welt.tvreise) { tvReiseBild(sx0, sy0, sw, sh); const gr = b.createRadialGradient(tx + tw / 2, ty + th / 2, 1, tx + tw / 2, ty + th / 2, 22); gr.addColorStop(0, 'rgba(140,180,255,0.25)'); gr.addColorStop(1, 'rgba(140,180,255,0)'); b.fillStyle = gr; b.fillRect(tx - 20, ty - 20, tw + 40, th + 40); }
+          else if (an === 'fernsehen') {
             const prog = Math.floor(welt.t / 6) % 3;
             if (prog === 0) { // Naturfilm: Hügel, Sonne, Vogel
               R(sx0, sy0, sw, sh, '#6AA8E8'); R(sx0, sy0 + sh * 0.6, sw, sh * 0.4, '#4E9A44'); R(sx0 + sw - 3, sy0 + 1, 1.5, 1.5, '#FFE070');
@@ -3077,10 +3088,12 @@ const texte = it
       schwebend(man.x, man.y - 10, 0, () => getaucht(man.y, zeichneMann));
       zeitZukunft();
       vogelFlugZeichnen();
+      tvReiseZeichnen();
       zeichneHerzen();
       chaosZeichnen();
       discoZeichnen();
       flutZeichnen();
+      suppeZeichnen();
       zeitLampen();
       lampenLicht();
       // Licht aus (nachts): Räume dunkel, Fenster bleiben hell vom Mond
@@ -3216,6 +3229,8 @@ const texte = it
       else if (a === 'flut') flutStarten();
       else if (a === 'zeitreise') zeitreiseStarten();
       else if (a === 'rakete') raketeStarten();
+      else if (a === 'tvreise') tvReiseStarten();
+      else if (a === 'suppe') suppeStarten();
       else if (a === 'konfetti') konfettiScharfMachen();
       else if (a === 'schwerkraft') schwerkraftAus();
       else if (a === 'disco') { if (welt.disco) discoAus(false); else discoAn(); }
@@ -3277,7 +3292,7 @@ const texte = it
     function plaudern() {
       if (welt.t < naechstesPlaudern) return;
       naechstesPlaudern = welt.t + 50 + Math.random() * 40;
-      if (man.alarm || welt.schwerelos || welt.chaos || welt.flut || welt.rakete || schlafenszeit() || man.taetigkeit === 'schlafen' || (blase && spielzeit < blase.bis) || (besuch && ['wartet', 'tuer', 'rein', 'drin'].includes(besuch.phase))) return;
+      if (man.alarm || welt.schwerelos || welt.chaos || welt.flut || welt.rakete || welt.tvreise || schlafenszeit() || man.taetigkeit === 'schlafen' || (blase && spielzeit < blase.bis) || (besuch && ['wartet', 'tuer', 'rein', 'drin'].includes(besuch.phase))) return;
       const t = welt.krank > 0.15 && Math.random() < 0.6 ? zufall(DE ? ['Mir geht es nicht so gut.', 'Ich bleibe heute lieber drinnen.', 'Ein Tee wäre jetzt schön.', 'Meine Nase läuft und läuft …'] : ["I'm not feeling too good.", "I'd better stay in today.", 'A cup of tea would be nice.', 'My nose just keeps running …']) : neu(plauderSatz); if (t) sag(t);
     }
 
@@ -3953,7 +3968,7 @@ const texte = it
     const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
     const mische = (h1, h2, u) => { const a = hexRgb(h1), c = hexRgb(h2); return `rgb(${a.map((v, i) => Math.round(v + (c[i] - v) * u)).join(',')})`; };
     function sonderFrei() {
-      if (welt.flut || welt.zeit || welt.rakete || welt.chaos || welt.schwerelos || welt.show) { log(tr('Eins nach dem anderen – gerade passiert schon etwas Verrücktes!', 'One thing at a time – something crazy is already going on!')); return false; }
+      if (welt.flut || welt.zeit || welt.rakete || welt.chaos || welt.schwerelos || welt.show || welt.tvreise || welt.suppe) { log(tr('Eins nach dem anderen – gerade passiert schon etwas Verrücktes!', 'One thing at a time – something crazy is already going on!')); return false; }
       return true;
     }
     function hausClip() {
@@ -4157,7 +4172,7 @@ const texte = it
     const ell = (cx, cy, rx, ry, c, rot = 0) => { b.fillStyle = c; b.beginPath(); b.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2); b.fill(); };
     function vogelZeichnen(x, y, dir, pose, phase = 0) { // Füße bei (x, y), Blick nach rechts (dir > 0)
       b.save(); b.translate(x, y); b.scale(dir, 1);
-      const gruen = '#5AD04A', dunkel = '#2E8A34', gelb = '#F8E050';
+      const sv = welt.suppe ? SUPPE_FARBEN[(welt.suppe.idx + 2) % 6] : null, gruen = sv || '#5AD04A', dunkel = sv ? mische(sv, '#000000', 0.35) : '#2E8A34', gelb = sv ? mische(sv, '#FFFFFF', 0.5) : '#F8E050';
       if (pose === 'schlaf') { poly([[-0.6, -1], [-0.2, -0.7], [-2.4, 1.4], [-2.8, 1.1]], '#2A6AA8'); ell(0, -1.4, 1.3, 1.3, gruen); ell(0.5, -2.5, 0.9, 0.8, gelb); R(0.5, -2.6, 0.5, 0.25, '#101014'); b.restore(); return; }
       poly([[-0.6, -1.1], [-0.2, -0.6], [-2.8, 1.8], [-3.2, 1.4]], '#2A6AA8'); // langer Schwanz
       const neig = pose === 'picken' ? 0.7 : pose === 'flug' ? 1.1 : 0.2;
@@ -4374,6 +4389,116 @@ const texte = it
       if (sz.mimi) mimiZeichnen(sz.mimi.x, sz.mimi.y, sz.mimi.dir);
     }
     const zwischen = (p, q, u) => p + (q - p) * u;
+    // ---------------------------------------------------------------- Im Fernseher: Herr Hausmann wird hineingesogen und springt durch die Programme
+    welt.tvreise = null; welt.suppe = null;
+    const TV = { sx: 174.75, sy: 191.25, sw: 12.5, sh: 7.25 }, TV_ENDE = 27;
+    const SUPPE_FARBEN = ['#6AD06A', '#B07AE0', '#F09A40', '#5A9AF0', '#F070B0', '#E8D040']; // grün, lila, orange, blau, pink, gelb
+    function mannFarben() {
+      const f = man.alarm && man.alarm.kleidung ? FW : HEMD_FARBEN[welt.hemd || 0];
+      if (!welt.suppe) return f;
+      const c = SUPPE_FARBEN[welt.suppe.idx % 6]; return { ...f, s: c, d: mische(c, '#000000', 0.25) };
+    }
+    function katzeVariante() { if (!welt.suppe) return null; const c = SUPPE_FARBEN[(welt.suppe.idx + 1) % 6]; return { fell: c, streifen: mische(c, '#000000', 0.35), hell: mische(c, '#FFFFFF', 0.4) }; }
+    function tvReiseStarten() {
+      if (!sonderFrei()) return;
+      if (man.alarm) { log(tr('Herr Hausmann ist gerade unterwegs.', 'Mr Hausmann is out right now.')); return; }
+      aufwecken(tr('Hm? Fernsehen? Na gut.', 'Hm? TV? All right.'));
+      man.tut = null; man.taetigkeit = null; man.folge = null; man.warte = 0;
+      man.ziel = { f: 1, x: 191, o: null, tun: 'tvsog' };
+      log(tr('Herr Hausmann schaltet den Fernseher ein …', 'Mr Hausmann switches on the TV …'));
+    }
+    const tvKanal = (t) => { const u = t - 1.5; if (u < 0 || u >= 24) return -2; const k = Math.floor(u / 8); return u - k * 8 < 0.4 && k > 0 ? -1 : k; };
+    function tvReiseBild(sx0, sy0, sw, sh) { // Bildschirminhalt, solange er drin ist
+      const r = welt.tvreise, t = spielzeit - r.t0, k = tvKanal(t), u = (t - 1.5) % 8, fuss = sy0 + sh - 0.5, sk = 0.3, mf = mannFarben();
+      b.save(); b.beginPath(); b.rect(sx0, sy0, sw, sh); b.clip();
+      const mann = (x, o) => figur(x, fuss - (o.hopp || 0), o.dir || 1, { pose: o.pose || 'steh', phase: Math.floor(spielzeit * 8) % 4, arme: o.arme || 'normal', mimik: o.mimik || 'froh', f: mf, ansicht: o.pose === 'geh' ? 'seite' : 'front' }, sk);
+      if (k < 0) { R(sx0, sy0, sw, sh, '#6A6A6A'); for (let i = 0; i < 70; i++) R(sx0 + Math.random() * sw, sy0 + Math.random() * sh, 0.5, 0.25, Math.random() < 0.5 ? '#E8E8E8' : '#2A2A2A'); }
+      else if (k === 0) { // Naturfilm mit Elefant, der ihn nass spritzt
+        R(sx0, sy0, sw, sh, '#8AC8F0'); R(sx0, sy0 + sh * 0.62, sw, sh * 0.38, '#C8B060'); R(sx0 + 1, sy0 + 0.75, 1.25, 1.25, '#FFE070');
+        const ex = sx0 + sw - 3;
+        ell(ex, fuss - 1.7, 2.1, 1.3, '#8A8A92'); ell(ex - 1.8, fuss - 2.4, 0.95, 0.9, '#8A8A92'); ell(ex - 1.3, fuss - 2.4, 0.6, 0.85, '#7A7A82');
+        R(ex - 1.3, fuss - 0.7, 0.45, 0.7, '#7A7A82'); R(ex + 1, fuss - 0.7, 0.45, 0.7, '#7A7A82'); R(ex - 2.1, fuss - 2.6, 0.25, 0.25, '#101014');
+        const sp = u > 3.5 && u < 6; R(ex - 2.9, sp ? fuss - 3.4 : fuss - 2.1, 0.4, sp ? 1.1 : 1.6, '#8A8A92'); // Rüssel
+        if (sp) for (let i = 0; i < 6; i++) { const v = ((spielzeit * 3 + i / 6) % 1); R(ex - 3 - v * 5, fuss - 3.6 - Math.sin(v * Math.PI) * 1.5 + v * 1.5, 0.35, 0.35, '#3A8AE8'); }
+        mann(sx0 + 2 + Math.min(3, u) , { pose: u < 3 ? 'geh' : 'steh', dir: 1, hopp: sp && Math.floor(spielzeit * 6) % 2 ? 0.5 : 0, arme: sp ? 'hoch' : 'normal', mimik: sp ? 'schreck' : 'froh' });
+      } else if (k === 1) { // Fußball: er schießt ein Tor
+        R(sx0, sy0, sw, sh, '#3E8A36'); for (let i = 0; i < sw; i += 2) R(sx0 + i, sy0, 1, sh, '#4E9A44');
+        R(sx0 + sw - 1, fuss - 2.6, 0.25, 2.6, '#FFFFFF'); R(sx0 + sw - 2.2, fuss - 2.6, 1.4, 0.25, '#FFFFFF'); for (let i = 0; i < 3; i++) R(sx0 + sw - 2.1 + i * 0.4, fuss - 2.4, 0.1, 2.4, 'rgba(255,255,255,0.5)');
+        const mx = sx0 + 2 + Math.min(4, u * 1.4), bx = u < 3 ? mx + 1 : Math.min(sx0 + sw - 1.6, mx + 1 + (u - 3) * 8), by = u < 3 ? fuss - 0.4 : fuss - 0.4 - Math.sin(Math.min(1, (u - 3) * 1.6) * Math.PI) * 1.2;
+        R(bx - 0.3, by - 0.3, 0.6, 0.6, '#FFFFFF'); mann(mx, { pose: u < 3 ? 'geh' : 'steh', dir: 1, arme: u > 3.6 ? 'hoch' : 'normal', hopp: u > 3.6 && Math.floor(spielzeit * 6) % 2 ? 0.5 : 0 });
+        if (u > 3.6 && Math.floor(spielzeit * 3) % 2) zText.push({ t: tr('TOR!', 'GOAL!'), x: sx0 + 2, y: sy0 + 0.5, a: 1, gross: 5 });
+      } else { // Nachrichten: er winkt neben dem Sprecher
+        R(sx0, sy0, sw, sh, '#2A4A8A'); R(sx0, sy0 + sh - 1.25, sw, 1.25, '#C83A2A'); R(sx0 + 0.5 - ((spielzeit * 3) % 4), sy0 + sh - 1, 10, 0.4, '#FFFFFF');
+        figur(sx0 + sw - 3, fuss - 1.25, -1, { pose: 'steh', mimik: redet({ start: 0, text: '' }) ? 'offen' : 'froh', f: GF({ t: '#2A2A30', T: '#4A4A52', c: '#101014', h: '#3A2A1A', H: '#5A4A3A' }), ansicht: 'front' }, sk);
+        mann(sx0 + 3, { pose: 'steh', dir: 1, arme: Math.floor(spielzeit * 3) % 2 ? 'hoch' : 'normal', mimik: 'offen', hopp: 1.25 });
+      }
+      b.restore();
+    }
+    function tvReiseZeichnen() { // Hineinsaugen und Herauspurzeln
+      const r = welt.tvreise; if (!r) return;
+      const t = spielzeit - r.t0, mf = mannFarben(), cx = TV.sx + TV.sw / 2, cy = TV.sy + TV.sh - 0.5;
+      const flug = (p, von, nach) => {
+        const x = von[0] + (nach[0] - von[0]) * p, y = von[1] + (nach[1] - von[1]) * p - Math.sin(p * Math.PI) * 6, sk = von[2] + (nach[2] - von[2]) * p;
+        b.save(); b.translate(x, y - 10 * sk); b.rotate(p * Math.PI * 2 * (nach[2] > von[2] ? -1 : 1)); b.translate(-x, -(y - 10 * sk));
+        figur(x, y, -1, { pose: 'steh', arme: 'hoch', mimik: 'schreck', f: mf, ansicht: 'front' }, sk); b.restore();
+      };
+      if (t < 1.5) { flug(t / 1.5, [191, FOOT[1], 1], [cx, cy, 0.3]); b.strokeStyle = 'rgba(160,200,255,0.6)'; b.lineWidth = 0.4; for (let i = 0; i < 3; i++) { b.beginPath(); b.arc(cx, TV.sy + TV.sh / 2, 3 + ((t * 8 + i * 3) % 9), 0, Math.PI * 2); b.stroke(); } }
+      else if (t > 25.5 && t < TV_ENDE) flug((t - 25.5) / 1.5, [cx, cy, 0.3], [193, FOOT[1], 1]);
+    }
+    function tvReiseUpdate() {
+      const r = welt.tvreise; if (!r) return;
+      const t = spielzeit - r.t0, ev = r.ev, einmal = (k, bed, fn) => { if (bed && !ev[k]) { ev[k] = true; fn(); } };
+      man.warte = Math.max(man.warte, 0.3);
+      if (t > 1.2 && t < 26) { man.x = TV.sx + TV.sw / 2; man.y = TV.sy + 4; }
+      einmal('a', t > 0.1, () => sag(tr('Huch – der Fernseher zieht mich rein!', 'Whoa – the TV is sucking me in!'), 2));
+      einmal('b', t > 2.5, () => sag(tr('Hilfe, ein Elefant!', 'Help, an elephant!'), 2.5));
+      einmal('c', t > 6.5, () => sag(tr('Brrr, jetzt bin ich ganz nass!', "Brrr, now I'm soaking wet!"), 2.5));
+      einmal('d', t > 10.5, () => sag(tr('Ich spiele in der Nationalelf!', "I'm playing for the national team!"), 2.5));
+      einmal('e', t > 18.5, () => sag(tr('Hallo Stockhausen! Ich bin im Fernsehen!', "Hello Stockhausen! I'm on TV!"), 3));
+      einmal('k', t > 2, () => { if (!katze.sprung && !katze.klettern && katze.tun !== 'schlafen') { katze.tun = null; katzeRunter(); katze.ziel = { f: 1, x: 186, h: 0, tun: 'putzen' }; } });
+      for (const [k2, tt] of [['m1', 7.5], ['m2', 15], ['m3', 22]]) einmal(k2, t > tt, () => { if (katze.f === 1 && Math.abs(katze.x - 186) < 6) kSag(tr('Miau? Wo bist du?', 'Meow? Where are you?'), 2); });
+      if (t > TV_ENDE) {
+        welt.tvreise = null; man.tut = null; man.taetigkeit = null; man.zeit = 0; man.x = 193; man.y = FOOT[1]; man.f = 1; man.warte = 2;
+        sag(tr('Uff! Das war vielleicht ein Programm!', 'Phew! That was quite a show!'), 3); log(tr('Herr Hausmann purzelt aus dem Fernseher.', 'Mr Hausmann tumbles out of the TV.'));
+        if (katze.f === 1 && Math.abs(katze.x - 186) < 8) { kSag(KSATZ.schnurr); herz(katze.x, katze.y - 8); }
+      }
+    }
+    // ---------------------------------------------------------------- Zaubersuppe: bunter Dampf, alle bekommen andere Farben, jeder Nieser wechselt sie
+    function suppeStarten() {
+      if (!sonderFrei() || welt.tvreise || welt.suppe) { if (welt.suppe) log(tr('Die Zaubersuppe wirkt doch schon!', 'The magic soup is already working!')); return; }
+      if (man.alarm) { log(tr('Herr Hausmann ist gerade unterwegs.', 'Mr Hausmann is out right now.')); return; }
+      aufwecken(tr('Hm? Eine Zaubersuppe? Gute Idee!', 'Hm? A magic soup? Good idea!'));
+      man.tut = null; man.taetigkeit = null; man.folge = null; man.warte = 0;
+      geheZu(O.herd, 'zaubersuppe');
+      log(tr('Herr Hausmann holt sein altes Zauberkochbuch hervor.', 'Mr Hausmann gets out his old magic cookbook.'));
+    }
+    function suppeUpdate() {
+      const s = welt.suppe; if (!s) return;
+      const t = spielzeit - s.t0;
+      if (t > 4 && spielzeit > s.nieser && !man.alarm && man.taetigkeit !== 'schlafen' && !welt.tvreise) {
+        s.nieser = spielzeit + 5 + Math.random() * 3; s.idx++;
+        sag(zufall(DE ? ['Hatschi!', 'Ha-ha-hatschi!', 'Hatschiii!'] : ['Atchoo!', 'Ah-ah-atchoo!', 'Atchooo!']), 1.5); if (ton.an()) ton.niesen();
+        if (s.idx === 1) log(tr('Bei jedem Nieser wechseln alle die Farbe!', 'Every sneeze changes everyone’s colour!'));
+      }
+      if (t > 45) { welt.suppe = null; sag(tr('Puh – alle wieder in normalen Farben.', 'Phew – everyone is back to normal colours.'), 3); log(tr('Der Zauberdampf ist verflogen.', 'The magic steam has cleared.')); }
+    }
+    function suppeZeichnen() {
+      if (man.taetigkeit === 'zaubersuppe') { // bunter Topf auf dem Herd
+        for (let i = 0; i < 7; i++) { const u = (spielzeit * 0.8 + i / 7) % 1; b.globalAlpha = 0.8 * (1 - u); ell(88 + Math.sin(u * 6 + i) * 2, 190 - u * 12, 0.8 + u * 1.5, 0.8 + u * 1.5, SUPPE_FARBEN[i % 6]); }
+        b.globalAlpha = 1; if (Math.floor(spielzeit * 4) % 2) R(87 + Math.random() * 3, 189, 0.4, 0.4, '#FFFFFF');
+      }
+      const s = welt.suppe; if (!s) return;
+      const t = spielzeit - s.t0;
+      b.save(); hausClip();
+      if (t < 7) { // Dampf breitet sich vom Herd aus
+        const r0 = t / 7;
+        for (let i = 0; i < 36; i++) { const a = i * 2.4, d = r0 * (60 + (i % 7) * 25); b.globalAlpha = 0.5 * (1 - r0 * 0.5); ell(88 + Math.cos(a) * d * 1.4, 186 + Math.sin(a) * d * 0.8 - r0 * 20, 6 + r0 * 10, 4 + r0 * 6, SUPPE_FARBEN[i % 6]); }
+      } else { // leichter Regenbogenschleier und Glitzer
+        b.globalAlpha = 0.11; for (let i = 0; i < 6; i++) { b.fillStyle = SUPPE_FARBEN[i]; b.fillRect(0, 24 + i * 36 + Math.sin(spielzeit * 0.5 + i) * 4, W, 36); }
+        b.globalAlpha = 1; for (let i = 0; i < 18; i++) { if ((Math.floor(spielzeit * 3) + i) % 4) continue; R(36 + (i * 83) % 250, 30 + (i * 53) % 205, 0.5, 0.5, '#FFFFFF'); }
+      }
+      b.restore(); b.globalAlpha = 1;
+    }
     // ---------------------------------------------------------------- Wetterchaos: Knopf „Nicht drücken!“ startet die Wettermaschine im Keller
     const mischen = (liste) => liste.map((v) => [Math.random(), v]).sort((a, c) => a[0] - c[0]).map((p) => p[1]);
     welt.chaos = null;
