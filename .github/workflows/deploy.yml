@@ -23,7 +23,11 @@ jobs:
   bauen:
     runs-on: ubuntu-latest
     steps:
+      # immer den neuesten Stand von main bauen – sonst kann ein verspätet gestarteter Lauf für einen älteren Commit
+      # eine neuere Veröffentlichung wieder überschreiben (ist am 02.12.2026 passiert)
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: 22
