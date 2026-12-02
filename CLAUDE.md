@@ -58,7 +58,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Haltung/Mimik/Farben einmal fein vorgezeichnet und zwischengespeichert (`figur()`, `figurMalen()`, `katzeBild()`):
   Gesicht mit Augen, Brauen, Nase, Mund, Ohr, Mimik nach Laune (froh, müde, hungrig, traurig, erschrocken beim Alarm,
   blinzeln, Mund offen beim Sprechen), Hemd mit Kragen, Knöpfen, Tasche, Gürtel, Hände; Möbel noch in halben Pixeln; Mauer, Dach und Wandeinrichtung einmal vorgezeichnet
-  (`statisch()`), Spielfeld breiter als die Textspalte; Schrift und Sprechblasen scharf auf der großen Leinwand, Größe passt sich der Bildschirmbreite an).
+  (`statisch()`), Spielfeld breiter als die Textspalte; sichtbare Welt auf Wunsch nach links verbreitert (`L` = 80, `XL` = −80, `WV` = 400 breit, Leinwand 1600×960 bzw. 3200×1920): das Haus bleibt bei x 30–290, links davon freie Fläche mit Landschaft, Feldern, Dorfhäusern und Garten für neue Ideen; Gäste kommen von `RAUS_X` (−95), Fahrzeuge fahren über die ganze Breite; Schrift und Sprechblasen scharf auf der großen Leinwand, Größe passt sich der Bildschirmbreite an).
   Männchen „Herr Hausmann“ (EN „Mr Hausmann“) mit Bedürfnissen lebt seinen Tag (kochen, essen, lesen, fernsehen, basteln, duschen, schlafen; Schlafenszeit
   22:30–6:30 Uhr), Sprechblasen (Wetter, Gradzahl, Jahreszeit/Fest, Laune – keine Termine, Wunsch des Seiteninhabers). Mitmachen: Gegenstände anklicken, Essen hinstellen, Licht, Anklopfen, Brief (Antwort aus
   festen Sätzen, nichts wird gesendet/gespeichert), Dorfzeitung. Echtes Wetter (`src/data/wetter.json`), Sonnenstand
