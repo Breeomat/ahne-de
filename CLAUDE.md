@@ -243,7 +243,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   („Kikeriki!“, `kraehen`, `ton.kraehen`), Pieps antwortet. Arbeiten draußen (`man.alarm` mit `art: 'draussen'`,
   `DRAUSSEN`, `draussenStarten`, `draussenUpdate`, Requisiten `draussenVorne`): Auto waschen (Schaum, Eimer, danach Glanz),
   Reifen wechseln (Winter-/Sommerreifen), am Motor schrauben (Haube offen), Eier holen (Korb, danach Rührei wenn hungrig),
-  Hühner füttern (Körner, Hühner laufen herbei). Von selbst (`draussenAuto`: Eier 7–10:30, Füttern vormittags und
+  Hühner füttern (Futterschale in der Hand, wirft mit erhobenem Arm alle 1,6 s einen Fächer Körner, die auf der Wiese liegen bleiben; Hühner laufen herbei). Von selbst (`draussenAuto`: Eier 7–10:30, Füttern vormittags und
   nachmittags, Garage gelegentlich) oder per Knopf („In die Garage“, „Eier holen“, „Hühner füttern“; Gruppe „Tiere“).
   Nachbarschaftshilfe (Gast `hilfe`, höchstens einmal am Tag, 9–18 Uhr, auch per Besuch-Knopf „Nachbar braucht Hilfe“):
   Der Nachbar klingelt und bittet um Hilfe (`hilfeTuer`), Herr Hausmann geht links hinaus (`man.alarm` mit `art: 'hilfe'`),

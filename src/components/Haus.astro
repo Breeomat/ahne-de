@@ -1497,7 +1497,7 @@ const texte = it
       else if (tanzt) { hopp = Math.floor(welt.t * 4) % 2; dir = Math.floor(welt.t * 2) % 2 ? 1 : -1; arme = hopp === 1; dx = Math.floor(welt.t * 2) % 2 ? 1.5 : -1.5; }
       if (t === 'gymnastik' && !man.laeuft) { arme = Math.floor(welt.t * 2.5) % 2 === 0; hopp = arme ? 1 : 0; } // Hampelmann
       const geht = man.laeuft || schrittBein, schaukel = t === 'ausruhen' && man.tut === O.schaukel ? Math.round(Math.sin(welt.t * 3)) : 0;
-      const haende = man.alarm && man.alarm.art === 'draussen' && man.alarm.phase === 'tun' ? 'vorn' : t === 'show' ? 'vorn' : t === 'toilette' && !schlafenszeit() ? 'vorn' : t === 'maschine' ? 'hoch' : man.schlafwandel && man.laeuft ? 'vorn' : ['aufraeumen', 'tee', 'fahrrad', 'einraeumen', 'eis', 'backen', 'kaffeemaschine', 'drucken', 'globus', 'umziehen', 'spieluhr', 'sessellesen', 'puzzle', 'fische', 'lesen', 'zeitung', 'lesebrief', 'arbeiten', 'abwaschen', 'giessen', 'naschen', 'milch', 'basteln', 'kochen', 'saugen', 'truhe', 'eisenbahn', 'pferd'].includes(t) ? 'vorn' : arme ? 'hoch' : 'normal';
+      const haende = man.alarm && man.alarm.art === 'draussen' && man.alarm.phase === 'tun' ? (man.alarm.aufgabe === 'huehner' && spielzeit - (man.alarm.wurfAb || -9) < 0.35 ? 'hoch' : 'vorn') : t === 'show' ? 'vorn' : t === 'toilette' && !schlafenszeit() ? 'vorn' : t === 'maschine' ? 'hoch' : man.schlafwandel && man.laeuft ? 'vorn' : ['aufraeumen', 'tee', 'fahrrad', 'einraeumen', 'eis', 'backen', 'kaffeemaschine', 'drucken', 'globus', 'umziehen', 'spieluhr', 'sessellesen', 'puzzle', 'fische', 'lesen', 'zeitung', 'lesebrief', 'arbeiten', 'abwaschen', 'giessen', 'naschen', 'milch', 'basteln', 'kochen', 'saugen', 'truhe', 'eisenbahn', 'pferd'].includes(t) ? 'vorn' : arme ? 'hoch' : 'normal';
       const ans = geht ? 'seite' : blase && spielzeit < blase.bis ? 'front' : 'dreiviertel';
       figur(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, { pose: sitzt ? 'sitz' : geht ? 'geh' : 'steh', schritt: Math.floor(man.schritt) % 2, phase: Math.floor(man.schritt * 2) % 4, arme: haende, mimik: mannMimik(), f: farben, ansicht: ans });
       einsatzKleidung(x + schaukel + dx, fy - (sitzt ? 3 : 0) - hopp, dir, sitzt);
@@ -4638,7 +4638,12 @@ const texte = it
         if (a.aufgabe === 'reifen') { einmal('a', t > 2, () => sag(tr('Erst die Radmuttern lösen …', 'First loosen the wheel nuts …'), 3)); if (ton.an() && Math.random() < dt * 1.5) ton.klack(); einmal('b', t > d.dauer - 2, () => sag(SCHNEE || JAHRESZEIT === 'winter' || JAHRESZEIT === 'herbst' ? tr('Winterreifen sind drauf.', 'Winter tyres are on.') : tr('Sommerreifen sind drauf.', 'Summer tyres are on.'), 3)); }
         if (a.aufgabe === 'motor') { einmal('a', t > 2, () => sag(tr('Aha, da ist eine Schraube locker!', "Aha, there's a loose screw!"), 3)); einmal('b', t > d.dauer - 2, () => { sag(tr('Läuft wieder rund!', 'Running smoothly again!'), 2.5); if (ton.an()) ton.motor(); }); }
         if (a.aufgabe === 'eier') { einmal('a', t > 2, () => { const n = welt.eier; welt.eier = 0; man.korb = n; sag(tr(`${n} frische Eier!`, `${n} fresh eggs!`), 3); log(tr(`Herr Hausmann holt ${n} Eier aus dem Hühnerstall.`, `Mr Hausmann collects ${n} eggs from the henhouse.`)); }); if (ton.an() && Math.random() < dt) ton.gackern(); }
-        if (a.aufgabe === 'huehner') { einmal('a', t > 0.5, () => sag(tr('Put, put, put!', 'Chook, chook, chook!'), 3)); if (ton.an() && Math.random() < dt * 2) ton.gackern(); }
+        if (a.aufgabe === 'huehner') {
+          einmal('a', t > 0.5, () => sag(tr('Put, put, put!', 'Chook, chook, chook!'), 3)); if (ton.an() && Math.random() < dt * 2) ton.gackern();
+          const wurf = Math.floor((t - 0.8) / 1.6); // alle 1,6 s ein Wurf mit erhobenem Arm
+          if (t > 0.8 && wurf !== a.letzterWurf && a.zeit > 1) { a.letzterWurf = wurf; a.wurfAb = spielzeit; a.koerner = a.koerner || [];
+            for (let i = 0; i < 9; i++) a.koerner.push({ x0: man.x - 4, y0: 199, vx: -(5 + Math.random() * 14), vy: -(4 + Math.random() * 5), t0: spielzeit }); }
+        }
         if (a.zeit <= 0) { a.phase = 'rein'; g.torZiel = 0; a.wege = [[17, 214], [24, 208], [44, 208]]; }
         return true;
       }
@@ -4659,7 +4664,14 @@ const texte = it
       if (a.aufgabe === 'waschen') { R(x + 2, y - 2.5, 2.5, 2.5, '#3A8AE8'); R(x + 2, y - 2.5, 2.5, 0.4, '#5AAAF8'); R(hx, y - 10, 2, 1.5, '#F8D040'); for (let i = 0; i < 8; i++) { const u = (spielzeit * 0.7 + i / 8) % 1; b.fillStyle = `rgba(255,255,255,${0.9 - u * 0.6})`; b.beginPath(); b.arc(GAR.park + 3 + i * 2.8, y - 6 - Math.sin(i * 1.7) * 2 - u * 2, 0.6 + (i % 3) * 0.25, 0, Math.PI * 2); b.fill(); } for (let i = 0; i < 4; i++) R(GAR.park + 4 + i * 5, y - 2 + ((spielzeit * 6 + i * 0.3) % 2), 0.25, 0.5, '#8AD8F0'); }
       if (a.aufgabe === 'reifen') { b.fillStyle = '#1A1A1A'; b.beginPath(); b.arc(x + 3, y - 1.8, 1.8, 0, Math.PI * 2); b.fill(); R(x + 2.6, y - 2.2, 0.8, 0.8, '#8A8A92'); b.save(); b.translate(hx + 1, y - 9); b.rotate(Math.sin(spielzeit * 6) * 0.6); R(-0.2, 0, 0.4, 2.5, '#A8A8B0'); b.restore(); }
       if (a.aufgabe === 'motor') { R(hx, y - 10.5, 1.2, 0.4, '#A8A8B0'); if (Math.floor(spielzeit * 2) % 3 === 0) { b.fillStyle = 'rgba(200,200,205,0.5)'; b.beginPath(); b.arc(GAR.park + 2, y - 10 - (spielzeit % 1) * 3, 1 + (spielzeit % 1), 0, Math.PI * 2); b.fill(); } }
-      if (a.aufgabe === 'huehner') for (let i = 0; i < 8; i++) { const u = (spielzeit * 1.2 + i / 8) % 1; R(hx - u * 8 - (i % 3), y - 9 + u * u * 9, 0.4, 0.4, '#E8C040'); }
+      if (a.aufgabe === 'huehner') {
+        if (spielzeit - (a.wurfAb || -9) >= 0.35) { R(hx - 1, y - 9.75, 3.5, 1.5, '#B88A4A'); R(hx - 1, y - 9.75, 3.5, 0.4, '#8A6A3A'); for (let i = 0; i < 4; i++) R(hx - 0.5 + i * 0.75, y - 10.1, 0.4, 0.4, '#E8C040'); } // Futterschale
+        for (const k of a.koerner || []) {
+          const tt = spielzeit - k.t0, yy = Math.min(214 - 0.4, k.y0 + k.vy * tt + 11 * tt * tt), xx = k.x0 + k.vx * Math.min(tt, k.lande || 9);
+          if (yy >= 213.6 && !k.lande) k.lande = tt;
+          R(xx, yy, 0.4, 0.4, '#E8C040');
+        }
+      }
     }
     // ---------------------------------------------------------------- Wetterchaos: Knopf „Nicht drücken!“ startet die Wettermaschine im Keller
     const mischen = (liste) => liste.map((v) => [Math.random(), v]).sort((a, c) => a[0] - c[0]).map((p) => p[1]);
