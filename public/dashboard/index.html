@@ -63,6 +63,17 @@ select option{background:#14172a}
 .abfuhr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--linie)}
 .abfuhr .wann{color:var(--leise);white-space:nowrap}
 .tonne{display:inline-block;width:.7em;height:.85em;border-radius:2px 2px 3px 3px;margin-right:.5em;vertical-align:-.05em;background:#8a8f99}
+.warnung{border-radius:12px;padding:10px 14px;margin-bottom:10px;border:1px solid}
+.warnung:last-child{margin-bottom:0}
+.warnung .w-titel{font-weight:700}
+.warnung .w-zeit{font-size:.85rem;opacity:.85}
+.warnung .w-text{margin:6px 0 0;font-size:.92rem;color:#dfe2f5}
+.warnung.s1{background:rgb(255 235 59 / .12);border-color:rgb(255 235 59 / .5);color:#fff3a0}
+.warnung.s2{background:rgb(255 152 0 / .14);border-color:rgb(255 152 0 / .55);color:#ffc870}
+.warnung.s3{background:rgb(244 67 54 / .16);border-color:rgb(244 67 54 / .6);color:#ff9a90}
+.warnung.s4{background:rgb(156 39 176 / .2);border-color:rgb(186 104 200 / .7);color:#e3a8f0}
+.ruhig{color:var(--leise)}
+.quelle{color:var(--leise);font-size:.75rem;margin-top:8px}
 .hinweise{color:var(--warn);font-size:.85rem;margin:0 0 12px}
 .abmelden{background:transparent;border:1px solid var(--linie);border-radius:999px;color:var(--leise);padding:4px 12px;cursor:pointer;font-size:.85rem}
 .abmelden:hover{color:var(--text);border-color:rgb(232 194 90 / .5)}
@@ -140,6 +151,16 @@ const KACHELN = [
     if (!D.notiz) return "";
     const absaetze = Array.isArray(D.notiz) ? D.notiz : String(D.notiz).split(/\n\s*\n/); // ein Absatz je Thema bzw. Tag
     return `<section class="kachel glas breit"><h2>Heute im Überblick</h2>${absaetze.map(a => `<p class="notiz">${esc(a)}</p>`).join("")}</section>`;
+  },
+  function warnungen(D) {
+    if (!("warnungen" in D) || D.warnungen === null) return "";
+    const zeit = ms => ms ? new Date(ms).toLocaleString("de-DE", {weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : "";
+    const inhalt = D.warnungen.length ? D.warnungen.map(w => `<div class="warnung s${Math.min(4, Math.max(1, w.stufe))}">
+      <div class="w-titel">${w.vorab ? "Vorabinformation: " : ""}${esc(w.titel)}</div>
+      <div class="w-zeit">${w.von ? "ab " + esc(zeit(w.von)) : ""}${w.bis ? " bis " + esc(zeit(w.bis)) : ""}</div>
+      ${w.text ? `<p class="w-text">${esc(w.text)}</p>` : ""}${w.hinweis ? `<p class="w-text">${esc(w.hinweis)}</p>` : ""}</div>`).join("")
+      : `<div class="ruhig">Derzeit keine Warnungen für den Vogelsbergkreis.</div>`;
+    return `<section class="kachel glas breit"><h2>Unwetterwarnungen</h2>${inhalt}<div class="quelle">Quelle: Deutscher Wetterdienst</div></section>`;
   },
   function wetter(D) {
     if (!D.wetter || !D.wetter.length) return "";

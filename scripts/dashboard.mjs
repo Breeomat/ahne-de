@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Dashboard (/dashboard/, passwortgeschützt wie /unterlagen/) – läuft in GitHub Actions vor dem Build (deploy.yml).
 // Sammelt die Inhalte (Termine der nächsten 3 Tage aus dem iCloud-Kalender, Dorftermine von stockhausen-online, Wetter für
-// 3 Tage, Müllabfuhr der nächsten 14 Tage und eine kurze Tageszusammenfassung von Claude) und verschlüsselt
+// 3 Tage, Unwetterwarnungen des DWD, Müllabfuhr der nächsten 14 Tage und eine kurze Tageszusammenfassung von Claude) und verschlüsselt
 // sie mit dem Passwort im selben Format wie die Unterlagen (v2: zufälliger Datenschlüssel, mit PBKDF2/AES-GCM je Passwort
 // verpackt) nach public/dashboard/daten.enc.json (nicht eingecheckt). Die Seite entschlüsselt erst im Browser.
 //
@@ -23,6 +23,8 @@ import { z } from 'zod';
 const ZIEL = new URL('../public/dashboard/daten.enc.json', import.meta.url);
 const ORT = { lat: 50.5615, lon: 9.4445, name: 'Stockhausen' };
 const TAGE = 3, RUNDEN = 600000, TZ = 'Europe/Berlin', MUELL_TAGE = 14;
+// Unwetterwarnungen des Deutschen Wetterdienstes: öffentliche Warnliste (JSONP), Warngebiet Vogelsbergkreis
+const DWD_URL = 'https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json', DWD_KREIS = '106535000';
 // Abfallkalender Herbstein (mein-abfallkalender.online) für Stockhausen – die Adresse darf öffentlich sein (Wunsch des Seiteninhabers)
 const MUELL_URL = 'https://herbstein.mein-abfallkalender.online/ical.ics?sid=10719&cd=inline&ft=6&fu=webcal_apple_ical&fp=next_30&wids=850,187,205,223&uid=12854&pwid=d28010027f&cid=33';
 const zeilen = (s) => (s || '').split(/\r?\n/).map((z) => z.trim()).filter(Boolean);
@@ -116,6 +118,17 @@ async function kalender(url, tage = TAGE) {
   }
   return termine;
 }
+async function dwdWarnungen() {
+  const a = await fetch(DWD_URL); if (!a.ok) throw new Error(`HTTP ${a.status}`);
+  const text = await a.text(), json = JSON.parse(text.slice(text.indexOf('(') + 1, text.lastIndexOf(')')));
+  const jetzt = Date.now();
+  const gebiet = (liste) => liste?.[DWD_KREIS] || Object.values(liste || {}).find((v) => /vogelsberg/i.test(v?.[0]?.regionName || '')) || []; // Nummer, sonst Gebietsname
+  return [...gebiet(json.warnings).map((w) => ({ ...w, vorab: false })), ...gebiet(json.vorabInformation).map((w) => ({ ...w, vorab: true }))]
+    .filter((w) => !w.end || w.end > jetzt)
+    .sort((x, y) => (y.level || 0) - (x.level || 0) || (x.start || 0) - (y.start || 0))
+    .map((w) => ({ stufe: w.level || 1, ereignis: w.event || '', titel: w.headline || w.event || 'Warnung', text: w.description || '', hinweis: w.instruction || '',
+      von: w.start || null, bis: w.end || null, gebiet: w.regionName || '', vorab: w.vorab }));
+}
 async function wetter() {
   const url = new URL('https://api.open-meteo.com/v1/forecast');
   url.search = new URLSearchParams({ latitude: ORT.lat, longitude: ORT.lon, timezone: TZ, forecast_days: String(TAGE),
@@ -135,6 +148,7 @@ const ordnen = (liste) => { liste.sort((a, b) => a.tag.localeCompare(b.tag) || (
 ordnen(daten.termine);
 try { daten.dorf = ordnen(await kalender('https://stockhausen-online.de/termine.ics')); } catch (e) { daten.dorf = []; daten.fehler.push('Dorftermine nicht erreichbar: ' + e.message); }
 try { daten.wetter = await wetter(); } catch (e) { daten.fehler.push('Wetter nicht erreichbar: ' + e.message); }
+try { daten.warnungen = await dwdWarnungen(); } catch (e) { daten.warnungen = null; daten.fehler.push('DWD-Warnungen nicht erreichbar: ' + e.message); }
 try { daten.muell = ordnen(await kalender(MUELL_URL, MUELL_TAGE)).map((t) => ({ tag: t.tag, art: t.titel })); } catch (e) { daten.muell = []; daten.fehler.push('Abfallkalender nicht erreichbar: ' + e.message); }
 
 // ---- Tageszusammenfassung („Heute im Überblick“) von Claude
@@ -149,12 +163,13 @@ if (process.env.ANTHROPIC_API_KEY) {
         'Zusammenfassung „Heute im Überblick“, damit er gut durch den Tag kommt. Sprich ihn mit du an. Gliedere in Absätze: je Thema ' +
         'bzw. Tag ein eigener Absatz (in dieser Reihenfolge, nur wenn es etwas zu sagen gibt: Wetter, heute, morgen, übermorgen, ' +
         'Dorf, Müll), jeder Absatz 1 bis 2 kurze Sätze, insgesamt höchstens 6 Absätze. Inhalt: das Wetter heute ' +
-        '(und morgen nur, wenn es wichtig ist, z. B. Regen, Schnee, Glätte, Sturm, starke Temperaturänderung), seine Termine heute ' +
+        '(und morgen nur, wenn es wichtig ist, z. B. Regen, Schnee, Glätte, Sturm, starke Temperaturänderung) – gibt es Unwetterwarnungen ' +
+        'des DWD, nenne sie im Wetter-Absatz zuerst mit Zeitraum –, seine Termine heute ' +
         'mit Uhrzeit, danach kurz, was morgen und übermorgen ansteht, und Termine im Dorf, falls es welche gibt. Müllabfuhr: wird ' +
         'morgen etwas abgeholt, erinnere daran, die Tonne heute Abend rauszustellen; wird heute abgeholt, sag es. Ton: sachlich, ' +
         'freundlich, knapp. Verwende nur die gelieferten Daten, erfinde nichts (keine Personen, Orte, Zeiten, Zahlen). Steht nichts ' +
         'an, sag das. Kein Markdown, keine Emojis, keine Überschrift, kein Datum am Anfang.',
-      messages: [{ role: 'user', content: JSON.stringify({ heute, wochentag: new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long' }).format(new Date()), wetter: daten.wetter, meine_termine: daten.termine, dorftermine: daten.dorf, muellabfuhr_naechste_tage: daten.muell.filter((m) => m.tag <= tagPlus(heute, TAGE)) }) }],
+      messages: [{ role: 'user', content: JSON.stringify({ heute, wochentag: new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long' }).format(new Date()), wetter: daten.wetter, meine_termine: daten.termine, dorftermine: daten.dorf, dwd_warnungen: (daten.warnungen || []).map(({ titel, von, bis, stufe }) => ({ titel, stufe, von: von && new Date(von).toLocaleString('de-DE', { timeZone: TZ }), bis: bis && new Date(bis).toLocaleString('de-DE', { timeZone: TZ }) })), muellabfuhr_naechste_tage: daten.muell.filter((m) => m.tag <= tagPlus(heute, TAGE)) }) }],
     });
     if (antwort.parsed_output && antwort.stop_reason !== 'refusal') daten.notiz = antwort.parsed_output.absaetze.map((a) => a.trim()).filter(Boolean);
   } catch (e) { daten.fehler.push('Zusammenfassung nicht möglich: ' + e.message); }
@@ -175,4 +190,4 @@ const iv = crypto.getRandomValues(new Uint8Array(12));
 const paket = { v: 2, runden: RUNDEN, zugaenge, iv: b64(iv), daten: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, datenKey, new TextEncoder().encode(JSON.stringify(daten)))) };
 mkdirSync(new URL('.', ZIEL), { recursive: true });
 writeFileSync(ZIEL, JSON.stringify(paket));
-console.log(`Dashboard: ${daten.termine.length} Termine, ${daten.dorf.length} Dorftermine, ${daten.muell.length} Abfuhrtermine, ${daten.wetter.length} Wettertage${daten.notiz ? ', Zusammenfassung' : ''} verschlüsselt${daten.fehler.length ? ' – Hinweise: ' + daten.fehler.join(' | ') : ''}.`);
+console.log(`Dashboard: ${daten.termine.length} Termine, ${daten.dorf.length} Dorftermine, ${daten.muell.length} Abfuhrtermine, ${daten.warnungen ? daten.warnungen.length : '–'} DWD-Warnungen, ${daten.wetter.length} Wettertage${daten.notiz ? ', Zusammenfassung' : ''} verschlüsselt${daten.fehler.length ? ' – Hinweise: ' + daten.fehler.join(' | ') : ''}.`);
