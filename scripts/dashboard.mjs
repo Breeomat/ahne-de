@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Dashboard (/dashboard/, passwortgeschützt wie /unterlagen/) – läuft in GitHub Actions vor dem Build (deploy.yml).
-// Sammelt die Inhalte (bisher: Termine der nächsten 3 Tage aus dem iCloud-Kalender, Wetter für 3 Tage) und verschlüsselt
+// Sammelt die Inhalte (Termine der nächsten 3 Tage aus dem iCloud-Kalender, Dorftermine von stockhausen-online, Wetter für
+// 3 Tage und eine kurze Tageszusammenfassung von Claude) und verschlüsselt
 // sie mit dem Passwort im selben Format wie die Unterlagen (v2: zufälliger Datenschlüssel, mit PBKDF2/AES-GCM je Passwort
 // verpackt) nach public/dashboard/daten.enc.json (nicht eingecheckt). Die Seite entschlüsselt erst im Browser.
 //
@@ -8,12 +9,16 @@
 //   DASHBOARD_PASSWORT   – dasselbe Passwort wie bei den Unterlagen (mehrere Passwörter: je Zeile eines)
 //   ICLOUD_KALENDER_URL  – geheime Adresse des freigegebenen iCloud-Kalenders (webcal://p…-caldav.icloud.com/published/2/…);
 //                          mehrere Kalender: je Zeile eine Adresse
+//   ANTHROPIC_API_KEY    – für die Tageszusammenfassung (ohne Schlüssel keine Zusammenfassung; die Termine gehen dabei an die Claude-API)
 // Ohne Passwort wird nichts erzeugt (die Seite meldet dann „noch keine Daten“). Fehler beim Kalender oder Wetter
 // verhindern die Veröffentlichung nicht.
 //
 //   DASHBOARD_PASSWORT=… ICLOUD_KALENDER_URL=… node scripts/dashboard.mjs
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
+import Anthropic from '@anthropic-ai/sdk';
+import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
+import { z } from 'zod';
 
 const ZIEL = new URL('../public/dashboard/daten.enc.json', import.meta.url);
 const ORT = { lat: 50.5615, lon: 9.4445, name: 'Stockhausen' };
@@ -124,9 +129,30 @@ const daten = { stand: new Date().toISOString(), ort: ORT.name, tage: Array.from
 const kalenderUrls = zeilen(process.env.ICLOUD_KALENDER_URL);
 if (!kalenderUrls.length) daten.fehler.push('Kein Kalender eingerichtet (Secret ICLOUD_KALENDER_URL).');
 for (const u of kalenderUrls) { try { daten.termine.push(...await kalender(u)); } catch (e) { daten.fehler.push('Kalender nicht erreichbar: ' + e.message); } }
-daten.termine.sort((a, b) => a.tag.localeCompare(b.tag) || (a.ganztag ? -1 : b.ganztag ? 1 : a.zeit - b.zeit));
-daten.termine.forEach((t) => delete t.zeit);
+const ordnen = (liste) => { liste.sort((a, b) => a.tag.localeCompare(b.tag) || (a.ganztag ? -1 : b.ganztag ? 1 : a.zeit - b.zeit)); liste.forEach((t) => delete t.zeit); return liste; };
+ordnen(daten.termine);
+try { daten.dorf = ordnen(await kalender('https://stockhausen-online.de/termine.ics')); } catch (e) { daten.dorf = []; daten.fehler.push('Dorftermine nicht erreichbar: ' + e.message); }
 try { daten.wetter = await wetter(); } catch (e) { daten.fehler.push('Wetter nicht erreichbar: ' + e.message); }
+
+// ---- Tageszusammenfassung („Heute im Überblick“) von Claude
+if (process.env.ANTHROPIC_API_KEY) {
+  try {
+    const antwort = await new Anthropic().messages.parse({
+      model: 'claude-opus-5-5',
+      max_tokens: 2000,
+      output_config: { effort: 'low', format: zodOutputFormat(z.object({ text: z.string().describe('Zusammenfassung auf Deutsch, 2 bis 4 Sätze') })) },
+      system:
+        'Du schreibst für das private Dashboard von Marc aus Stockhausen (Ortsteil von Herbstein im Vogelsberg) eine kurze ' +
+        'Zusammenfassung „Heute im Überblick“, damit er gut durch den Tag kommt. Sprich ihn mit du an. Inhalt: das Wetter heute ' +
+        '(und morgen nur, wenn es wichtig ist, z. B. Regen, Schnee, Glätte, Sturm, starke Temperaturänderung), seine Termine heute ' +
+        'mit Uhrzeit, danach kurz, was morgen und übermorgen ansteht, und Termine im Dorf, falls es welche gibt. Ton: sachlich, ' +
+        'freundlich, knapp. Verwende nur die gelieferten Daten, erfinde nichts (keine Personen, Orte, Zeiten, Zahlen). Steht nichts ' +
+        'an, sag das. Kein Markdown, keine Emojis, keine Überschrift, kein Datum am Anfang.',
+      messages: [{ role: 'user', content: JSON.stringify({ heute, wochentag: new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long' }).format(new Date()), wetter: daten.wetter, meine_termine: daten.termine, dorftermine: daten.dorf }) }],
+    });
+    if (antwort.parsed_output && antwort.stop_reason !== 'refusal') daten.notiz = antwort.parsed_output.text.trim();
+  } catch (e) { daten.fehler.push('Zusammenfassung nicht möglich: ' + e.message); }
+}
 
 // ---- verschlüsseln (Format v2 wie die Unterlagen)
 const b64 = (buf) => Buffer.from(buf).toString('base64');
@@ -143,4 +169,4 @@ const iv = crypto.getRandomValues(new Uint8Array(12));
 const paket = { v: 2, runden: RUNDEN, zugaenge, iv: b64(iv), daten: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, datenKey, new TextEncoder().encode(JSON.stringify(daten)))) };
 mkdirSync(new URL('.', ZIEL), { recursive: true });
 writeFileSync(ZIEL, JSON.stringify(paket));
-console.log(`Dashboard: ${daten.termine.length} Termine, ${daten.wetter.length} Wettertage verschlüsselt${daten.fehler.length ? ' – Hinweise: ' + daten.fehler.join(' | ') : ''}.`);
+console.log(`Dashboard: ${daten.termine.length} Termine, ${daten.dorf.length} Dorftermine, ${daten.wetter.length} Wettertage${daten.notiz ? ', Zusammenfassung' : ''} verschlüsselt${daten.fehler.length ? ' – Hinweise: ' + daten.fehler.join(' | ') : ''}.`);

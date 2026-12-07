@@ -296,7 +296,10 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   `daten.enc.json` erst im Browser (Format v2 wie die Unterlagen: zufälliger Datenschlüssel, je Passwort mit PBKDF2
   600 000 Runden/AES-GCM verpackt). Die Datei erzeugt `scripts/dashboard.mjs` im Workflow vor dem Build (nicht eingecheckt,
   `.gitignore`): Termine der nächsten 3 Tage aus dem iCloud-Kalender (geheime Freigabe-Adresse, Serientermine mit
-  RRULE/EXDATE, ganztägige Termine) und Wetter für 3 Tage (Open-Meteo, Tageswerte). Braucht die Repository-Secrets
+  RRULE/EXDATE, ganztägige Termine), Dorftermine von stockhausen-online (eigene Kachel „Im Dorf“), Wetter für 3 Tage
+  (Open-Meteo, Tageswerte) und oben „Heute im Überblick“: 2–4 Sätze von Claude (`claude-opus-5-5`, strukturierte Ausgabe,
+  nur aus den gelieferten Daten; braucht das vorhandene Secret `ANTHROPIC_API_KEY`, dabei gehen Termine und Wetter an die
+  Claude-API). Braucht die Repository-Secrets
   `DASHBOARD_PASSWORT` (dasselbe Passwort wie bei den Unterlagen; mehrere je Zeile) und `ICLOUD_KALENDER_URL` (mehrere
   Kalender je Zeile). Ohne Passwort-Secret keine Daten. Aktualisiert bei jedem Push und nachts mit dem Zeitplan.
 - „Wärmepumpen live“ (Seitenfuß, `Basis.astro`): Link auf das lokale Dashboard http://192.168.178.95:8080/ – nur im

@@ -36,7 +36,7 @@ select option{background:#14172a}
 #tor button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:12px;background:var(--verlauf);background-size:200% 100%;color:#1a1405;font-weight:700;cursor:pointer;transition:background-position .6s}
 #tor button:hover{background-position:100% 0}
 .fehler{color:#ff9a9a;min-height:1.5em;margin:8px 0 0;font-size:.9rem}
-.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;padding-bottom:48px}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;padding-bottom:48px}
 .kachel{border-radius:18px;padding:18px 20px}
 .kachel h2{margin:0 0 12px;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .kachel h2::before{content:'';display:inline-block;width:.5em;height:.5em;margin-right:.5em;border-radius:50%;background:var(--verlauf);box-shadow:0 0 10px rgb(242 210 122 / .7);vertical-align:.08em}
@@ -55,6 +55,8 @@ select option{background:#14172a}
 .wtag .temp span{color:var(--leise);font-weight:500}
 .wtag .klein{color:var(--leise);font-size:.8rem;line-height:1.45}
 @media (max-width:420px){.wetter{grid-template-columns:1fr}.wtag{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:10px}}
+.breit{grid-column:1/-1}
+.notiz{margin:0;font-size:1.05rem;line-height:1.65}
 .hinweise{color:var(--warn);font-size:.85rem;margin:0 0 12px}
 .abmelden{background:transparent;border:1px solid var(--linie);border-radius:999px;color:var(--leise);padding:4px 12px;cursor:pointer;font-size:.85rem}
 .abmelden:hover{color:var(--text);border-color:rgb(232 194 90 / .5)}
@@ -119,24 +121,33 @@ function wetterArt(c) {
   if (c >= 95) return ["⛈️", "Gewitter"]; return ["🌡️", "Wetter"];
 }
 
+function terminListe(D, liste) {
+  return (D.tage || []).map(t => {
+    const n = tagName(t), heute = liste.filter(x => x.tag === t);
+    return `<div class="tag">${n.rel} <span>· ${n.lang}</span></div>` + (heute.length ? heute.map(x => `<div class="termin">
+      <div class="zeit">${x.ganztag ? "ganztägig" : esc(x.beginn) + (x.ende ? "–" + esc(x.ende) : "")}</div>
+      <div><div>${esc(x.titel)}</div>${x.ort ? `<div class="ort">${esc(x.ort)}</div>` : ""}</div></div>`).join("") : `<div class="leer">Keine Termine</div>`);
+  }).join("");
+}
 const KACHELN = [
+  function ueberblick(D) {
+    if (!D.notiz) return "";
+    return `<section class="kachel glas breit"><h2>Heute im Überblick</h2><p class="notiz">${esc(D.notiz)}</p></section>`;
+  },
   function wetter(D) {
     if (!D.wetter || !D.wetter.length) return "";
-    return `<section class="kachel glas"><h2>Wetter in ${esc(D.ort || "Stockhausen")}</h2><div class="wetter">${D.wetter.map(w => {
+    return `<section class="kachel glas breit"><h2>Wetter in ${esc(D.ort || "Stockhausen")}</h2><div class="wetter">${D.wetter.map(w => {
       const [sym, art] = wetterArt(w.code), n = tagName(w.tag);
       return `<div class="wtag"><div class="name">${n.rel}</div><div class="symbol" title="${art}">${sym}</div><div><div class="temp">${w.max}° <span>/ ${w.min}°</span></div>
         <div class="klein">${art}<br>${w.regenWahrsch ?? 0} % · ${String(w.regen).replace(".", ",")} mm<br>Wind bis ${w.wind} km/h<br>☀ ${w.aufgang} – ${w.untergang}</div></div></div>`;
     }).join("")}</div></section>`;
   },
   function termine(D) {
-    const tage = D.tage || [];
-    const html = tage.map(t => {
-      const n = tagName(t), liste = (D.termine || []).filter(x => x.tag === t);
-      return `<div class="tag">${n.rel} <span>· ${n.lang}</span></div>` + (liste.length ? liste.map(x => `<div class="termin">
-        <div class="zeit">${x.ganztag ? "ganztägig" : esc(x.beginn) + (x.ende ? "–" + esc(x.ende) : "")}</div>
-        <div><div>${esc(x.titel)}</div>${x.ort ? `<div class="ort">${esc(x.ort)}</div>` : ""}</div></div>`).join("") : `<div class="leer">Keine Termine</div>`);
-    }).join("");
-    return `<section class="kachel glas"><h2>Termine · nächste 3 Tage</h2>${html}</section>`;
+    return `<section class="kachel glas"><h2>Meine Termine · nächste 3 Tage</h2>${terminListe(D, D.termine || [])}</section>`;
+  },
+  function dorf(D) {
+    if (!D.dorf) return "";
+    return `<section class="kachel glas"><h2>Im Dorf · nächste 3 Tage</h2>${terminListe(D, D.dorf)}</section>`;
   },
 ];
 
