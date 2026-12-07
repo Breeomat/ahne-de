@@ -291,7 +291,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Verdichter zu der Uhrzeit lief, Leuchtfarbe nach Betriebsart – Wiedergabe, keine Live-Anzeige. Ohne Dashboard-Skript
   nur die Tagesauswertung des Vortags (`waermepumpen_auswertung.py`) als index.html. `noindex`, nicht in der
   Sitemap, keine IP-Adressen. Die Dateien nicht von Hand bearbeiten, sie werden jede Nacht überschrieben.
-- Dashboard (/dashboard/, versteckt, kein Link, `noindex`): passwortgeschützt mit demselben Passwort wie /unterlagen/.
+- Dashboard (/dashboard/, Link im Seitenfuß neben „Unterlagen“ mit `rel="nofollow"`, `noindex`): passwortgeschützt mit demselben Passwort wie /unterlagen/.
   `public/dashboard/index.html` (Stil wie die Unterlagen, Kacheln in `KACHELN` – neue Inhalte dort ergänzen) entschlüsselt
   `daten.enc.json` erst im Browser (Format v2 wie die Unterlagen: zufälliger Datenschlüssel, je Passwort mit PBKDF2
   600 000 Runden/AES-GCM verpackt). Die Datei erzeugt `scripts/dashboard.mjs` im Workflow vor dem Build (nicht eingecheckt,
