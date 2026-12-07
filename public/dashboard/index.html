@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0c18">
+<title>Dashboard</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* Farben und Effekte wie www.ahne.de und /unterlagen/ */
+:root{--bg:#0a0c18;--karte:rgb(255 255 255 / .06);--karte-hover:rgb(255 255 255 / .09);--text:#eef0ff;--leise:#a9aecb;--linie:rgb(255 255 255 / .12);
+  --gold:#f2d27a;--akzent:#e8c25a;--verlauf:linear-gradient(100deg,#b8862b,#f6e39b 30%,#d4a63a 50%,#fff0b8 70%,#b8862b);
+  --warn:#ffb38a;--warn-bg:rgb(255 138 80 / .14);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.6 "Inter Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;isolation:isolate;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
+  background:radial-gradient(30vmax 30vmax at 20% 25%,rgb(124 245 214 / .35),transparent 70%),radial-gradient(35vmax 35vmax at 80% 20%,rgb(139 157 255 / .35),transparent 70%),radial-gradient(30vmax 30vmax at 60% 85%,rgb(255 138 216 / .3),transparent 70%);
+  filter:blur(40px);animation:wolken 24s ease-in-out infinite alternate}
+@keyframes wolken{0%{transform:translateZ(0) rotate(0) scale(1)}to{transform:translate3d(4vmax,-3vmax,0) rotate(25deg) scale(1.15)}}
+@keyframes schimmern{to{background-position:300% 0}}
+@media (prefers-reduced-motion:reduce){*,body:before{animation:none!important;transition:none!important}}
+.huelle{max-width:1100px;margin:0 auto;padding:0 16px}
+header{padding:36px 0 14px}
+h1{margin:0;font-size:clamp(2.2rem,7vw,3.4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;
+  background:var(--verlauf);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:schimmern 10s linear infinite}
+.stand{color:var(--leise);font-size:.9rem}
+.glas{background:var(--karte);border:1px solid var(--linie);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#tor{max-width:400px;margin:14vh auto 0;border-radius:18px;padding:30px}
+#tor h1{margin-bottom:4px}
+input,select,button{font:inherit;color:inherit}
+input[type=password],input[type=search],select{width:100%;padding:10px 12px;border:1px solid var(--linie);border-radius:12px;background:rgb(0 0 0 / .35);outline:none}
+input:focus,select:focus{border-color:var(--akzent);box-shadow:0 0 0 3px rgb(232 194 90 / .2)}
+select option{background:#14172a}
+#tor button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:12px;background:var(--verlauf);background-size:200% 100%;color:#1a1405;font-weight:700;cursor:pointer;transition:background-position .6s}
+#tor button:hover{background-position:100% 0}
+.fehler{color:#ff9a9a;min-height:1.5em;margin:8px 0 0;font-size:.9rem}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;padding-bottom:48px}
+.kachel{border-radius:18px;padding:18px 20px}
+.kachel h2{margin:0 0 12px;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.kachel h2::before{content:'';display:inline-block;width:.5em;height:.5em;margin-right:.5em;border-radius:50%;background:var(--verlauf);box-shadow:0 0 10px rgb(242 210 122 / .7);vertical-align:.08em}
+.tag{margin:12px 0 4px;font-weight:700}
+.tag:first-of-type{margin-top:0}
+.tag span{color:var(--leise);font-weight:400;font-size:.88rem}
+.termin{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--linie)}
+.termin .zeit{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600;white-space:nowrap}
+.termin .ort{color:var(--leise);font-size:.88rem}
+.leer{color:var(--leise);font-size:.92rem;padding:4px 0}
+.wetter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wtag{border:1px solid var(--linie);border-radius:14px;padding:12px;text-align:center;background:rgb(0 0 0 / .18)}
+.wtag .name{font-weight:700}
+.wtag .symbol{font-size:2.2rem;line-height:1.3}
+.wtag .temp{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
+.wtag .temp span{color:var(--leise);font-weight:500}
+.wtag .klein{color:var(--leise);font-size:.8rem;line-height:1.45}
+@media (max-width:420px){.wetter{grid-template-columns:1fr}.wtag{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:10px}}
+.hinweise{color:var(--warn);font-size:.85rem;margin:0 0 12px}
+.abmelden{background:transparent;border:1px solid var(--linie);border-radius:999px;color:var(--leise);padding:4px 12px;cursor:pointer;font-size:.85rem}
+.abmelden:hover{color:var(--text);border-color:rgb(232 194 90 / .5)}
+.kopfzeile{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="tor" class="glas">
+  <h1>Dashboard</h1>
+  <p class="stand">Geschützter Bereich – gleiches Passwort wie bei den Unterlagen</p>
+  <form id="login">
+    <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" autofocus>
+    <button type="submit" id="los">Öffnen</button>
+    <p class="fehler" id="fehler"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="huelle kopfzeile">
+    <div><h1>Dashboard</h1><div class="stand" id="stand"></div></div>
+    <button class="abmelden" id="abmelden" type="button">Sperren</button>
+  </header>
+  <main class="huelle">
+    <p class="hinweise" id="hinweise" hidden></p>
+    <div class="raster" id="raster"></div>
+  </main>
+</div>
+
+<script>
+// Daten: daten.enc.json, erzeugt beim Veröffentlichen von scripts/dashboard.mjs (Format wie /unterlagen/, v2).
+// Neue Kacheln: in KACHELN eintragen (Funktion bekommt die entschlüsselten Daten und liefert HTML oder "").
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function entschluesseln(paket, pw) {
+  const basis = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  let key = null;
+  for (const z of paket.zugaenge) {
+    try {
+      const kek = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(z.salz), iterations:paket.runden, hash:"SHA-256"}, basis, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+      const roh = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(z.iv)}, kek, b64(z.schluessel));
+      key = await crypto.subtle.importKey("raw", roh, {name:"AES-GCM"}, false, ["decrypt"]);
+      break;
+    } catch (e) { /* nächster Zugang */ }
+  }
+  if (!key) throw new Error("Passwort falsch");
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(paket.iv)}, key, b64(paket.daten))));
+}
+
+const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+const heuteIso = () => new Intl.DateTimeFormat("sv-SE", {timeZone: "Europe/Berlin"}).format(new Date());
+function tagName(iso) {
+  const d = new Date(iso + "T12:00:00"), h = new Date(heuteIso() + "T12:00:00"), diff = Math.round((d - h) / 864e5);
+  const rel = diff === 0 ? "Heute" : diff === 1 ? "Morgen" : diff === 2 ? "Übermorgen" : WOCHENTAG[d.getDay()];
+  return {rel, lang: `${WOCHENTAG[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.`};
+}
+// Wettercodes (WMO) von Open-Meteo
+function wetterArt(c) {
+  if (c === 0) return ["☀️", "Sonnig"]; if (c === 1) return ["🌤️", "Überwiegend sonnig"]; if (c === 2) return ["⛅", "Teils bewölkt"]; if (c === 3) return ["☁️", "Bedeckt"];
+  if (c === 45 || c === 48) return ["🌫️", "Nebel"]; if (c >= 51 && c <= 57) return ["🌦️", "Nieselregen"]; if (c >= 61 && c <= 67) return ["🌧️", "Regen"];
+  if (c >= 71 && c <= 77) return ["🌨️", "Schnee"]; if (c >= 80 && c <= 82) return ["🌦️", "Regenschauer"]; if (c === 85 || c === 86) return ["🌨️", "Schneeschauer"];
+  if (c >= 95) return ["⛈️", "Gewitter"]; return ["🌡️", "Wetter"];
+}
+
+const KACHELN = [
+  function wetter(D) {
+    if (!D.wetter || !D.wetter.length) return "";
+    return `<section class="kachel glas"><h2>Wetter in ${esc(D.ort || "Stockhausen")}</h2><div class="wetter">${D.wetter.map(w => {
+      const [sym, art] = wetterArt(w.code), n = tagName(w.tag);
+      return `<div class="wtag"><div class="name">${n.rel}</div><div class="symbol" title="${art}">${sym}</div><div><div class="temp">${w.max}° <span>/ ${w.min}°</span></div>
+        <div class="klein">${art}<br>${w.regenWahrsch ?? 0} % · ${String(w.regen).replace(".", ",")} mm<br>Wind bis ${w.wind} km/h<br>☀ ${w.aufgang} – ${w.untergang}</div></div></div>`;
+    }).join("")}</div></section>`;
+  },
+  function termine(D) {
+    const tage = D.tage || [];
+    const html = tage.map(t => {
+      const n = tagName(t), liste = (D.termine || []).filter(x => x.tag === t);
+      return `<div class="tag">${n.rel} <span>· ${n.lang}</span></div>` + (liste.length ? liste.map(x => `<div class="termin">
+        <div class="zeit">${x.ganztag ? "ganztägig" : esc(x.beginn) + (x.ende ? "–" + esc(x.ende) : "")}</div>
+        <div><div>${esc(x.titel)}</div>${x.ort ? `<div class="ort">${esc(x.ort)}</div>` : ""}</div></div>`).join("") : `<div class="leer">Keine Termine</div>`);
+    }).join("");
+    return `<section class="kachel glas"><h2>Termine · nächste 3 Tage</h2>${html}</section>`;
+  },
+];
+
+function zeigen(D) {
+  document.getElementById("tor").hidden = true;
+  document.getElementById("app").hidden = false;
+  const stand = new Date(D.stand).toLocaleString("de-DE", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"});
+  document.getElementById("stand").textContent = `Stand ${stand}`;
+  const h = document.getElementById("hinweise");
+  if (D.fehler && D.fehler.length) { h.hidden = false; h.textContent = D.fehler.join(" · "); }
+  document.getElementById("raster").innerHTML = KACHELN.map(k => k(D)).join("");
+}
+
+document.getElementById("login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = document.getElementById("fehler"), btn = document.getElementById("los");
+  f.textContent = ""; btn.disabled = true; btn.textContent = "Entschlüssele …";
+  try {
+    const antwort = await fetch("daten.enc.json", {cache: "no-store"});
+    if (!antwort.ok) { f.textContent = "Noch keine Daten – das Passwort ist beim Veröffentlichen noch nicht hinterlegt."; return; }
+    const D = await entschluesseln(await antwort.json(), document.getElementById("pw").value);
+    document.getElementById("pw").value = "";
+    zeigen(D);
+  } catch (err) {
+    f.textContent = "Passwort falsch oder Daten nicht ladbar.";
+  } finally { btn.disabled = false; btn.textContent = "Öffnen"; }
+});
+document.getElementById("abmelden").addEventListener("click", () => location.reload());
+</script>
+</body>
+</html>

@@ -44,6 +44,13 @@ jobs:
       # Termine für die Dorfzeitung im Haus-Männchen (scripts/termine.mjs, stockhausen-online); bei Fehlern ohne Termine
       - name: Termine holen
         run: node scripts/termine.mjs
+      # Dashboard (/dashboard/): iCloud-Termine und Wetter der nächsten 3 Tage, mit dem Passwort der Unterlagen verschlüsselt
+      # (scripts/dashboard.mjs); ohne Secret DASHBOARD_PASSWORT wird nichts erzeugt
+      - name: Dashboard verschlüsseln
+        run: node scripts/dashboard.mjs
+        env:
+          DASHBOARD_PASSWORT: ${{ secrets.DASHBOARD_PASSWORT }}
+          ICLOUD_KALENDER_URL: ${{ secrets.ICLOUD_KALENDER_URL }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
