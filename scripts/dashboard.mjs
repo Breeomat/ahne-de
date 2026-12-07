@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Dashboard (/dashboard/, passwortgeschützt wie /unterlagen/) – läuft in GitHub Actions vor dem Build (deploy.yml).
 // Sammelt die Inhalte (Termine der nächsten 3 Tage aus dem iCloud-Kalender, Dorftermine von stockhausen-online, Wetter für
-// 3 Tage, Unwetterwarnungen des DWD, Müllabfuhr der nächsten 14 Tage und eine kurze Tageszusammenfassung von Claude) und verschlüsselt
+// 3 Tage, Unwetterwarnungen des DWD, Feiertage und Schulferien in Hessen, Müllabfuhr der nächsten 14 Tage und eine kurze Tageszusammenfassung von Claude) und verschlüsselt
 // sie mit dem Passwort im selben Format wie die Unterlagen (v2: zufälliger Datenschlüssel, mit PBKDF2/AES-GCM je Passwort
 // verpackt) nach public/dashboard/daten.enc.json (nicht eingecheckt). Die Seite entschlüsselt erst im Browser.
 //
@@ -118,6 +118,27 @@ async function kalender(url, tage = TAGE) {
   }
   return termine;
 }
+// ---- Feiertage in Hessen (selbst berechnet) und Schulferien (OpenHolidays, ohne Schlüssel)
+function ostern(j) { // Gaußsche Osterformel (Gregorianischer Kalender)
+  const a = j % 19, b = Math.floor(j / 100), c = j % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const monat = Math.floor((h + l - 7 * m + 114) / 31), tag = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${j}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`;
+}
+function feiertageHessen(j) {
+  const o = ostern(j);
+  return [[`${j}-01-01`, 'Neujahr'], [tagPlus(o, -2), 'Karfreitag'], [o, 'Ostersonntag'], [tagPlus(o, 1), 'Ostermontag'], [`${j}-05-01`, 'Tag der Arbeit'],
+    [tagPlus(o, 39), 'Christi Himmelfahrt'], [tagPlus(o, 49), 'Pfingstsonntag'], [tagPlus(o, 50), 'Pfingstmontag'], [tagPlus(o, 60), 'Fronleichnam'],
+    [`${j}-10-03`, 'Tag der Deutschen Einheit'], [`${j}-12-24`, 'Heiligabend (kein Feiertag)'], [`${j}-12-25`, '1. Weihnachtstag'], [`${j}-12-26`, '2. Weihnachtstag'],
+    [`${j}-12-31`, 'Silvester (kein Feiertag)']].map(([tag, name]) => ({ tag, name }));
+}
+async function schulferien() {
+  const url = new URL('https://openholidaysapi.org/SchoolHolidays');
+  url.search = new URLSearchParams({ countryIsoCode: 'DE', subdivisionCode: 'DE-HE', languageIsoCode: 'DE', validFrom: tagPlus(heute, -40), validTo: tagPlus(heute, 120) });
+  const a = await fetch(url, { headers: { accept: 'application/json' } }); if (!a.ok) throw new Error(`HTTP ${a.status}`);
+  return (await a.json()).map((f) => ({ von: f.startDate, bis: f.endDate, name: (f.name || []).find((n) => n.language === 'DE')?.text || f.name?.[0]?.text || 'Schulferien' }))
+    .filter((f) => f.bis >= heute).sort((x, y) => x.von.localeCompare(y.von));
+}
 async function dwdWarnungen() {
   const a = await fetch(DWD_URL); if (!a.ok) throw new Error(`HTTP ${a.status}`);
   const text = await a.text(), json = JSON.parse(text.slice(text.indexOf('(') + 1, text.lastIndexOf(')')));
@@ -148,6 +169,8 @@ const ordnen = (liste) => { liste.sort((a, b) => a.tag.localeCompare(b.tag) || (
 ordnen(daten.termine);
 try { daten.dorf = ordnen(await kalender('https://stockhausen-online.de/termine.ics')); } catch (e) { daten.dorf = []; daten.fehler.push('Dorftermine nicht erreichbar: ' + e.message); }
 try { daten.wetter = await wetter(); } catch (e) { daten.fehler.push('Wetter nicht erreichbar: ' + e.message); }
+{ const j = +heute.slice(0, 4); daten.feiertage = [...feiertageHessen(j), ...feiertageHessen(j + 1)].filter((f) => f.tag >= heute && f.tag <= tagPlus(heute, 60)); }
+try { daten.ferien = await schulferien(); } catch (e) { daten.ferien = null; daten.fehler.push('Schulferien nicht erreichbar: ' + e.message); }
 try { daten.warnungen = await dwdWarnungen(); } catch (e) { daten.warnungen = null; daten.fehler.push('DWD-Warnungen nicht erreichbar: ' + e.message); }
 try { daten.muell = ordnen(await kalender(MUELL_URL, MUELL_TAGE)).map((t) => ({ tag: t.tag, art: t.titel })); } catch (e) { daten.muell = []; daten.fehler.push('Abfallkalender nicht erreichbar: ' + e.message); }
 
@@ -166,10 +189,11 @@ if (process.env.ANTHROPIC_API_KEY) {
         '(und morgen nur, wenn es wichtig ist, z. B. Regen, Schnee, Glätte, Sturm, starke Temperaturänderung) – gibt es Unwetterwarnungen ' +
         'des DWD, nenne sie im Wetter-Absatz zuerst mit Zeitraum –, seine Termine heute ' +
         'mit Uhrzeit, danach kurz, was morgen und übermorgen ansteht, und Termine im Dorf, falls es welche gibt. Müllabfuhr: wird ' +
-        'morgen etwas abgeholt, erinnere daran, die Tonne heute Abend rauszustellen; wird heute abgeholt, sag es. Ton: sachlich, ' +
+        'morgen etwas abgeholt, erinnere daran, die Tonne heute Abend rauszustellen; wird heute abgeholt, sag es. Feiertage und ' +
+        'Schulferien: nur erwähnen, wenn heute oder in den nächsten 3 Tagen ein Feiertag ist oder Ferien beginnen bzw. enden. Ton: sachlich, ' +
         'freundlich, knapp. Verwende nur die gelieferten Daten, erfinde nichts (keine Personen, Orte, Zeiten, Zahlen). Steht nichts ' +
         'an, sag das. Kein Markdown, keine Emojis, keine Überschrift, kein Datum am Anfang.',
-      messages: [{ role: 'user', content: JSON.stringify({ heute, wochentag: new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long' }).format(new Date()), wetter: daten.wetter, meine_termine: daten.termine, dorftermine: daten.dorf, dwd_warnungen: (daten.warnungen || []).map(({ titel, von, bis, stufe }) => ({ titel, stufe, von: von && new Date(von).toLocaleString('de-DE', { timeZone: TZ }), bis: bis && new Date(bis).toLocaleString('de-DE', { timeZone: TZ }) })), muellabfuhr_naechste_tage: daten.muell.filter((m) => m.tag <= tagPlus(heute, TAGE)) }) }],
+      messages: [{ role: 'user', content: JSON.stringify({ heute, wochentag: new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long' }).format(new Date()), wetter: daten.wetter, meine_termine: daten.termine, dorftermine: daten.dorf, dwd_warnungen: (daten.warnungen || []).map(({ titel, von, bis, stufe }) => ({ titel, stufe, von: von && new Date(von).toLocaleString('de-DE', { timeZone: TZ }), bis: bis && new Date(bis).toLocaleString('de-DE', { timeZone: TZ }) })), feiertage_naechste_tage: daten.feiertage.filter((f) => f.tag <= tagPlus(heute, TAGE)), schulferien: (daten.ferien || []).slice(0, 2), muellabfuhr_naechste_tage: daten.muell.filter((m) => m.tag <= tagPlus(heute, TAGE)) }) }],
     });
     if (antwort.parsed_output && antwort.stop_reason !== 'refusal') daten.notiz = antwort.parsed_output.absaetze.map((a) => a.trim()).filter(Boolean);
   } catch (e) { daten.fehler.push('Zusammenfassung nicht möglich: ' + e.message); }
@@ -190,4 +214,4 @@ const iv = crypto.getRandomValues(new Uint8Array(12));
 const paket = { v: 2, runden: RUNDEN, zugaenge, iv: b64(iv), daten: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, datenKey, new TextEncoder().encode(JSON.stringify(daten)))) };
 mkdirSync(new URL('.', ZIEL), { recursive: true });
 writeFileSync(ZIEL, JSON.stringify(paket));
-console.log(`Dashboard: ${daten.termine.length} Termine, ${daten.dorf.length} Dorftermine, ${daten.muell.length} Abfuhrtermine, ${daten.warnungen ? daten.warnungen.length : '–'} DWD-Warnungen, ${daten.wetter.length} Wettertage${daten.notiz ? ', Zusammenfassung' : ''} verschlüsselt${daten.fehler.length ? ' – Hinweise: ' + daten.fehler.join(' | ') : ''}.`);
+console.log(`Dashboard: ${daten.termine.length} Termine, ${daten.dorf.length} Dorftermine, ${daten.muell.length} Abfuhrtermine, ${daten.warnungen ? daten.warnungen.length : '–'} DWD-Warnungen, ${daten.feiertage.length} Feiertage, ${daten.ferien ? daten.ferien.length : '–'} Ferienabschnitte, ${daten.wetter.length} Wettertage${daten.notiz ? ', Zusammenfassung' : ''} verschlüsselt${daten.fehler.length ? ' – Hinweise: ' + daten.fehler.join(' | ') : ''}.`);

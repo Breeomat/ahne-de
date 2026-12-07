@@ -298,7 +298,9 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   `.gitignore`): Termine der nächsten 3 Tage aus dem iCloud-Kalender (geheime Freigabe-Adresse, Serientermine mit
   RRULE/EXDATE, ganztägige Termine), Dorftermine von stockhausen-online (eigene Kachel „Im Dorf“), Unwetterwarnungen des DWD (öffentliche Warnliste `DWD_URL`, Warngebiet
   Vogelsbergkreis `DWD_KREIS` 106535000; Kachel über dem Wetter, Farbe nach Warnstufe 1–4, auch Vorabinformationen; ohne
-  Warnung „Derzeit keine Warnungen“; Claude nennt sie zuerst), Müllabfuhr der nächsten 14 Tage aus dem Abfallkalender Herbstein
+  Warnung „Derzeit keine Warnungen“; Claude nennt sie zuerst), Feiertage in Hessen (selbst berechnet mit Osterformel, `feiertageHessen`; dazu Heiligabend
+  und Silvester als „kein Feiertag“) und Schulferien Hessen (OpenHolidays, `schulferien`, ohne Schlüssel) – Kachel „Feiertage und Ferien“
+  für die nächsten 30 Tage, Hinweis „Morgen ist …“ / „Morgen beginnen die …“; Müllabfuhr der nächsten 14 Tage aus dem Abfallkalender Herbstein
   (`MUELL_URL` im Skript, darf öffentlich sein; Kachel „Müllabfuhr“ mit Hinweis „Morgen: … – Tonne heute Abend rausstellen“, Tonnenfarbe
   nach Art), Wetter für 3 Tage
   (Open-Meteo, Tageswerte) und oben „Heute im Überblick“: Absätze je Thema bzw. Tag (Wetter, heute, morgen, übermorgen, Dorf, Müll; je 1–2 Sätze) von Claude (`claude-opus-5-5`, strukturierte Ausgabe,

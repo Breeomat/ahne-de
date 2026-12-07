@@ -177,6 +177,23 @@ const KACHELN = [
     if (!D.dorf) return "";
     return `<section class="kachel glas"><h2>Im Dorf · nächste 3 Tage</h2>${terminListe(D, D.dorf)}</section>`;
   },
+  function feiertage(D) {
+    if (!D.feiertage) return "";
+    const h = heuteIso(), tage = iso => Math.round((Date.parse(iso + "T12:00:00Z") - Date.parse(h + "T12:00:00Z")) / 864e5);
+    const datum = iso => { const d = new Date(iso + "T12:00:00"); return `${WOCHENTAG[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}.`; };
+    const kurz = iso => { const d = new Date(iso + "T12:00:00"); return `${d.getDate()}.${d.getMonth() + 1}.`; };
+    const abstand = n => n === 0 ? "heute" : n === 1 ? "morgen" : n === 2 ? "übermorgen" : `in ${n} Tagen`;
+    const ft = D.feiertage.filter(f => tage(f.tag) <= 30).slice(0, 4);
+    const fz = (D.ferien || []).filter(f => tage(f.von) <= 30).slice(0, 2);
+    const zeilen = [
+      ...ft.map(f => `<div class="abfuhr"><div>${esc(f.name)}</div><div class="wann">${datum(f.tag)} · ${abstand(tage(f.tag))}</div></div>`),
+      ...fz.map(f => { const laeuft = f.von <= h; return `<div class="abfuhr"><div>${esc(f.name)}</div><div class="wann">${kurz(f.von)}–${kurz(f.bis)} · ${laeuft ? "noch bis " + datum(f.bis) : abstand(tage(f.von))}</div></div>`; }),
+    ];
+    const naechster = !ft.length && D.feiertage[0] ? `<div class="leer">Nächster Feiertag: ${esc(D.feiertage[0].name)}, ${datum(D.feiertage[0].tag)}</div>` : "";
+    const bald = [...ft.filter(f => tage(f.tag) <= 1 && !/kein Feiertag/.test(f.name)).map(f => `${tage(f.tag) ? "Morgen" : "Heute"} ist ${esc(f.name)}`),
+      ...fz.filter(f => tage(f.von) === 1).map(f => `Morgen beginnen die ${esc(f.name)}`)].map(t => `<div class="muell-bald">${t}</div>`).join("");
+    return `<section class="kachel glas"><h2>Feiertage und Ferien · Hessen</h2>${bald}${zeilen.join("") || '<div class="leer">In den nächsten 30 Tagen keine Feiertage oder Ferien.</div>'}${naechster}</section>`;
+  },
   function muell(D) {
     if (!D.muell) return "";
     const farbe = a => /bio/i.test(a) ? "#8a5a2a" : /gelb|wertstoff|verpack/i.test(a) ? "#e8c83a" : /papier|blau/i.test(a) ? "#3a6ad8" : /glas/i.test(a) ? "#3aa86a" : /rest|grau|schwarz/i.test(a) ? "#3a3d46" : /schad|problem|sperr/i.test(a) ? "#d8603a" : "#8a8f99";
