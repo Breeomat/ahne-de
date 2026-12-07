@@ -299,7 +299,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   RRULE/EXDATE, ganztägige Termine), Dorftermine von stockhausen-online (eigene Kachel „Im Dorf“), Müllabfuhr der nächsten 14 Tage aus dem Abfallkalender Herbstein
   (`MUELL_URL` im Skript, darf öffentlich sein; Kachel „Müllabfuhr“ mit Hinweis „Morgen: … – Tonne heute Abend rausstellen“, Tonnenfarbe
   nach Art), Wetter für 3 Tage
-  (Open-Meteo, Tageswerte) und oben „Heute im Überblick“: 2–4 Sätze von Claude (`claude-opus-5-5`, strukturierte Ausgabe,
+  (Open-Meteo, Tageswerte) und oben „Heute im Überblick“: Absätze je Thema bzw. Tag (Wetter, heute, morgen, übermorgen, Dorf, Müll; je 1–2 Sätze) von Claude (`claude-opus-5-5`, strukturierte Ausgabe,
   nur aus den gelieferten Daten; braucht das vorhandene Secret `ANTHROPIC_API_KEY`, dabei gehen Termine und Wetter an die
   Claude-API). Braucht die Repository-Secrets
   `DASHBOARD_PASSWORT` (dasselbe Passwort wie bei den Unterlagen; mehrere je Zeile) und `ICLOUD_KALENDER_URL` (mehrere

@@ -143,10 +143,12 @@ if (process.env.ANTHROPIC_API_KEY) {
     const antwort = await new Anthropic().messages.parse({
       model: 'claude-opus-5-5',
       max_tokens: 2000,
-      output_config: { effort: 'low', format: zodOutputFormat(z.object({ text: z.string().describe('Zusammenfassung auf Deutsch, 2 bis 4 Sätze') })) },
+      output_config: { effort: 'low', format: zodOutputFormat(z.object({ absaetze: z.array(z.string()).describe('Zusammenfassung auf Deutsch, ein Absatz je Thema bzw. Tag, je 1 bis 2 Sätze') })) },
       system:
         'Du schreibst für das private Dashboard von Marc aus Stockhausen (Ortsteil von Herbstein im Vogelsberg) eine kurze ' +
-        'Zusammenfassung „Heute im Überblick“, damit er gut durch den Tag kommt. Sprich ihn mit du an. Inhalt: das Wetter heute ' +
+        'Zusammenfassung „Heute im Überblick“, damit er gut durch den Tag kommt. Sprich ihn mit du an. Gliedere in Absätze: je Thema ' +
+        'bzw. Tag ein eigener Absatz (in dieser Reihenfolge, nur wenn es etwas zu sagen gibt: Wetter, heute, morgen, übermorgen, ' +
+        'Dorf, Müll), jeder Absatz 1 bis 2 kurze Sätze, insgesamt höchstens 6 Absätze. Inhalt: das Wetter heute ' +
         '(und morgen nur, wenn es wichtig ist, z. B. Regen, Schnee, Glätte, Sturm, starke Temperaturänderung), seine Termine heute ' +
         'mit Uhrzeit, danach kurz, was morgen und übermorgen ansteht, und Termine im Dorf, falls es welche gibt. Müllabfuhr: wird ' +
         'morgen etwas abgeholt, erinnere daran, die Tonne heute Abend rauszustellen; wird heute abgeholt, sag es. Ton: sachlich, ' +
@@ -154,7 +156,7 @@ if (process.env.ANTHROPIC_API_KEY) {
         'an, sag das. Kein Markdown, keine Emojis, keine Überschrift, kein Datum am Anfang.',
       messages: [{ role: 'user', content: JSON.stringify({ heute, wochentag: new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long' }).format(new Date()), wetter: daten.wetter, meine_termine: daten.termine, dorftermine: daten.dorf, muellabfuhr_naechste_tage: daten.muell.filter((m) => m.tag <= tagPlus(heute, TAGE)) }) }],
     });
-    if (antwort.parsed_output && antwort.stop_reason !== 'refusal') daten.notiz = antwort.parsed_output.text.trim();
+    if (antwort.parsed_output && antwort.stop_reason !== 'refusal') daten.notiz = antwort.parsed_output.absaetze.map((a) => a.trim()).filter(Boolean);
   } catch (e) { daten.fehler.push('Zusammenfassung nicht möglich: ' + e.message); }
 }
 

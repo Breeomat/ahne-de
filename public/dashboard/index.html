@@ -56,7 +56,8 @@ select option{background:#14172a}
 .wtag .klein{color:var(--leise);font-size:.8rem;line-height:1.45}
 @media (max-width:420px){.wetter{grid-template-columns:1fr}.wtag{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:10px}}
 .breit{grid-column:1/-1}
-.notiz{margin:0;font-size:1.05rem;line-height:1.65}
+.notiz{margin:0 0 .7em;font-size:1.05rem;line-height:1.6}
+.notiz:last-child{margin-bottom:0}
 .muell-bald{border:1px solid rgb(232 194 90 / .45);background:rgb(242 210 122 / .1);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-weight:600}
 .muell-bald span{color:var(--leise);font-weight:400}
 .abfuhr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--linie)}
@@ -137,7 +138,8 @@ function terminListe(D, liste) {
 const KACHELN = [
   function ueberblick(D) {
     if (!D.notiz) return "";
-    return `<section class="kachel glas breit"><h2>Heute im Überblick</h2><p class="notiz">${esc(D.notiz)}</p></section>`;
+    const absaetze = Array.isArray(D.notiz) ? D.notiz : String(D.notiz).split(/\n\s*\n/); // ein Absatz je Thema bzw. Tag
+    return `<section class="kachel glas breit"><h2>Heute im Überblick</h2>${absaetze.map(a => `<p class="notiz">${esc(a)}</p>`).join("")}</section>`;
   },
   function wetter(D) {
     if (!D.wetter || !D.wetter.length) return "";
