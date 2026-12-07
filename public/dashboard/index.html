@@ -57,6 +57,11 @@ select option{background:#14172a}
 @media (max-width:420px){.wetter{grid-template-columns:1fr}.wtag{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:10px}}
 .breit{grid-column:1/-1}
 .notiz{margin:0;font-size:1.05rem;line-height:1.65}
+.muell-bald{border:1px solid rgb(232 194 90 / .45);background:rgb(242 210 122 / .1);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-weight:600}
+.muell-bald span{color:var(--leise);font-weight:400}
+.abfuhr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--linie)}
+.abfuhr .wann{color:var(--leise);white-space:nowrap}
+.tonne{display:inline-block;width:.7em;height:.85em;border-radius:2px 2px 3px 3px;margin-right:.5em;vertical-align:-.05em;background:#8a8f99}
 .hinweise{color:var(--warn);font-size:.85rem;margin:0 0 12px}
 .abmelden{background:transparent;border:1px solid var(--linie);border-radius:999px;color:var(--leise);padding:4px 12px;cursor:pointer;font-size:.85rem}
 .abmelden:hover{color:var(--text);border-color:rgb(232 194 90 / .5)}
@@ -148,6 +153,16 @@ const KACHELN = [
   function dorf(D) {
     if (!D.dorf) return "";
     return `<section class="kachel glas"><h2>Im Dorf · nächste 3 Tage</h2>${terminListe(D, D.dorf)}</section>`;
+  },
+  function muell(D) {
+    if (!D.muell) return "";
+    const farbe = a => /bio/i.test(a) ? "#8a5a2a" : /gelb|wertstoff|verpack/i.test(a) ? "#e8c83a" : /papier|blau/i.test(a) ? "#3a6ad8" : /glas/i.test(a) ? "#3aa86a" : /rest|grau|schwarz/i.test(a) ? "#3a3d46" : /schad|problem|sperr/i.test(a) ? "#d8603a" : "#8a8f99";
+    const h = heuteIso(), morgen = new Date(Date.parse(h + "T12:00:00Z") + 864e5).toISOString().slice(0, 10);
+    const zuerst = D.muell.filter(m => m.tag === h || m.tag === morgen);
+    const bald = zuerst.map(m => m.tag === h ? `Heute: ${esc(m.art)}` : `Morgen: ${esc(m.art)} <span>– Tonne heute Abend rausstellen</span>`).map(t => `<div class="muell-bald">${t}</div>`).join("");
+    const liste = D.muell.filter(m => m.tag >= h).slice(0, 8).map(m => { const n = tagName(m.tag);
+      return `<div class="abfuhr"><div><span class="tonne" style="background:${farbe(m.art)}"></span>${esc(m.art)}</div><div class="wann">${["Heute", "Morgen", "Übermorgen"].includes(n.rel) ? n.rel + " · " : ""}${n.lang}</div></div>`; }).join("");
+    return `<section class="kachel glas"><h2>Müllabfuhr</h2>${bald}${liste || '<div class="leer">Keine Abfuhr in den nächsten 14 Tagen</div>'}</section>`;
   },
 ];
 

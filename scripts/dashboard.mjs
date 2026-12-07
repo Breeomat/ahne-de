@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Dashboard (/dashboard/, passwortgeschützt wie /unterlagen/) – läuft in GitHub Actions vor dem Build (deploy.yml).
 // Sammelt die Inhalte (Termine der nächsten 3 Tage aus dem iCloud-Kalender, Dorftermine von stockhausen-online, Wetter für
-// 3 Tage und eine kurze Tageszusammenfassung von Claude) und verschlüsselt
+// 3 Tage, Müllabfuhr der nächsten 14 Tage und eine kurze Tageszusammenfassung von Claude) und verschlüsselt
 // sie mit dem Passwort im selben Format wie die Unterlagen (v2: zufälliger Datenschlüssel, mit PBKDF2/AES-GCM je Passwort
 // verpackt) nach public/dashboard/daten.enc.json (nicht eingecheckt). Die Seite entschlüsselt erst im Browser.
 //
@@ -22,7 +22,9 @@ import { z } from 'zod';
 
 const ZIEL = new URL('../public/dashboard/daten.enc.json', import.meta.url);
 const ORT = { lat: 50.5615, lon: 9.4445, name: 'Stockhausen' };
-const TAGE = 3, RUNDEN = 600000, TZ = 'Europe/Berlin';
+const TAGE = 3, RUNDEN = 600000, TZ = 'Europe/Berlin', MUELL_TAGE = 14;
+// Abfallkalender Herbstein (mein-abfallkalender.online) für Stockhausen – die Adresse darf öffentlich sein (Wunsch des Seiteninhabers)
+const MUELL_URL = 'https://herbstein.mein-abfallkalender.online/ical.ics?sid=10719&cd=inline&ft=6&fu=webcal_apple_ical&fp=next_30&wids=850,187,205,223&uid=12854&pwid=d28010027f&cid=33';
 const zeilen = (s) => (s || '').split(/\r?\n/).map((z) => z.trim()).filter(Boolean);
 const passwoerter = zeilen(process.env.DASHBOARD_PASSWORT);
 if (!passwoerter.length) { console.log('Dashboard: kein Passwort (Secret DASHBOARD_PASSWORT) – übersprungen.'); process.exit(0); }
@@ -86,11 +88,11 @@ function vorkommen(start, rrule, bis) {
   }
   return liste;
 }
-async function kalender(url) {
+async function kalender(url, tage = TAGE) {
   const adresse = url.replace(/^webcal:/i, 'https:');
   const text = adresse.startsWith('file:') ? readFileSync(new URL(adresse), 'utf8') : await (await fetch(adresse)).text();
   const ics = text.replace(/\r?\n[ \t]/g, '');
-  const von = berlinZuDatum(...heute.split('-').map(Number)), bis = berlinZuDatum(...ende.split('-').map(Number));
+  const von = berlinZuDatum(...heute.split('-').map(Number)), bis = berlinZuDatum(...tagPlus(heute, tage).split('-').map(Number));
   const termine = [], ausnahmen = new Map();
   const ereignisse = ics.split('BEGIN:VEVENT').slice(1).map((ev) => ev.split('END:VEVENT')[0]);
   const feld = (ev, n) => ev.match(new RegExp(`^${n}[;:].*$`, 'm'))?.[0];
@@ -133,6 +135,7 @@ const ordnen = (liste) => { liste.sort((a, b) => a.tag.localeCompare(b.tag) || (
 ordnen(daten.termine);
 try { daten.dorf = ordnen(await kalender('https://stockhausen-online.de/termine.ics')); } catch (e) { daten.dorf = []; daten.fehler.push('Dorftermine nicht erreichbar: ' + e.message); }
 try { daten.wetter = await wetter(); } catch (e) { daten.fehler.push('Wetter nicht erreichbar: ' + e.message); }
+try { daten.muell = ordnen(await kalender(MUELL_URL, MUELL_TAGE)).map((t) => ({ tag: t.tag, art: t.titel })); } catch (e) { daten.muell = []; daten.fehler.push('Abfallkalender nicht erreichbar: ' + e.message); }
 
 // ---- Tageszusammenfassung („Heute im Überblick“) von Claude
 if (process.env.ANTHROPIC_API_KEY) {
@@ -145,10 +148,11 @@ if (process.env.ANTHROPIC_API_KEY) {
         'Du schreibst für das private Dashboard von Marc aus Stockhausen (Ortsteil von Herbstein im Vogelsberg) eine kurze ' +
         'Zusammenfassung „Heute im Überblick“, damit er gut durch den Tag kommt. Sprich ihn mit du an. Inhalt: das Wetter heute ' +
         '(und morgen nur, wenn es wichtig ist, z. B. Regen, Schnee, Glätte, Sturm, starke Temperaturänderung), seine Termine heute ' +
-        'mit Uhrzeit, danach kurz, was morgen und übermorgen ansteht, und Termine im Dorf, falls es welche gibt. Ton: sachlich, ' +
+        'mit Uhrzeit, danach kurz, was morgen und übermorgen ansteht, und Termine im Dorf, falls es welche gibt. Müllabfuhr: wird ' +
+        'morgen etwas abgeholt, erinnere daran, die Tonne heute Abend rauszustellen; wird heute abgeholt, sag es. Ton: sachlich, ' +
         'freundlich, knapp. Verwende nur die gelieferten Daten, erfinde nichts (keine Personen, Orte, Zeiten, Zahlen). Steht nichts ' +
         'an, sag das. Kein Markdown, keine Emojis, keine Überschrift, kein Datum am Anfang.',
-      messages: [{ role: 'user', content: JSON.stringify({ heute, wochentag: new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long' }).format(new Date()), wetter: daten.wetter, meine_termine: daten.termine, dorftermine: daten.dorf }) }],
+      messages: [{ role: 'user', content: JSON.stringify({ heute, wochentag: new Intl.DateTimeFormat('de-DE', { timeZone: TZ, weekday: 'long' }).format(new Date()), wetter: daten.wetter, meine_termine: daten.termine, dorftermine: daten.dorf, muellabfuhr_naechste_tage: daten.muell.filter((m) => m.tag <= tagPlus(heute, TAGE)) }) }],
     });
     if (antwort.parsed_output && antwort.stop_reason !== 'refusal') daten.notiz = antwort.parsed_output.text.trim();
   } catch (e) { daten.fehler.push('Zusammenfassung nicht möglich: ' + e.message); }
@@ -169,4 +173,4 @@ const iv = crypto.getRandomValues(new Uint8Array(12));
 const paket = { v: 2, runden: RUNDEN, zugaenge, iv: b64(iv), daten: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, datenKey, new TextEncoder().encode(JSON.stringify(daten)))) };
 mkdirSync(new URL('.', ZIEL), { recursive: true });
 writeFileSync(ZIEL, JSON.stringify(paket));
-console.log(`Dashboard: ${daten.termine.length} Termine, ${daten.dorf.length} Dorftermine, ${daten.wetter.length} Wettertage${daten.notiz ? ', Zusammenfassung' : ''} verschlüsselt${daten.fehler.length ? ' – Hinweise: ' + daten.fehler.join(' | ') : ''}.`);
+console.log(`Dashboard: ${daten.termine.length} Termine, ${daten.dorf.length} Dorftermine, ${daten.muell.length} Abfuhrtermine, ${daten.wetter.length} Wettertage${daten.notiz ? ', Zusammenfassung' : ''} verschlüsselt${daten.fehler.length ? ' – Hinweise: ' + daten.fehler.join(' | ') : ''}.`);
