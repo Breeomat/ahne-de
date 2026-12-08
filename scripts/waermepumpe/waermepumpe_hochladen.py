@@ -31,6 +31,9 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta
 
+# Beschreibung fuer Link-Vorschauen (Seite bleibt noindex), Konzept ahne.de Dezember 2026
+BESCHREIBUNG = "Tagesauswertung der beiden Wärmepumpen vom Vortag."
+
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import waermepumpen_auswertung as wa  # noqa: E402
@@ -120,7 +123,8 @@ def bericht(tag, zurueck="/", zurueck_text="← ahne.de"):
     # fuer die Webseite: nicht in Suchmaschinen, Titel mit Datum, Link zurueck
     jetzt = datetime.now()
     text = text.replace("<title>Waermepumpen Auswertung</title>",
-                        f'<meta name="robots" content="noindex"><title>Wärmepumpe {tag:%d.%m.%Y} · Marc Ahne</title>', 1)
+                        f'<meta name="robots" content="noindex"><meta name="description" content="{BESCHREIBUNG}">'
+                        f'<title>Wärmepumpe {tag:%d.%m.%Y} · Marc Ahne</title>', 1)
     text = text.replace("<h1>Waermepumpen Auswertung</h1>",
                         f'<p class="m"><a href="{zurueck}" style="color:inherit">{zurueck_text}</a></p>'
                         f"<h1>Wärmepumpe – Auswertung vom {tag:%d.%m.%Y}</h1>"
@@ -332,7 +336,8 @@ def dashboard(jetzt=None):
     seite = wd.SEITE
     tag_text = time.strftime("%d.%m.%Y", time.localtime(jetzt - 1))
     seite = seite.replace("<title>Wärmepumpen</title>",
-                          '<meta name="robots" content="noindex"><title>Wärmepumpen · Marc Ahne</title>', 1)
+                          f'<meta name="robots" content="noindex"><meta name="description" content="{BESCHREIBUNG}">'
+                          '<title>Wärmepumpen · Marc Ahne</title>', 1)
     seite = seite.replace("<script>", EINSATZ.replace("__DATEN__", json.dumps(daten, separators=(",", ":"), default=str)) + "<script>", 1)
     seite = seite.replace("<h1>Wärmepumpen</h1>",
                           '<p style="margin:0 0 6px"><a href="/">← ahne.de</a></p><h1>Wärmepumpen</h1>', 1)
