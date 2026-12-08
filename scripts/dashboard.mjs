@@ -62,15 +62,23 @@ function icsZeit(zeile) {
   return { datum: berlinZuDatum(+j, +mo, +t, +h, +mi, +s), ganztag: false, tzid: /TZID=/.test(kopf) };
 }
 const WT = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
-// Wiederholungen (RRULE) im Zeitraum aufzählen – DAILY, WEEKLY (mit BYDAY), MONTHLY, YEARLY, INTERVAL, COUNT, UNTIL
+// Wiederholungen (RRULE) im Zeitraum aufzählen – DAILY, WEEKLY (mit BYDAY), MONTHLY, YEARLY, INTERVAL, COUNT, UNTIL.
+// Gerechnet wird in Ortszeit (Uhrzeit bleibt über die Zeitumstellung gleich), sonst passen EXDATE/RECURRENCE-ID nicht.
 function vorkommen(start, rrule, bis) {
+  if (!rrule) return [start];
+  const t = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(start).map((p) => [p.type, p.value]));
+  const ort = new Date(Date.UTC(+t.year, +t.month - 1, +t.day, +t.hour, +t.minute, +t.second)); // Ortszeit als „UTC“
+  const zurueck = (d) => berlinZuDatum(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds());
+  return vorkommenOrt(ort, rrule, bis, zurueck);
+}
+function vorkommenOrt(start, rrule, bis, zurueck) {
   if (!rrule) return [start];
   const r = Object.fromEntries(rrule.split(';').map((p) => p.split('=')));
   const iv = +(r.INTERVAL || 1), anzahl = r.COUNT ? +r.COUNT : Infinity, freq = r.FREQ;
   const until = r.UNTIL ? icsZeit('X:' + r.UNTIL)?.datum : null;
   const tage = r.BYDAY ? r.BYDAY.split(',').map((x) => WT[x.slice(-2)]) : null;
   const liste = []; let n = 0;
-  const dazu = (d) => { if (n >= anzahl || (until && d > until) || d > bis) return false; n++; liste.push(d); return true; };
+  const dazu = (o) => { const d = zurueck(o); if (n >= anzahl || (until && d > until) || d > bis) return false; n++; liste.push(d); return true; };
   const s0 = new Date(start);
   for (let i = 0; i < 4000; i++) {
     if (freq === 'WEEKLY' && tage) {
@@ -85,7 +93,7 @@ function vorkommen(start, rrule, bis) {
     else if (freq === 'WEEKLY') d.setUTCDate(s0.getUTCDate() + i * 7 * iv);
     else if (freq === 'MONTHLY') d.setUTCMonth(s0.getUTCMonth() + i * iv);
     else if (freq === 'YEARLY') d.setUTCFullYear(s0.getUTCFullYear() + i * iv);
-    else return [start];
+    else return [zurueck(start)];
     if (!dazu(d)) break;
   }
   return liste;
