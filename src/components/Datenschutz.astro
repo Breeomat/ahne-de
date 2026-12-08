@@ -44,6 +44,10 @@ const mailto = `mailto:${person.email}`;
         Karten, Bilder und Wetterdaten liegen auf diesem Server; beim Besuch wird keine
         Verbindung zu Google oder anderen Drittanbietern aufgebaut.
       </p>
+      <p>
+        Der Link „Wärmepumpen live“ im Seitenfuß führt auf ein Gerät in meinem Heimnetz und funktioniert nur dort.
+        Von anderswo ist die Adresse nicht erreichbar; dabei werden keine Daten an mich übermittelt.
+      </p>
 
       <h2>Spiele und Formulare</h2>
       <p>
@@ -62,6 +66,13 @@ const mailto = `mailto:${person.email}`;
         <a href="https://open-meteo.com/">Open-Meteo.com</a> und Termine von stockhausen-online.de abgerufen. Die Tagesnotiz
         „Was steht heute an?“ schreibt die KI Claude (Anthropic) aus diesen Wetterdaten und
         Terminen. Daten von Besucherinnen und Besuchern werden dabei nicht übermittelt.
+      </p>
+      <p>
+        Für das passwortgeschützte Dashboard werden beim Erstellen außerdem mein eigener Kalender (iCloud),
+        Unwetterwarnungen des Deutschen Wetterdienstes, die Schulferien in Hessen (OpenHolidays) und der
+        Abfallkalender der Gemeinde Herbstein abgerufen. Meine Termine und diese Daten gehen an Claude (Anthropic),
+        um die Zusammenfassung „Heute im Überblick“ zu schreiben. Das Ergebnis wird verschlüsselt gespeichert.
+        Auch hier werden keine Daten von Besucherinnen und Besuchern übermittelt.
       </p>
 
       <h2>Kontakt per E-Mail</h2>
@@ -119,6 +130,10 @@ const mailto = `mailto:${person.email}`;
         weather data are stored on this server; no connection to Google or other third parties
         is made when you visit.
       </p>
+      <p>
+        The “Heat pumps live” link in the footer points to a device in my home network and only works there.
+        From anywhere else the address cannot be reached; no data is sent to me in the process.
+      </p>
 
       <h2>Games and forms</h2>
       <p>
@@ -136,6 +151,13 @@ const mailto = `mailto:${person.email}`;
         fetched from <a href="https://open-meteo.com/">Open-Meteo.com</a> and events from stockhausen-online.de. The daily note
         “What’s on today?” is written by the AI Claude (Anthropic) from this weather data and these
         events. No visitor data is transmitted.
+      </p>
+      <p>
+        For the password-protected dashboard, the build also fetches my own calendar (iCloud), severe weather
+        warnings from the German Weather Service (DWD), school holidays in Hesse (OpenHolidays) and the waste
+        collection calendar of the municipality of Herbstein. My appointments and this data are sent to Claude
+        (Anthropic) to write the “Today at a glance” summary. The result is stored encrypted.
+        No visitor data is transmitted here either.
       </p>
 
       <h2>Contact by email</h2>
