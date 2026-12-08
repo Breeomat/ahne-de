@@ -27,7 +27,8 @@ const termine = (termineDaten as { termine?: { tag: string; titel: string; ort?:
 const texte = it
   ? {
       titel: 'La casa di Mario', zurueck: 'Torna a ahne.de',
-      beschreibung: 'Mario e la sua gatta Laura nella loro casa a Stockhausen. Guarda, clicca sugli oggetti o partecipa.',
+      beschreibung: 'Mario e la sua gatta Laura vivono la loro giornata in una casa a Stockhausen, con meteo reale, stagioni e visite. Guarda, clicca o partecipa.',
+      seitentitel: 'La casa di Mario: gioco pixel da Stockhausen',
       hinweis: 'Clicca su un oggetto e Mario ci va. “Zoom” lo segue di stanza in stanza. Il telescopio e il giradischi aprono un piccolo extra; al computer gira un video. Meteo, ora, stelle e feste sono reali.',
       brummi: 'Chiama Brummi', foto: 'Scatta una foto', alarm: 'Allarme pompieri', raffer: 'Tempo accelerato (1 giorno in 2 min)', rafferAus: 'Ferma il tempo accelerato',
       ton: '🔈 Audio sì', tonAus: '🔊 Audio no', musikTitel: 'Giradischi: cosa mettiamo?', walzer: 'Valzer',
@@ -50,7 +51,8 @@ const texte = it
   : de
   ? {
       titel: 'Haus-Männchen', zurueck: 'Zurück zu ahne.de',
-      beschreibung: 'Herr Hausmann und seine Katze Minka in ihrem Haus in Stockhausen. Zusehen, Gegenstände anklicken oder mitmachen.',
+      beschreibung: 'Herr Hausmann und Katze Minka leben ihren Tag in einem Haus in Stockhausen, mit echtem Wetter, Jahreszeiten und Besuch. Zusehen, anklicken, mitmachen.',
+      seitentitel: 'Haus-Männchen: Pixelspiel aus Stockhausen',
       hinweis: 'Klick auf einen Gegenstand, dann geht Herr Hausmann dorthin. „Heranzoomen“ folgt ihm von Raum zu Raum. Fernrohr und Plattenspieler öffnen ein kleines Extra, am Computer läuft ein Video. Wetter, Uhrzeit, Sterne und Feiertage sind echt.',
       brummi: 'Brummi rufen', foto: 'Foto machen', alarm: 'Feuerwehr-Alarm', raffer: 'Zeitraffer (1 Tag in 2 Min.)', rafferAus: 'Zeitraffer beenden',
       ton: '🔈 Ton an', tonAus: '🔊 Ton aus', musikTitel: 'Plattenspieler: Was soll laufen?', walzer: 'Walzer',
@@ -72,7 +74,8 @@ const texte = it
     }
   : {
       titel: 'House figure', zurueck: 'Back to ahne.de',
-      beschreibung: 'Mr Hausmann and his cat Minka in their house in Stockhausen. Watch, click on objects or join in.',
+      beschreibung: 'Mr Hausmann and his cat Minka go about their day in a house in Stockhausen, with real weather, seasons and visitors. Watch, click or join in.',
+      seitentitel: 'House figure: pixel game from Stockhausen',
       hinweis: 'Click an object and Mr Hausmann will go there. “Zoom in” follows him from room to room. The telescope and record player open a little extra; the computer plays a video. Weather, time, stars and holidays are real.',
       brummi: 'Call Brummi', foto: 'Take a photo', alarm: 'Fire brigade alarm', raffer: 'Time-lapse (1 day in 2 min)', rafferAus: 'Stop time-lapse',
       ton: '🔈 Sound on', tonAus: '🔊 Sound off', musikTitel: 'Record player: what shall we play?', walzer: 'Waltz',
@@ -93,7 +96,7 @@ const texte = it
       hunger: 'Hunger', energie: 'Energy', spass: 'Fun', hygiene: 'Hygiene',
     };
 ---
-<Basis sprache={sprache} seite="haus" titel={texte.titel} beschreibung={texte.beschreibung}>
+<Basis sprache={sprache} seite="haus" titel={texte.seitentitel} beschreibung={texte.beschreibung}>
   <section class="haus">
     <div class="haus__oben">
       <a class="haus__zurueck" href={url(seiten.start[it ? 'en' : sprache])}>← {texte.zurueck}</a>

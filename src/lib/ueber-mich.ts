@@ -1,19 +1,18 @@
 import type { Text } from './sprache';
+import { url } from './site';
 
 // Inhalte der Startseite (Deutsch/Englisch). Quelle: Profil „about-me.md“ (Google Drive, AI Ordner/ÜBER MICH).
 // Bewusst nicht öffentlich: Beruf und Arbeitgeber, Geburtsdatum, Finanzen, Gesundheit, Geräte.
 
 export const einleitung: Text = {
-  de: 'Ich lebe in Stockhausen, einem Ortsteil von Herbstein im Vogelsberg. In meiner freien Zeit bin ich viel im Dorf unterwegs, bei der Feuerwehr, im Ortsbeirat und in der Gefriergemeinschaft.',
-  en: 'I live in Stockhausen, a village in the municipality of Herbstein in the Vogelsberg region of Hesse, Germany. In my spare time I am busy in the village – with the volunteer fire brigade, the local council and the community freezer cooperative.',
+  de: `Ich lebe in Stockhausen im Vogelsberg und engagiere mich im Dorf: in der Feuerwehr, im Ortsbeirat und in der Gefriergemeinschaft. Die Dorfseite <a href="https://stockhausen-online.de/">stockhausen-online.de</a> habe ich aufgebaut und pflege sie.`,
+  en: `I live in Stockhausen in the Vogelsberg region of Hesse, Germany, and volunteer in the village: with the fire brigade, the local council and the community freezer cooperative. I built and maintain the village website <a href="https://stockhausen-online.de/">stockhausen-online.de</a>.`,
 };
 
-// Zweiter Teil der Einleitung: ahne.de als Testfeld (Links werden in Startseite.astro gesetzt)
-const STO = 'https://stockhausen-online.de/';
-const FLUG = 'https://stockhausen-online.de/dorf/karte/drohnenflug/';
+// Zweiter Teil der Einleitung: ahne.de als Testfeld (Konzept „Variante C“, Dezember 2026)
 export const testfeld: Text = {
-  de: `Diese Seite ist auch mein Testfeld: Neues probiere ich hier aus, bevor ich es auf anderen Webseiten wie <a href="${STO}">stockhausen-online.de</a> ausrolle – zum Beispiel den <a href="${FLUG}">Drohnenflug</a>.`,
-  en: `This site is also my testing ground: I try out new things here before rolling them out on other websites such as <a href="${STO}">stockhausen-online.de</a> – the <a href="${FLUG}">drone flight</a>, for example.`,
+  de: `ahne.de nutze ich zum Ausprobieren. Gerade zu sehen: der Drohnenflug oben auf der Seite und das <a href="${url('haus/')}">Haus-Männchen</a>, ein kleines Pixelspiel aus Stockhausen.`,
+  en: `I use ahne.de to try things out. Currently on show: the drone flight at the top of the page and the <a href="${url('en/house/')}">House figure</a>, a small pixel game set in Stockhausen.`,
 };
 
 export const ehrenamt: { name: Text; rolle: Text; href?: string }[] = [

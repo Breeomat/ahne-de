@@ -35,7 +35,10 @@ const logbuchDatum = eintrag.datum
   </div>
   </div>
 
-  <p class="einleitung block">{einleitung[sprache]} <Fragment set:html={testfeld[sprache]} /></p>
+  <div class="einleitung block">
+    <p set:html={einleitung[sprache]} />
+    <p set:html={testfeld[sprache]} />
+  </div>
 
   {eintrag.datum && eintrag[sprache] && (
     <section class="block logbuch">

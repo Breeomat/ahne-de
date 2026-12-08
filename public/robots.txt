@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# Verschlüsselte Datendateien (JSON kann kein noindex tragen); die Seiten selbst tragen noindex und bleiben erlaubt
+Disallow: /unterlagen/daten.enc.json
+Disallow: /dashboard/daten.enc.json
 
 Sitemap: https://www.ahne.de/sitemap-index.xml

@@ -12,13 +12,17 @@ export const seiten = {
   haus: { de: 'haus/', en: 'en/house/' },
   // versteckt: Browserspiel „Brummis Paketdienst“ (Spiel.astro), nicht in der Sitemap, noindex
   spiel: { de: 'spiel/', en: 'en/game/' },
+  // öffentlich: kurze Notizen zum „Testfeld“ (Notizen.astro, Einträge in src/lib/notizen.ts), in der Sitemap
+  notizen: { de: 'notizen/', en: 'en/notes/' },
 } satisfies Record<string, Text>;
 export type Seite = keyof typeof seiten;
 
 export const ui = {
   de: {
     locale: 'de_DE',
-    beschreibung: 'Persönliche Seite von Marc Ahne aus Stockhausen im Vogelsberg.',
+    beschreibung: 'Marc Ahne aus Stockhausen im Vogelsberg: Ehrenamt bei Feuerwehr, Ortsbeirat und Gefriergemeinschaft, Hobbys und Kontakt. Mit Drohnenflug über das Dorf.',
+    titelZusatz: 'Stockhausen im Vogelsberg',
+    notizen: 'Notizen',
     untertitel: 'Stockhausen im Vogelsberg',
     ehrenamt: 'Ehrenamt',
     gernMache: 'Was ich gern mache',
@@ -31,7 +35,9 @@ export const ui = {
   },
   en: {
     locale: 'en_GB',
-    beschreibung: 'Personal website of Marc Ahne from Stockhausen, Vogelsberg, Germany.',
+    beschreibung: 'Marc Ahne from Stockhausen, Vogelsberg (Germany): volunteer fire brigade, local council, hobbies and contact – with a drone flight over the village.',
+    titelZusatz: 'Stockhausen, Vogelsberg',
+    notizen: 'Notes',
     untertitel: 'Stockhausen, Vogelsberg, Germany',
     ehrenamt: 'Volunteering',
     gernMache: 'What I enjoy',

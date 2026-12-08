@@ -59,6 +59,8 @@ a:hover { text-decoration-thickness: 2px; }
 .untertitel { margin: 0; font-size: 1.15rem; color: var(--text-leise); }
 
 .einleitung { margin-top: 2rem; font-size: 1.15rem; }
+.einleitung p { margin: 0; }
+.einleitung p + p { margin-top: 0.75em; }
 
 .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie); }
 .liste li { padding: 0.85rem 0; border-bottom: 1px solid var(--linie); }
@@ -68,6 +70,8 @@ a:hover { text-decoration-thickness: 2px; }
 .fuss { padding-block: 1.5rem 2rem; border-top: 1px solid var(--linie); font-size: 0.9rem; color: var(--text-leise); }
 .fuss .huelle { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
 .fuss nav { display: flex; gap: 1.25rem; }
+.fuss__links { display: flex; flex-direction: column; gap: 0.35rem; }
+.fuss__privat { font-size: 0.8rem; opacity: 0.75; }
 .fuss a { color: inherit; }
 
 .zurueck { display: inline-block; margin-bottom: 2rem; font-size: 0.95rem; }
@@ -527,3 +531,10 @@ dialog.rezept[open] {
 .kopfzeile { display: flex; align-items: center; gap: clamp(0.8rem, 3vw, 1.6rem); }
 .kopfzeile .logo { width: clamp(64px, 14vw, 112px); height: auto; }
 .kopfzeile h1 { margin-bottom: 0.3rem; }
+
+/* Notizen (/notizen/, /en/notes/) */
+.notiz { margin-top: 1.5rem; }
+.notiz h2 { margin: 0; }
+.notiz__datum { margin: 0.2rem 0 0.6rem; font-size: 0.85rem; color: var(--text-leise); }
+/* Startseite: Platz unter dem Seitenfuß für Brummis Ladestation (fest unten links), damit sie keine Links verdeckt */
+body:has(.brummi-station) .fuss { padding-bottom: 4.5rem; }

@@ -307,12 +307,25 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   nur aus den gelieferten Daten; braucht das vorhandene Secret `ANTHROPIC_API_KEY`, dabei gehen Termine und Wetter an die
   Claude-API). Braucht die Repository-Secrets
   `DASHBOARD_PASSWORT` (dasselbe Passwort wie bei den Unterlagen; mehrere je Zeile) und `ICLOUD_KALENDER_URL` (mehrere
-  Kalender je Zeile). Ohne Passwort-Secret keine Daten. Aktualisiert bei jedem Push und nachts mit dem Zeitplan.
+  Kalender je Zeile). Ohne Passwort-Secret keine Daten. Aktualisiert bei jedem Push, nachts mit dem Zeitplan und zusätzlich morgens (cron `7 5 * * *`, ca. 6 Uhr Winterzeit;
+  GitHub startet geplante Läufe oft verspätet). Serientermine werden in Ortszeit berechnet (`vorkommen`), damit
+  EXDATE/RECURRENCE-ID nach der Zeitumstellung passen.
 - „Wärmepumpen live“ (Seitenfuß, `Basis.astro`): Link auf das lokale Dashboard http://192.168.178.95:8080/ – nur im
   Heimnetz erreichbar (Wunsch des Seiteninhabers).
 - Name, E-Mail, Anschrift (Impressum und Visitenkarte), Telefon (nur Visitenkarte): `src/lib/site.ts`.
-- Texte „über mich“ (Einleitung, Ehrenamt, Hobbys) je Sprache: `src/lib/ueber-mich.ts`. Nichts über Beruf und
+- Texte „über mich“ (Einleitung, Ehrenamt, Hobbys) je Sprache: `src/lib/ueber-mich.ts`. Einleitung nach Konzept „Variante C“
+  (Dezember 2026): zwei Absätze `einleitung` und `testfeld` (HTML, Links auf stockhausen-online.de und das Haus-Männchen). Nichts über Beruf und
   Arbeitgeber (Wunsch des Seiteninhabers) – das steht nur auf der versteckten Visitenkarte.
+- Notizen (`/notizen/`, `/en/notes/`, öffentlich, in der Sitemap): kurze Einträge zum „Testfeld“ (was hier ausprobiert wurde
+  und was auf stockhausen-online.de übernommen wurde) in `src/lib/notizen.ts` (neueste zuerst, DE und EN), Seite
+  `src/components/Notizen.astro`. Nichts erfinden, nur Umgesetztes.
+- Seitenfuß (`Basis.astro`): erste Zeile © · Haus-Männchen · Notizen · Wärmepumpe · Wärmepumpen live (beide bleiben auf
+  Wunsch), darunter klein Unterlagen · Dashboard (`rel="nofollow"`), rechts Impressum · Datenschutz. Auf der Startseite
+  extra Platz unten für Brummis Ladestation.
+- Seitentitel: Startseite „Marc Ahne · Stockhausen im Vogelsberg“ (`titelZusatz` in `ui`), sonst „<titel> · Marc Ahne“;
+  Haus-Seiten mit eigenem `seitentitel` (Überschrift bleibt `titel`). Meta-Beschreibungen 120–155 Zeichen.
+  `public/robots.txt` sperrt nur die verschlüsselten JSON-Dateien (`/unterlagen/daten.enc.json`, `/dashboard/daten.enc.json`);
+  noindex-Seiten NICHT per Disallow sperren (sonst sieht Google das noindex nicht).
 - Seiten liegen als Komponenten in `src/components/` (Startseite, Impressum, Datenschutz); `src/pages/` und
   `src/pages/en/` binden sie nur mit `sprache` ein. Neue Seite: Komponente + beide Seiten + Eintrag in `seiten`.
 - Impressum und Datenschutz: bei neuen externen Diensten (Formulare, Statistik, eingebettete Inhalte)

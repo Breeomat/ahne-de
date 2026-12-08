@@ -1,0 +1,28 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { url } from '../lib/site';
+import { seiten, ui, type Sprache } from '../lib/sprache';
+import { notizen } from '../lib/notizen';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const t = ui[sprache];
+const de = sprache === 'de';
+const datum = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString(de ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Basis sprache={sprache} seite="notizen" titel={de ? 'Notizen aus dem Testfeld' : 'Notes from the testing ground'}
+  beschreibung={de ? 'Kurze Notizen von Marc Ahne: was auf ahne.de ausprobiert wurde und was davon auf stockhausen-online.de übernommen wurde.' : 'Short notes by Marc Ahne: what was tried out on ahne.de and what moved on to stockhausen-online.de.'}>
+  <a class="zurueck" href={url(seiten.start[sprache])}>← {t.startseite}</a>
+  <h1>{t.notizen}</h1>
+  <p>{de ? 'Was ich auf ahne.de ausprobiere und was davon auf anderen Seiten landet.' : 'What I try out on ahne.de and what ends up on other websites.'}</p>
+  {notizen.map((n) => (
+    <article class="notiz block">
+      <h2>{n.titel[sprache]}</h2>
+      <p class="notiz__datum"><time datetime={n.datum}>{datum(n.datum)}</time></p>
+      <p set:html={n.text[sprache]} />
+    </article>
+  ))}
+</Basis>

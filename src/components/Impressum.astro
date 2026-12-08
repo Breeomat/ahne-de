@@ -11,7 +11,7 @@ const { sprache } = Astro.props;
 const t = ui[sprache];
 const de = sprache === 'de';
 ---
-<Basis sprache={sprache} seite="impressum" titel={t.impressum} beschreibung={de ? `Impressum der Seite von ${person.name}.` : `Legal notice for the website of ${person.name}.`}>
+<Basis sprache={sprache} seite="impressum" titel={t.impressum} beschreibung={de ? `Impressum von www.ahne.de, der persönlichen Seite von ${person.name} aus Herbstein-Stockhausen.` : `Legal notice for www.ahne.de, the personal website of ${person.name} from Herbstein-Stockhausen, Germany.`}>
   <a class="zurueck" href={url(seiten.start[sprache])}>← {t.startseite}</a>
   <h1>{t.impressum}</h1>
 

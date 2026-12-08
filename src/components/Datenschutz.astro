@@ -12,7 +12,7 @@ const t = ui[sprache];
 const impressum = url(seiten.impressum[sprache]);
 const mailto = `mailto:${person.email}`;
 ---
-<Basis sprache={sprache} seite="datenschutz" titel={t.datenschutz} beschreibung={sprache === 'de' ? `Datenschutzerklärung der Seite von ${person.name}.` : `Privacy policy for the website of ${person.name}.`}>
+<Basis sprache={sprache} seite="datenschutz" titel={t.datenschutz} beschreibung={sprache === 'de' ? 'Datenschutzerklärung für www.ahne.de: welche Daten beim Besuch der Seite anfallen und wie sie verarbeitet werden.' : 'Privacy policy for www.ahne.de: what data is processed when you visit the site and how.'}>
   <a class="zurueck" href={url(seiten.start[sprache])}>← {t.startseite}</a>
   {sprache === 'de' ? (
     <>

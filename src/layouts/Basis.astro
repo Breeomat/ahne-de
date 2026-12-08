@@ -19,7 +19,7 @@ const { sprache = 'de', seite = 'start', titel, beschreibung: b0, schlicht = fal
 const rs: Sprache = sprache === 'it' ? 'en' : sprache; // Sprache für Rahmentexte und Seitenpaare
 const beschreibung = b0 ?? ui[rs].beschreibung;
 const t = ui[rs];
-const seitentitel = titel ? `${titel} · ${person.name}` : person.name;
+const seitentitel = titel ? `${titel} · ${person.name}` : `${person.name} · ${ui[rs].titelZusatz}`;
 const kanonisch = new URL(Astro.url.pathname, Astro.site).href;
 const fehlerseite = Astro.url.pathname.startsWith(url('404'));
 const fassungen: { sprache: Sprache | 'it'; href: string }[] = (['de', 'en'] as const).map((s) => ({ sprache: s, href: url(seiten[seite][s]) }));
@@ -73,11 +73,14 @@ const strukturiert = {
     </main>
     <footer class="fuss">
       <div class="huelle">
-        <span>© {new Date().getFullYear()} {person.name} · <a href={sprache === 'it' ? url('it/casa/') : url(seiten.haus[sprache])}>{sprache === 'de' ? 'Haus-Männchen' : sprache === 'it' ? 'La casa di Mario' : 'House figure'}</a>
-          · <a href={url('waermepumpe/')}>{sprache === 'de' ? 'Wärmepumpe' : 'Heat pump (German)'}</a>
-          · <a href="http://192.168.178.95:8080/" title={sprache === 'de' ? 'Live-Dashboard, nur im Heimnetz erreichbar' : 'Live dashboard, home network only'}>{sprache === 'de' ? 'Wärmepumpen live' : 'Heat pumps live'}</a>
-          · <a href={url('unterlagen/')} rel="nofollow" title={sprache === 'de' ? 'Dokumentenablage, passwortgeschützt' : 'Document archive, password protected'}>{sprache === 'de' ? 'Unterlagen' : 'Documents'}</a>
-          · <a href={url('dashboard/')} rel="nofollow" title={sprache === 'de' ? 'Termine und Wetter, passwortgeschützt' : 'Appointments and weather, password protected'}>Dashboard</a></span>
+        <div class="fuss__links">
+          <span>© {new Date().getFullYear()} {person.name} · <a href={sprache === 'it' ? url('it/casa/') : url(seiten.haus[sprache])}>{sprache === 'de' ? 'Haus-Männchen' : sprache === 'it' ? 'La casa di Mario' : 'House figure'}</a>
+            · <a href={url(seiten.notizen[rs])}>{t.notizen}</a>
+            · <a href={url('waermepumpe/')}>{sprache === 'de' ? 'Wärmepumpe' : 'Heat pump (German)'}</a>
+            · <a href="http://192.168.178.95:8080/" title={sprache === 'de' ? 'Live-Dashboard, nur im Heimnetz erreichbar' : 'Live dashboard, home network only'}>{sprache === 'de' ? 'Wärmepumpen live' : 'Heat pumps live'}</a></span>
+          <span class="fuss__privat"><a href={url('unterlagen/')} rel="nofollow" title={sprache === 'de' ? 'Dokumentenablage, passwortgeschützt' : 'Document archive, password protected'}>{sprache === 'de' ? 'Unterlagen' : 'Documents'}</a>
+            · <a href={url('dashboard/')} rel="nofollow" title={sprache === 'de' ? 'Termine und Wetter, passwortgeschützt' : 'Appointments and weather, password protected'}>Dashboard</a></span>
+        </div>
         <nav aria-label={t.rechtliches}>
           <a href={url(seiten.impressum[rs])}>{t.impressum}</a>
           <a href={url(seiten.datenschutz[rs])}>{t.datenschutz}</a>

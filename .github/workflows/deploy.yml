@@ -8,6 +8,8 @@ on:
     # GitHub startet geplante Läufe oft Stunden später (bei stockhausen-online bis ~6 h) – früh angesetzt ist der
     # Eintrag trotzdem morgens da; das Datum nimmt das Skript in deutscher Zeit.
     - cron: '5 23 * * *'
+    # zusätzlich morgens (ca. 6 Uhr Winterzeit), damit das Dashboard Kalenderänderungen vom Abend/frühen Morgen zeigt
+    - cron: '7 5 * * *'
   workflow_dispatch:
 
 permissions:
