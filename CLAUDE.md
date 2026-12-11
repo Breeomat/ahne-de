@@ -311,7 +311,8 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   GitHub startet geplante Läufe oft verspätet). Serientermine werden in Ortszeit berechnet (`vorkommen`), damit
   EXDATE/RECURRENCE-ID nach der Zeitumstellung passen.
 - „Wärmepumpen live“ (Seitenfuß, `Basis.astro`): Link auf das lokale Dashboard http://192.168.178.95:8080/ – nur im
-  Heimnetz erreichbar (Wunsch des Seiteninhabers).
+  Heimnetz erreichbar (Wunsch des Seiteninhabers). Daneben „FRITZ!Box“ → http://fritz.box/ (ebenfalls nur im Heimnetz).
+  Beide stehen auch in der Datenschutzerklärung.
 - Name, E-Mail, Anschrift (Impressum und Visitenkarte), Telefon (nur Visitenkarte): `src/lib/site.ts`.
 - Texte „über mich“ (Einleitung, Ehrenamt, Hobbys) je Sprache: `src/lib/ueber-mich.ts`. Einleitung nach Konzept „Variante C“
   (Dezember 2026): zwei Absätze `einleitung` und `testfeld` (HTML, Links auf stockhausen-online.de und das Haus-Männchen). Nichts über Beruf und
@@ -319,7 +320,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
 - Notizen (`/notizen/`, `/en/notes/`, öffentlich, in der Sitemap): kurze Einträge zum „Testfeld“ (was hier ausprobiert wurde
   und was auf stockhausen-online.de übernommen wurde) in `src/lib/notizen.ts` (neueste zuerst, DE und EN), Seite
   `src/components/Notizen.astro`. Nichts erfinden, nur Umgesetztes.
-- Seitenfuß (`Basis.astro`): erste Zeile © · Haus-Männchen · Notizen · Wärmepumpe · Wärmepumpen live (beide bleiben auf
+- Seitenfuß (`Basis.astro`): erste Zeile © · Haus-Männchen · Notizen · Wärmepumpe · Wärmepumpen live · FRITZ!Box (bleiben auf
   Wunsch), darunter klein Unterlagen · Dashboard (`rel="nofollow"`), rechts Impressum · Datenschutz. Auf der Startseite
   extra Platz unten für Brummis Ladestation.
 - Seitentitel: Startseite „Marc Ahne · Stockhausen im Vogelsberg“ (`titelZusatz` in `ui`), sonst „<titel> · Marc Ahne“;
