@@ -311,7 +311,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   GitHub startet geplante Läufe oft verspätet). Serientermine werden in Ortszeit berechnet (`vorkommen`), damit
   EXDATE/RECURRENCE-ID nach der Zeitumstellung passen.
 - „Wärmepumpen live“ (Seitenfuß, `Basis.astro`): Link auf das lokale Dashboard http://192.168.178.95:8080/ – nur im
-  Heimnetz erreichbar (Wunsch des Seiteninhabers). Daneben „FRITZ!Box“ → http://fritz.box/ (ebenfalls nur im Heimnetz).
+  Heimnetz erreichbar (Wunsch des Seiteninhabers). Daneben „FRITZ!Box“ → eigenes FRITZ!Box-Dashboard http://192.168.178.75:8081/ (ebenfalls nur im Heimnetz).
   Beide stehen auch in der Datenschutzerklärung.
 - Name, E-Mail, Anschrift (Impressum und Visitenkarte), Telefon (nur Visitenkarte): `src/lib/site.ts`.
 - Texte „über mich“ (Einleitung, Ehrenamt, Hobbys) je Sprache: `src/lib/ueber-mich.ts`. Einleitung nach Konzept „Variante C“
