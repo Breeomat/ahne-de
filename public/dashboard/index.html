@@ -108,7 +108,24 @@ select option{background:#14172a}
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+// Ohne sicheren Kontext (eingebettet in die Heimnetz-Vollansicht über http://) gibt es kein crypto.subtle → Ersatz laden
+function ersatzLaden() {
+  return window.ErsatzKrypto ? Promise.resolve() : new Promise((ok, fehl) => {
+    const s = document.createElement("script"); s.src = "ersatz-krypto.js"; s.onload = ok; s.onerror = () => fehl(new Error("Ersatz nicht ladbar")); document.head.append(s);
+  });
+}
+async function entschluesselnErsatz(paket, pw) {
+  await ersatzLaden();
+  const { pbkdf2, gcmEntschluesseln } = window.ErsatzKrypto, enc = new TextEncoder();
+  let key = null;
+  for (const z of paket.zugaenge) {
+    try { key = gcmEntschluesseln(pbkdf2(enc.encode(pw), b64(z.salz), paket.runden), b64(z.iv), b64(z.schluessel)); break; } catch (e) { /* nächster Zugang */ }
+  }
+  if (!key) throw new Error("Passwort falsch");
+  return JSON.parse(new TextDecoder().decode(gcmEntschluesseln(key, b64(paket.iv), b64(paket.daten))));
+}
 async function entschluesseln(paket, pw) {
+  if (!window.crypto || !crypto.subtle) return entschluesselnErsatz(paket, pw);
   const basis = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
   let key = null;
   for (const z of paket.zugaenge) {

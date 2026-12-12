@@ -313,6 +313,17 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
 - „Wärmepumpen live“ (Seitenfuß, `Basis.astro`): Link auf das lokale Dashboard http://192.168.178.95:8080/ – nur im
   Heimnetz erreichbar (Wunsch des Seiteninhabers). Daneben „FRITZ!Box“ → eigenes FRITZ!Box-Dashboard http://192.168.178.75:8081/ (ebenfalls nur im Heimnetz).
   Beide stehen auch in der Datenschutzerklärung.
+- „Alles in einem“ (`/alles/`, Link im Seitenfuß klein mit `rel="nofollow"`, `noindex`): alle Dashboards auf einer Seite,
+  eigenständiges HTML `public/alles/index.html` (Stil wie das Dashboard, Liste `TEILE`: Dashboard, Wärmepumpe Vortag,
+  Wärmepumpen live, FRITZ!Box; je Abschnitt eingebettet in einem Rahmen, „Neues Fenster“, Zuklappen – gemerkt im Browser).
+  Zwei Ansichten: Auf www.ahne.de (HTTPS, „Unterwegs-Ansicht“) dürfen Browser die http-Heimnetz-Dashboards nicht einbetten
+  oder prüfen (Mixed Content) – dort nur Dashboard und Wärmepumpe, die anderen mit Hinweis und Knopf „Vollansicht öffnen“.
+  „Vollansicht“ (`VOLL` = http://192.168.178.75:8090/, Heimnetz oder VPN): `scripts/alles/alles_server.py` (nur Python-
+  Standardbibliothek, Port 8090, `alles_server.bat` für die Aufgabenplanung beim Start) liefert auf dem PC dieselbe Seite aus
+  (holt https://www.ahne.de/alles/ alle 10 Minuten, Kopie `alles.html` als Rückfall); dort prüft die Seite per Abruf, welche
+  Heimnetz-Dashboards erreichbar sind, und bettet sie ein. Weil eine http-Seite im Heimnetz kein „sicherer Kontext“ ist (kein
+  `crypto.subtle`), entschlüsselt das Dashboard dann mit `public/dashboard/ersatz-krypto.js` (PBKDF2-SHA256 und AES-GCM in
+  reinem JavaScript, wird nur bei Bedarf geladen, ca. 1 s). Später geplant: Heimnetz-Dashboards auf HTTPS umstellen.
 - Name, E-Mail, Anschrift (Impressum und Visitenkarte), Telefon (nur Visitenkarte): `src/lib/site.ts`.
 - Texte „über mich“ (Einleitung, Ehrenamt, Hobbys) je Sprache: `src/lib/ueber-mich.ts`. Einleitung nach Konzept „Variante C“
   (Dezember 2026): zwei Absätze `einleitung` und `testfeld` (HTML, Links auf stockhausen-online.de und das Haus-Männchen). Nichts über Beruf und
@@ -321,7 +332,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   und was auf stockhausen-online.de übernommen wurde) in `src/lib/notizen.ts` (neueste zuerst, DE und EN), Seite
   `src/components/Notizen.astro`. Nichts erfinden, nur Umgesetztes.
 - Seitenfuß (`Basis.astro`): erste Zeile © · Haus-Männchen · Notizen · Wärmepumpe · Wärmepumpen live · FRITZ!Box (bleiben auf
-  Wunsch), darunter klein Unterlagen · Dashboard (`rel="nofollow"`), rechts Impressum · Datenschutz. Auf der Startseite
+  Wunsch), darunter klein Unterlagen · Dashboard · Alles in einem (`rel="nofollow"`), rechts Impressum · Datenschutz. Auf der Startseite
   extra Platz unten für Brummis Ladestation.
 - Seitentitel: Startseite „Marc Ahne · Stockhausen im Vogelsberg“ (`titelZusatz` in `ui`), sonst „<titel> · Marc Ahne“;
   Haus-Seiten mit eigenem `seitentitel` (Überschrift bleibt `titel`). Meta-Beschreibungen 120–155 Zeichen.

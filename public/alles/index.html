@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0c18">
+<title>Alles in einem</title>
+<link rel="icon" href="https://www.ahne.de/favicon.svg" type="image/svg+xml">
+<style>
+/* Farben und Effekte wie www.ahne.de und /unterlagen/ */
+:root{--bg:#0a0c18;--karte:rgb(255 255 255 / .06);--karte-hover:rgb(255 255 255 / .09);--text:#eef0ff;--leise:#a9aecb;--linie:rgb(255 255 255 / .12);
+  --gold:#f2d27a;--akzent:#e8c25a;--verlauf:linear-gradient(100deg,#b8862b,#f6e39b 30%,#d4a63a 50%,#fff0b8 70%,#b8862b);
+  --warn:#ffb38a;--warn-bg:rgb(255 138 80 / .14);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.6 "Inter Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;isolation:isolate;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
+  background:radial-gradient(30vmax 30vmax at 20% 25%,rgb(124 245 214 / .35),transparent 70%),radial-gradient(35vmax 35vmax at 80% 20%,rgb(139 157 255 / .35),transparent 70%),radial-gradient(30vmax 30vmax at 60% 85%,rgb(255 138 216 / .3),transparent 70%);
+  filter:blur(40px);animation:wolken 24s ease-in-out infinite alternate}
+@keyframes wolken{0%{transform:translateZ(0) rotate(0) scale(1)}to{transform:translate3d(4vmax,-3vmax,0) rotate(25deg) scale(1.15)}}
+@keyframes schimmern{to{background-position:300% 0}}
+@media (prefers-reduced-motion:reduce){*,body:before{animation:none!important;transition:none!important}}
+.huelle{max-width:1100px;margin:0 auto;padding:0 16px}
+header{padding:36px 0 14px}
+h1{margin:0;font-size:clamp(2.2rem,7vw,3.4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;
+  background:var(--verlauf);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:schimmern 10s linear infinite}
+.stand{color:var(--leise);font-size:.9rem}
+.glas{background:var(--karte);border:1px solid var(--linie);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#tor{max-width:400px;margin:14vh auto 0;border-radius:18px;padding:30px}
+#tor h1{margin-bottom:4px}
+input,select,button{font:inherit;color:inherit}
+input[type=password],input[type=search],select{width:100%;padding:10px 12px;border:1px solid var(--linie);border-radius:12px;background:rgb(0 0 0 / .35);outline:none}
+input:focus,select:focus{border-color:var(--akzent);box-shadow:0 0 0 3px rgb(232 194 90 / .2)}
+select option{background:#14172a}
+#tor button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:12px;background:var(--verlauf);background-size:200% 100%;color:#1a1405;font-weight:700;cursor:pointer;transition:background-position .6s}
+#tor button:hover{background-position:100% 0}
+.modus{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--linie);background:var(--karte);font-size:.88rem}
+.modus::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--farbe,#a9aecb);box-shadow:0 0 8px var(--farbe,#a9aecb)}
+.modus.heim{--farbe:#7cf5d6}.modus.unterwegs{--farbe:#f2d27a}
+.hinweis{color:var(--leise);font-size:.92rem;max-width:70ch;margin:10px 0 0}
+.knopf{display:inline-block;padding:7px 14px;border:1px solid var(--linie);border-radius:999px;background:rgb(0 0 0 / .25);color:var(--text);text-decoration:none;font-size:.9rem;cursor:pointer}
+.knopf:hover{border-color:var(--akzent);color:var(--gold)}
+.knopf.gold{border:0;background:var(--verlauf);background-size:200% 100%;color:#1a1405;font-weight:700}
+.navi{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.teile{display:grid;gap:16px;padding:14px 0 48px}
+.teil{border-radius:18px;padding:14px 16px 16px}
+.teil__kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.teil__kopf h2{margin:0;flex:1 1 auto;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.teil__kopf h2::before{content:'';display:inline-block;width:.5em;height:.5em;margin-right:.5em;border-radius:50%;background:var(--verlauf);box-shadow:0 0 10px rgb(242 210 122 / .7);vertical-align:.08em}
+.status{font-size:.82rem;color:var(--leise)}
+.status.ok{color:#7cf5d6}.status.weg{color:#ffb38a}
+.rahmen{height:78vh;min-height:320px;resize:vertical;overflow:hidden;border-radius:12px;border:1px solid var(--linie);background:#0a0c18}
+.rahmen iframe{width:100%;height:100%;border:0;display:block}
+.teil.zu .rahmen,.teil.zu .gesperrt{display:none}
+.gesperrt{border:1px dashed var(--linie);border-radius:12px;padding:18px;color:var(--leise)}
+.gesperrt p{margin:0 0 12px}
+</style>
+</head>
+<body>
+<header class="huelle">
+  <h1>Alles in einem</h1>
+  <div id="modus" class="modus"></div>
+  <p class="hinweis" id="hinweis"></p>
+  <nav class="navi" id="navi" aria-label="Bereiche"></nav>
+</header>
+<main class="huelle teile" id="teile"></main>
+<script>
+// Alles in einem: dieselbe Datei läuft an zwei Stellen.
+//  - https://www.ahne.de/alles/  (unterwegs): Dashboard und Wärmepumpe-Vortag eingebettet; Heimnetz-Dashboards nur als Hinweis,
+//    weil Browser einer HTTPS-Seite das Einbetten/Prüfen von http://192.168.… verbieten.
+//  - Vollansicht im Heimnetz (http://…, ausgeliefert von scripts/alles/alles_server.py auf dem PC; auch per VPN):
+//    zusätzlich die Heimnetz-Dashboards, sofern erreichbar.
+const AHNE = location.hostname.endsWith("ahne.de") ? "/" : "https://www.ahne.de/";
+const HEIM = location.protocol === "http:";               // ausgeliefert im Heimnetz (oder lokal getestet)
+const VOLL = "http://192.168.178.75:8090/";                // Adresse der Vollansicht (PC mit alles_server.py)
+const TEILE = [
+  { id: "dashboard",   titel: "Dashboard",            url: AHNE + "dashboard/",   ueberall: true },
+  { id: "waermepumpe", titel: "Wärmepumpen · Vortag", url: AHNE + "waermepumpe/", ueberall: true },
+  { id: "wplive",      titel: "Wärmepumpen live",     url: "http://192.168.178.95:8080/" },
+  { id: "fritz",       titel: "FRITZ!Box",            url: "http://192.168.178.75:8081/" },
+];
+const merk = { lesen(k) { try { return localStorage.getItem("alles:" + k); } catch { return null; } }, setzen(k, v) { try { localStorage.setItem("alles:" + k, v); } catch {} } };
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+document.getElementById("modus").className = "modus " + (HEIM ? "heim" : "unterwegs");
+document.getElementById("modus").textContent = HEIM ? "Vollansicht · Heimnetz oder VPN" : "Unterwegs-Ansicht";
+document.getElementById("hinweis").innerHTML = HEIM
+  ? "Hier erscheint alles, was gerade erreichbar ist. Das Dashboard fragt wie gewohnt nach dem Passwort."
+  : `Die Heimnetz-Dashboards kann diese Seite nicht einbetten (Browser-Sperre für unverschlüsselte Adressen). Zu Hause oder per VPN: <a class="knopf gold" href="${VOLL}">Vollansicht öffnen</a>`;
+
+// Heimnetz-Dienst erreichbar? (nur in der Vollansicht möglich; Antwort ist „opak“, zählt nur, dass überhaupt eine kommt)
+async function erreichbar(url) {
+  const ab = new AbortController(), t = setTimeout(() => ab.abort(), 3000);
+  try { await fetch(url, { mode: "no-cors", cache: "no-store", signal: ab.signal }); return true; } catch { return false; } finally { clearTimeout(t); }
+}
+
+const main = document.getElementById("teile"), navi = document.getElementById("navi");
+for (const t of TEILE) {
+  const zu = merk.lesen("zu:" + t.id) === "1";
+  const s = document.createElement("section");
+  s.className = "teil glas" + (zu ? " zu" : ""); s.id = t.id;
+  s.innerHTML = `<div class="teil__kopf"><h2>${esc(t.titel)}</h2><span class="status" data-status></span>
+      <a class="knopf" href="${t.url}" target="_blank" rel="noopener">Neues Fenster</a>
+      <button class="knopf" type="button" data-zu>${zu ? "Aufklappen" : "Zuklappen"}</button></div><div data-inhalt></div>`;
+  main.append(s);
+  navi.insertAdjacentHTML("beforeend", `<a class="knopf" href="#${t.id}">${esc(t.titel)}</a>`);
+  const status = s.querySelector("[data-status]"), inhalt = s.querySelector("[data-inhalt]");
+  const einbetten = () => { inhalt.innerHTML = `<div class="rahmen"><iframe src="${t.url}" title="${esc(t.titel)}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>`; };
+  s.querySelector("[data-zu]").addEventListener("click", (e) => {
+    const jetztZu = s.classList.toggle("zu"); merk.setzen("zu:" + t.id, jetztZu ? "1" : "0"); e.target.textContent = jetztZu ? "Aufklappen" : "Zuklappen";
+  });
+  if (t.ueberall) { einbetten(); continue; }
+  if (!HEIM) {
+    status.textContent = "nur im Heimnetz";
+    inhalt.innerHTML = `<div class="gesperrt"><p>Nur im Heimnetz oder per VPN erreichbar. Diese Seite kann es von hier aus nicht anzeigen.</p><a class="knopf gold" href="${VOLL}#${t.id}">In der Vollansicht öffnen</a></div>`;
+    continue;
+  }
+  const pruefen = async () => {
+    status.className = "status"; status.textContent = "prüfe …";
+    if (await erreichbar(t.url)) { status.className = "status ok"; status.textContent = "erreichbar"; einbetten(); }
+    else {
+      status.className = "status weg"; status.textContent = "nicht erreichbar";
+      inhalt.innerHTML = `<div class="gesperrt"><p>Gerade nicht erreichbar – ist das Gerät an und läuft das Dashboard?</p><button class="knopf" type="button">Erneut prüfen</button></div>`;
+      inhalt.querySelector("button").addEventListener("click", pruefen);
+    }
+  };
+  pruefen();
+}
+</script>
+</body>
+</html>
