@@ -1,8 +1,8 @@
 {
- "version": "1.4",
+ "version": "1.5",
  "status": "ok",
  "meldung": "",
- "stand": 1797083149.8260896,
+ "stand": 1797083550.0138257,
  "module": [
   {
    "name": "Dieter Keller",
@@ -24,11 +24,11 @@
    "akku_volt": 1.51,
    "temperatur": 8.9,
    "wlan": -76,
-   "bild_zeit": 1797083149.826019,
+   "bild_zeit": 1797083550.013754,
    "videos": [
     {
      "zeit": 1797082188.0,
-     "drive": "1nJvHwWUZP9Exx6Y1ki3zzfVVVYBnQQox"
+     "drive": "local-132549"
     }
    ]
   },
@@ -44,11 +44,11 @@
    "akku_volt": 1.46,
    "temperatur": 11.7,
    "wlan": -64,
-   "bild_zeit": 1797083149.8260252,
+   "bild_zeit": 1797083550.01376,
    "videos": [
     {
      "zeit": 1797082199.0,
-     "drive": "1rc3XvidOIObqRQzORYzC7IzN2wP0IBRT"
+     "drive": "local-132551"
     }
    ]
   }
