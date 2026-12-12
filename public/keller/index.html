@@ -3,13 +3,20 @@
 <head>
 <meta name="robots" content="noindex, nofollow"><script>window.BLINK_CFG = {statisch: true, modul: "Dieter Keller", ordner: "https://drive.google.com/drive/folders/1d5xgmLjcLqXFIwn3Jq2_FtpC2cFkkZ78"};</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0c18">
 <title>Blink-Kameras · R2D2</title>
 <style>
 :root{--bg:#0a0c18;--karte:rgb(255 255 255 / .06);--text:#eef0ff;--leise:#a9aecb;--linie:rgb(255 255 255 / .12);--gruen:#5fd48a;--rot:#ff8080;--gelb:#f2c94c}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(1200px 700px at 10% -10%,#1d2350 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-.huelle{max-width:1200px;margin:0 auto;padding:18px}
+.huelle{max-width:1200px;margin:0 auto;padding:18px;padding-top:max(18px,env(safe-area-inset-top))}
+#neu{margin:0;padding:2px 10px;font-size:1.05rem;line-height:1.4}
+#ziehen{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translate(-50%,-60px);transition:transform .15s;z-index:40;background:rgb(255 255 255 / .14);border:1px solid var(--linie);border-radius:999px;padding:4px 14px;font-size:.85rem;pointer-events:none}
+.dreht{display:inline-block;animation:dreh 1s linear infinite}@keyframes dreh{to{transform:rotate(360deg)}}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
 h1{margin:0;font-size:1.5rem}
 h2{margin:0 0 10px;font-size:1.05rem}
@@ -53,10 +60,12 @@ a.ordner{color:#9db4ff}
 </style>
 </head>
 <body>
+<div id="ziehen">↓ Loslassen zum Aktualisieren</div>
 <div class="huelle">
   <header>
     <h1 id="titel">Blink-Kameras</h1>
     <span class="leise" id="stand">lädt …</span>
+    <button type="button" id="neu" title="Aktualisieren" aria-label="Aktualisieren">↻</button>
   </header>
   <div id="hinweis" class="glas hinweis" hidden></div>
   <div class="module" id="module"></div>
@@ -127,7 +136,7 @@ function karte(k) {
 let letzte = null;
 async function laden() {
   try {
-    const d = await (await fetch(CFG.statisch ? "daten.json" : "/api", {cache: "no-store"})).json();
+    const d = await (await fetch(CFG.statisch ? `daten.json?t=${Date.now()}` : "/api", {cache: "no-store"})).json();
     if (CFG.modul) {
       d.module = (d.module || []).filter(m => m.name === CFG.modul);
       d.kameras = (d.kameras || []).filter(k => k.modul === CFG.modul);
@@ -194,6 +203,33 @@ document.addEventListener("fullscreenchange", () => { if (!document.fullscreenEl
 let wischX = null;
 gross.addEventListener("touchstart", e => { wischX = e.touches[0].clientX; }, {passive: true});
 gross.addEventListener("touchend", e => { if (wischX === null) return; const dx = e.changedTouches[0].clientX - wischX; wischX = null; if (Math.abs(dx) > 50) { e.preventDefault(); blaettern(dx < 0 ? 1 : -1); } });
+
+// ---- Aktualisieren: Knopf ↻, beim Zurückkehren in die App (iPhone-Web-App) und durch Herunterziehen
+const neuKnopf = document.getElementById("neu");
+async function aktualisieren() {
+  neuKnopf.disabled = true; neuKnopf.innerHTML = `<span class="dreht">↻</span>`;
+  await Promise.all([laden(), new Promise(r => setTimeout(r, 500))]);
+  neuKnopf.disabled = false; neuKnopf.textContent = "↻";
+}
+neuKnopf.addEventListener("click", aktualisieren);
+let zuletztVersteckt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) zuletztVersteckt = Date.now(); else if (Date.now() - zuletztVersteckt > 5000) aktualisieren();
+});
+window.addEventListener("pageshow", e => { if (e.persisted) aktualisieren(); });
+const ziehen = document.getElementById("ziehen");
+let ziehStart = null, ziehWeg = 0;
+document.addEventListener("touchstart", e => { ziehStart = (window.scrollY <= 0 && gross.hidden) ? e.touches[0].clientY : null; ziehWeg = 0; }, {passive: true});
+document.addEventListener("touchmove", e => {
+  if (ziehStart === null) return;
+  ziehWeg = e.touches[0].clientY - ziehStart;
+  ziehen.style.transform = `translate(-50%, ${Math.min(0, -60 + Math.max(0, ziehWeg) * .8)}px)`;
+  ziehen.textContent = ziehWeg > 80 ? "↻ Loslassen zum Aktualisieren" : "↓ Weiter ziehen zum Aktualisieren";
+}, {passive: true});
+document.addEventListener("touchend", () => {
+  if (ziehStart !== null && ziehWeg > 80) aktualisieren();
+  ziehStart = null; ziehen.style.transform = "translate(-50%, -60px)";
+});
 
 laden();
 setInterval(laden, 60000);
