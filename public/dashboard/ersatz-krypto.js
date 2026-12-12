@@ -1,7 +1,8 @@
-// Ersatz für crypto.subtle (PBKDF2-SHA256 + AES-256-GCM), zum Entschlüsseln (und für die Unterlagen auch zum Verschlüsseln).
-// Wird nur geladen, wenn der Browser crypto.subtle nicht anbietet: das ist der Fall, wenn das Dashboard in der
-// Heimnetz-Vollansicht (http://…, kein „sicherer Kontext“) eingebettet ist. Auf https://www.ahne.de wird es nicht benutzt.
+// Ersatz für crypto.subtle (PBKDF2-SHA256 + AES-256-GCM), zum Entschlüsseln und Verschlüsseln.
+// Wird nur geladen, wenn der Browser crypto.subtle nicht anbietet: das ist der Fall, wenn Dashboard oder Unterlagen in der
+// Heimnetz-Vollansicht (http://…, kein „sicherer Kontext“) eingebettet sind. Auf https://www.ahne.de wird es nicht benutzt.
 // Ergebnis wie WebCrypto: wirft bei falschem Schlüssel (Prüfsumme/Tag stimmt nicht).
+// Schnell gerechnet mit 32-Bit-Zahlen: AES über Tabellen (T-Tabellen), GHASH über 4-Bit-Tabellen (wie mbedTLS).
 (function () {
   'use strict';
   // ---- SHA-256
@@ -33,7 +34,7 @@
   const zuBytes = (h) => { const r = new Uint8Array(h.length * 4), dv = new DataView(r.buffer); h.forEach((w, i) => dv.setUint32(i * 4, w)); return r; };
   // ---- PBKDF2-HMAC-SHA256 (nur 32 Byte Ergebnis = ein Block), innere/äußere Zustände vorberechnet
   function pbkdf2(pw, salz, runden) {
-    let key = pw.length > 64 ? zuBytes(sha256(pw)) : pw;
+    const key = pw.length > 64 ? zuBytes(sha256(pw)) : pw;
     const ipad = new Uint8Array(64).fill(0x36), opad = new Uint8Array(64).fill(0x5c);
     for (let i = 0; i < key.length; i++) { ipad[i] ^= key[i]; opad[i] ^= key[i]; }
     const vor = (pad) => { const h = new Uint32Array(IV), m = new Uint32Array(16), dv = new DataView(pad.buffer); for (let i = 0; i < 16; i++) m[i] = dv.getUint32(i * 4); block(h, m); return h; };
@@ -42,24 +43,29 @@
     const s1 = new Uint8Array(salz.length + 4); s1.set(salz); s1[s1.length - 1] = 1;
     const inner = (() => { const p = new Uint8Array(64 + s1.length); p.set(ipad); p.set(s1, 64); return sha256(p); })();
     const hm = (inner32) => { const p = new Uint8Array(96); p.set(opad); p.set(zuBytes(inner32), 64); return sha256(p); };
-    let u = hm(inner); const t = new Uint32Array(u);
+    const u = new Uint32Array(hm(inner)), t = new Uint32Array(u);
     // weitere Runden: Nachricht 32 Byte → je Hash genau ein Block nach dem vorberechneten Zustand
     const m = new Uint32Array(16); m[8] = 0x80000000; m[15] = (64 + 32) * 8;
     const h = new Uint32Array(8);
     for (let r = 1; r < runden; r++) {
       for (let i = 0; i < 8; i++) m[i] = u[i]; h.set(hi); block(h, m);
       for (let i = 0; i < 8; i++) m[i] = h[i]; h.set(ho); block(h, m);
-      u = h; for (let i = 0; i < 8; i++) t[i] ^= h[i];
-      u = new Uint32Array(h);
+      for (let i = 0; i < 8; i++) { u[i] = h[i]; t[i] ^= h[i]; }
     }
     return zuBytes(t);
   }
-  // ---- AES-256 (nur Verschlüsseln eines Blocks; GCM braucht nur diese Richtung)
+
+  // ---- AES-256 (nur Verschlüsseln; GCM braucht nur diese Richtung), mit T-Tabellen
   const SBOX = new Uint8Array(256);
   (() => { let p = 1, q = 1; do { p = p ^ ((p << 1) & 0xff) ^ (p & 0x80 ? 0x1b : 0); q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 0xff; if (q & 0x80) q ^= 0x09;
     const x = q ^ ((q << 1) | (q >> 7)) ^ ((q << 2) | (q >> 6)) ^ ((q << 3) | (q >> 5)) ^ ((q << 4) | (q >> 4)); SBOX[p] = (x ^ 0x63) & 0xff; } while (p !== 1); SBOX[0] = 0x63; })();
   const xt = (a) => ((a << 1) ^ (a & 0x80 ? 0x1b : 0)) & 0xff;
-  function schluesselplan(k) { // 15 Rundenschlüssel à 16 Byte
+  const T0 = new Uint32Array(256), T1 = new Uint32Array(256), T2 = new Uint32Array(256), T3 = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const s = SBOX[i], s2 = xt(s), s3 = s2 ^ s, v = ((s2 << 24) | (s << 16) | (s << 8) | s3) >>> 0;
+    T0[i] = v; T1[i] = ((v >>> 8) | (v << 24)) >>> 0; T2[i] = ((v >>> 16) | (v << 16)) >>> 0; T3[i] = ((v >>> 24) | (v << 8)) >>> 0;
+  }
+  function schluesselplan(k) { // 60 Rundenschlüssel-Wörter (15 Runden à 4 Wörter)
     const w = new Uint8Array(240); w.set(k); let rcon = 1;
     for (let i = 32; i < 240; i += 4) {
       let a = w[i - 4], b = w[i - 3], c = w[i - 2], d = w[i - 1];
@@ -67,60 +73,101 @@
       else if (i % 32 === 16) { a = SBOX[a]; b = SBOX[b]; c = SBOX[c]; d = SBOX[d]; }
       w[i] = w[i - 32] ^ a; w[i + 1] = w[i - 31] ^ b; w[i + 2] = w[i - 30] ^ c; w[i + 3] = w[i - 29] ^ d;
     }
-    return w;
+    const rk = new Uint32Array(60);
+    for (let i = 0; i < 60; i++) rk[i] = ((w[i * 4] << 24) | (w[i * 4 + 1] << 16) | (w[i * 4 + 2] << 8) | w[i * 4 + 3]) >>> 0;
+    return rk;
   }
-  function aesBlock(w, inp) {
-    const s = new Uint8Array(16); for (let i = 0; i < 16; i++) s[i] = inp[i] ^ w[i];
-    const t = new Uint8Array(16);
-    for (let r = 1; r <= 14; r++) {
-      for (let i = 0; i < 16; i++) s[i] = SBOX[s[i]];
-      for (let c = 0; c < 4; c++) for (let z = 0; z < 4; z++) t[c * 4 + z] = s[((c + z) % 4) * 4 + z]; // ShiftRows
-      if (r < 14) for (let c = 0; c < 4; c++) { // MixColumns
-        const a0 = t[c * 4], a1 = t[c * 4 + 1], a2 = t[c * 4 + 2], a3 = t[c * 4 + 3], x = a0 ^ a1 ^ a2 ^ a3;
-        s[c * 4] = a0 ^ x ^ xt(a0 ^ a1); s[c * 4 + 1] = a1 ^ x ^ xt(a1 ^ a2); s[c * 4 + 2] = a2 ^ x ^ xt(a2 ^ a3); s[c * 4 + 3] = a3 ^ x ^ xt(a3 ^ a0);
-      } else s.set(t);
-      for (let i = 0; i < 16; i++) s[i] ^= w[r * 16 + i];
+  // verschlüsselt den Block (a,b,c,d) (je 32 Bit, big-endian) und schreibt das Ergebnis nach aus[0..3]
+  function aesWoerter(rk, a, b, c, d, aus) {
+    let s0 = a ^ rk[0], s1 = b ^ rk[1], s2 = c ^ rk[2], s3 = d ^ rk[3], k = 4;
+    for (let r = 1; r < 14; r++, k += 4) {
+      const t0 = T0[s0 >>> 24] ^ T1[(s1 >>> 16) & 255] ^ T2[(s2 >>> 8) & 255] ^ T3[s3 & 255] ^ rk[k];
+      const t1 = T0[s1 >>> 24] ^ T1[(s2 >>> 16) & 255] ^ T2[(s3 >>> 8) & 255] ^ T3[s0 & 255] ^ rk[k + 1];
+      const t2 = T0[s2 >>> 24] ^ T1[(s3 >>> 16) & 255] ^ T2[(s0 >>> 8) & 255] ^ T3[s1 & 255] ^ rk[k + 2];
+      const t3 = T0[s3 >>> 24] ^ T1[(s0 >>> 16) & 255] ^ T2[(s1 >>> 8) & 255] ^ T3[s2 & 255] ^ rk[k + 3];
+      s0 = t0; s1 = t1; s2 = t2; s3 = t3;
     }
-    return s;
+    aus[0] = ((SBOX[s0 >>> 24] << 24) | (SBOX[(s1 >>> 16) & 255] << 16) | (SBOX[(s2 >>> 8) & 255] << 8) | SBOX[s3 & 255]) ^ rk[56];
+    aus[1] = ((SBOX[s1 >>> 24] << 24) | (SBOX[(s2 >>> 16) & 255] << 16) | (SBOX[(s3 >>> 8) & 255] << 8) | SBOX[s0 & 255]) ^ rk[57];
+    aus[2] = ((SBOX[s2 >>> 24] << 24) | (SBOX[(s3 >>> 16) & 255] << 16) | (SBOX[(s0 >>> 8) & 255] << 8) | SBOX[s1 & 255]) ^ rk[58];
+    aus[3] = ((SBOX[s3 >>> 24] << 24) | (SBOX[(s0 >>> 16) & 255] << 16) | (SBOX[(s1 >>> 8) & 255] << 8) | SBOX[s2 & 255]) ^ rk[59];
   }
+
+  // ---- GHASH mit 4-Bit-Tabellen (Shoup), 128-Bit-Werte als vier 32-Bit-Wörter (z0 = höchstwertig)
+  const LAST4 = [0x0000, 0x1c20, 0x3840, 0x2460, 0x7080, 0x6ca0, 0x48c0, 0x54e0, 0xe100, 0xfd20, 0xd940, 0xc560, 0x9180, 0x8da0, 0xa9c0, 0xb5e0];
+  function ghashTabelle(h) { // h: Uint32Array(4) = E_K(0)
+    const t = [new Uint32Array(16), new Uint32Array(16), new Uint32Array(16), new Uint32Array(16)];
+    let v0 = h[0], v1 = h[1], v2 = h[2], v3 = h[3];
+    t[0][8] = v0; t[1][8] = v1; t[2][8] = v2; t[3][8] = v3;
+    for (let i = 4; i > 0; i >>= 1) {
+      const r = (v3 & 1) ? 0xe1000000 : 0;
+      v3 = ((v3 >>> 1) | (v2 << 31)) >>> 0; v2 = ((v2 >>> 1) | (v1 << 31)) >>> 0; v1 = ((v1 >>> 1) | (v0 << 31)) >>> 0; v0 = ((v0 >>> 1) ^ r) >>> 0;
+      t[0][i] = v0; t[1][i] = v1; t[2][i] = v2; t[3][i] = v3;
+    }
+    for (let i = 2; i <= 8; i *= 2) for (let j = 1; j < i; j++) for (let w = 0; w < 4; w++) t[w][i + j] = t[w][i] ^ t[w][j];
+    return t;
+  }
+  // y := (y ^ x) · H, y und x als Uint32Array(4)
+  function ghashSchritt(T, y, x0, x1, x2, x3) {
+    const a = [(y[0] ^ x0) >>> 0, (y[1] ^ x1) >>> 0, (y[2] ^ x2) >>> 0, (y[3] ^ x3) >>> 0];
+    const H0 = T[0], H1 = T[1], H2 = T[2], H3 = T[3];
+    let lo = a[3] & 0xf, z0 = H0[lo], z1 = H1[lo], z2 = H2[lo], z3 = H3[lo];
+    for (let i = 15; i >= 0; i--) {
+      const byte = (a[i >> 2] >>> ((3 - (i & 3)) * 8)) & 0xff, nlo = byte & 0xf, nhi = byte >>> 4;
+      let rem;
+      if (i !== 15) {
+        rem = z3 & 0xf;
+        z3 = ((z3 >>> 4) | (z2 << 28)) >>> 0; z2 = ((z2 >>> 4) | (z1 << 28)) >>> 0; z1 = ((z1 >>> 4) | (z0 << 28)) >>> 0; z0 = (z0 >>> 4) ^ (LAST4[rem] << 16);
+        z0 ^= H0[nlo]; z1 ^= H1[nlo]; z2 ^= H2[nlo]; z3 ^= H3[nlo];
+      }
+      rem = z3 & 0xf;
+      z3 = ((z3 >>> 4) | (z2 << 28)) >>> 0; z2 = ((z2 >>> 4) | (z1 << 28)) >>> 0; z1 = ((z1 >>> 4) | (z0 << 28)) >>> 0; z0 = (z0 >>> 4) ^ (LAST4[rem] << 16);
+      z0 ^= H0[nhi]; z1 ^= H1[nhi]; z2 ^= H2[nhi]; z3 ^= H3[nhi];
+    }
+    y[0] = z0 >>> 0; y[1] = z1 >>> 0; y[2] = z2 >>> 0; y[3] = z3 >>> 0;
+  }
+  const wort = (b, o) => ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0;
+
   // ---- GCM (12-Byte-IV, ohne Zusatzdaten), Tag 16 Byte am Ende
-  const big = (b) => b.reduce((a, x) => (a << 8n) | BigInt(x), 0n);
-  const R = 0xe1n << 120n;
-  function gmul(x, y) { let z = 0n, v = y; for (let i = 127n; i >= 0n; i--) { if ((x >> i) & 1n) z ^= v; v = v & 1n ? (v >> 1n) ^ R : v >> 1n; } return z; }
-  function gcmTag(w, H, j0, ct) {
-    let y = 0n;
-    for (let o = 0; o < ct.length; o += 16) { const b = new Uint8Array(16); b.set(ct.subarray(o, o + 16)); y = gmul(y ^ big(b), H); }
-    y = gmul(y ^ BigInt(ct.length * 8), H);
-    const s = aesBlock(w, j0), tag = new Uint8Array(16);
-    for (let i = 15; i >= 0; i--) { tag[i] = Number(y & 0xffn) ^ s[i]; y >>= 8n; }
+  function gcmVorbereiten(key, iv) {
+    const rk = schluesselplan(key), h = new Uint32Array(4);
+    aesWoerter(rk, 0, 0, 0, 0, h);
+    return { rk, T: ghashTabelle(h), j0: [wort(iv, 0), wort(iv, 4), wort(iv, 8), 1] };
+  }
+  function gcmTag(rk, T, j0, ct) {
+    const y = new Uint32Array(4), n = ct.length, voll = n - (n % 16);
+    for (let o = 0; o < voll; o += 16) ghashSchritt(T, y, wort(ct, o), wort(ct, o + 4), wort(ct, o + 8), wort(ct, o + 12));
+    if (voll < n) { const b = new Uint8Array(16); b.set(ct.subarray(voll)); ghashSchritt(T, y, wort(b, 0), wort(b, 4), wort(b, 8), wort(b, 12)); }
+    const bits = n * 8;
+    ghashSchritt(T, y, 0, 0, Math.floor(bits / 2 ** 32) >>> 0, bits >>> 0);
+    const s = new Uint32Array(4); aesWoerter(rk, j0[0], j0[1], j0[2], j0[3], s);
+    const tag = new Uint8Array(16);
+    for (let w = 0; w < 4; w++) { const v = (y[w] ^ s[w]) >>> 0; tag[w * 4] = v >>> 24; tag[w * 4 + 1] = (v >>> 16) & 255; tag[w * 4 + 2] = (v >>> 8) & 255; tag[w * 4 + 3] = v & 255; }
     return tag;
   }
-  function gcmCtr(w, j0, ein) {
-    const aus = new Uint8Array(ein.length), z = new Uint8Array(j0);
-    for (let o = 0; o < ein.length; o += 16) {
-      for (let i = 15; i >= 12; i--) { if (++z[i] !== 256) break; z[i] = 0; } // Zähler +1 (32 Bit)
-      const k = aesBlock(w, z); for (let i = 0; i < 16 && o + i < ein.length; i++) aus[o + i] = ein[o + i] ^ k[i];
+  function gcmCtr(rk, j0, ein) {
+    const n = ein.length, aus = new Uint8Array(n), k = new Uint32Array(4);
+    let zaehler = j0[3];
+    for (let o = 0; o < n; o += 16) {
+      zaehler = (zaehler + 1) >>> 0; // Zähler +1 (32 Bit)
+      aesWoerter(rk, j0[0], j0[1], j0[2], zaehler, k);
+      const ende = Math.min(16, n - o);
+      for (let i = 0; i < ende; i++) aus[o + i] = ein[o + i] ^ ((k[i >> 2] >>> ((3 - (i & 3)) * 8)) & 255);
     }
     return aus;
   }
-  function gcmVorbereiten(key, iv) {
-    const w = schluesselplan(key), H = big(aesBlock(w, new Uint8Array(16)));
-    const j0 = new Uint8Array(16); j0.set(iv); j0[15] = 1;
-    return { w, H, j0 };
-  }
   function gcmEntschluesseln(key, iv, daten) {
-    const { w, H, j0 } = gcmVorbereiten(key, iv);
+    const { rk, T, j0 } = gcmVorbereiten(key, iv);
     const ct = daten.subarray(0, daten.length - 16), tag = daten.subarray(daten.length - 16);
-    const erwartet = gcmTag(w, H, j0, ct);
+    const erwartet = gcmTag(rk, T, j0, ct);
     let diff = 0; for (let i = 0; i < 16; i++) diff |= erwartet[i] ^ tag[i];
     if (diff) throw new Error('Prüfsumme falsch');
-    return gcmCtr(w, j0, ct);
+    return gcmCtr(rk, j0, ct);
   }
-  // Verschlüsseln (für die Aufträge der Unterlagen in der Vollansicht); Ergebnis wie WebCrypto: Geheimtext + 16 Byte Tag
   function gcmVerschluesseln(key, iv, klar) {
-    const { w, H, j0 } = gcmVorbereiten(key, iv);
-    const ct = gcmCtr(w, j0, klar), aus = new Uint8Array(ct.length + 16);
-    aus.set(ct); aus.set(gcmTag(w, H, j0, ct), ct.length);
+    const { rk, T, j0 } = gcmVorbereiten(key, iv);
+    const ct = gcmCtr(rk, j0, klar), aus = new Uint8Array(ct.length + 16);
+    aus.set(ct); aus.set(gcmTag(rk, T, j0, ct), ct.length);
     return aus;
   }
   window.ErsatzKrypto = { pbkdf2, gcmEntschluesseln, gcmVerschluesseln, sha256: (b) => zuBytes(sha256(b)) };

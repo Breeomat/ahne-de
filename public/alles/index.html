@@ -78,7 +78,7 @@ const PC = HEIM ? location.hostname : PC_IP;               // in der Vollansicht
 const VOLL = "http://" + PC_IP + ":8099/";                 // Adresse der Vollansicht (alles_server.py, Port 8099)
 const TEILE = [
   { id: "dashboard",   titel: "Dashboard",            url: AHNE + "dashboard/",   ueberall: true },
-  { id: "unterlagen",  titel: "Unterlagen",           url: AHNE + "unterlagen/",  nurVoll: true },
+  { id: "unterlagen",  titel: "Unterlagen",           url: AHNE + "unterlagen-voll/", nurVoll: true },
   { id: "wplive",      titel: "Wärmepumpen live",     url: "http://192.168.178.75:8080/" },
   { id: "shelly",      titel: "Temperatur (Shelly)",  url: "http://" + PC + ":8090/" },
   { id: "fritz",       titel: "FRITZ!Box",            url: "http://192.168.178.75:8081/" },

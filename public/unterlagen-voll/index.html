@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unterlagen</title>
+<style>body{margin:0;background:#0a0c18;color:#a9aecb;font:15px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:90vh}</style>
+</head>
+<body>
+<p id="lade">Unterlagen werden geladen …</p>
+<script>
+// Unterlagen für die Heimnetz-Vollansicht (8099): lädt die unveränderte Originalseite /unterlagen/ und schaltet vorher
+// zusatz.js davor (Entschlüsselung ohne sicheren Kontext + „Auf diesem Gerät merken“). Die Originalseite wird von einem
+// anderen Programm hochgeladen; darum hier keine Kopie von ihr, sondern immer die aktuelle Fassung.
+(async () => {
+  try {
+    const antwort = await fetch("/unterlagen/", { cache: "no-store" });
+    if (!antwort.ok) throw new Error("HTTP " + antwort.status);
+    const html = await antwort.text();
+    const vorspann = '<base href="/unterlagen/"><script src="/dashboard/ersatz-krypto.js"><\/script><script src="/unterlagen-voll/zusatz.js"><\/script>';
+    const neu = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + vorspann) : vorspann + html;
+    document.open(); document.write(neu); document.close();
+  } catch (e) {
+    document.getElementById("lade").textContent = "Unterlagen nicht ladbar: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>
