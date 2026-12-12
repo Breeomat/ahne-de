@@ -81,6 +81,8 @@ const TEILE = [
   { id: "wplive",      titel: "Wärmepumpen live",     url: "http://192.168.178.75:8080/" },
   { id: "shelly",      titel: "Temperatur (Shelly)",  url: "http://" + PC + ":8090/" },
   { id: "fritz",       titel: "FRITZ!Box",            url: "http://192.168.178.75:8081/" },
+  // nur in der Vollansicht (Heimnetz/VPN); claude.ai verbietet das Einbetten, darum nur ein Knopf
+  { id: "portfolio",   titel: "Portfolio",            url: "https://claude.ai/artifact/JsuHcdHRk1Y56gTwi85Rch", nurVoll: true, nurLink: true },
 ];
 const merk = { lesen(k) { try { return localStorage.getItem("alles:" + k); } catch { return null; } }, setzen(k, v) { try { localStorage.setItem("alles:" + k, v); } catch {} } };
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -99,6 +101,7 @@ async function erreichbar(url) {
 
 const main = document.getElementById("teile"), navi = document.getElementById("navi");
 for (const t of TEILE) {
+  if (t.nurVoll && !HEIM) continue;                        // in der Unterwegs-Ansicht gar nicht zeigen
   const zu = merk.lesen("zu:" + t.id) === "1";
   const s = document.createElement("section");
   s.className = "teil glas" + (zu ? " zu" : ""); s.id = t.id;
@@ -112,6 +115,10 @@ for (const t of TEILE) {
   s.querySelector("[data-zu]").addEventListener("click", (e) => {
     const jetztZu = s.classList.toggle("zu"); merk.setzen("zu:" + t.id, jetztZu ? "1" : "0"); e.target.textContent = jetztZu ? "Aufklappen" : "Zuklappen";
   });
+  if (t.nurLink) {
+    inhalt.innerHTML = `<div class="gesperrt"><p>Lässt sich hier nicht einbetten (claude.ai erlaubt das nicht).</p><a class="knopf gold" href="${t.url}" target="_blank" rel="noopener">${esc(t.titel)} öffnen</a></div>`;
+    continue;
+  }
   if (t.ueberall) { einbetten(); continue; }
   if (!HEIM) {
     status.textContent = "nur im Heimnetz";
