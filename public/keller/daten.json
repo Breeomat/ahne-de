@@ -2,7 +2,7 @@
  "version": "1.5",
  "status": "ok",
  "meldung": "",
- "stand": 1797084488.7800267,
+ "stand": 1797085731.5355377,
  "module": [
   {
    "name": "Dieter Keller",
@@ -18,7 +18,7 @@
    "modul": "Dieter Keller",
    "online": true,
    "scharf": true,
-   "bewegung": true,
+   "bewegung": false,
    "letzte_aufnahme": "2026-12-12T14:06:08+00:00",
    "akku": "ok",
    "akku_volt": 1.51,
@@ -47,8 +47,8 @@
    "akku": "ok",
    "akku_volt": 1.46,
    "temperatur": 11.7,
-   "wlan": -64,
-   "bild_zeit": 1797083550.01376,
+   "wlan": -65,
+   "bild_zeit": 1797085419.742541,
    "videos": [
     {
      "zeit": 1797082199.0,
