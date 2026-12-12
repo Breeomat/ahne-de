@@ -310,7 +310,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Kalender je Zeile). Ohne Passwort-Secret keine Daten. Aktualisiert bei jedem Push, nachts mit dem Zeitplan und zusätzlich morgens (cron `7 5 * * *`, ca. 6 Uhr Winterzeit;
   GitHub startet geplante Läufe oft verspätet). Serientermine werden in Ortszeit berechnet (`vorkommen`), damit
   EXDATE/RECURRENCE-ID nach der Zeitumstellung passen.
-- „Wärmepumpen live“ (Seitenfuß, `Basis.astro`): Link auf das lokale Dashboard http://192.168.178.95:8080/ – nur im
+- „Wärmepumpen live“ (Seitenfuß, `Basis.astro`): Link auf das lokale Dashboard http://192.168.178.75:8080/ – nur im
   Heimnetz erreichbar (Wunsch des Seiteninhabers). Daneben „FRITZ!Box“ → eigenes FRITZ!Box-Dashboard http://192.168.178.75:8081/ (ebenfalls nur im Heimnetz).
   Beide stehen auch in der Datenschutzerklärung.
 - „Alles in einem“ (`/alles/`, Link im Seitenfuß klein mit `rel="nofollow"`, `noindex`): alle Dashboards auf einer Seite,
