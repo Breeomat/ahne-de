@@ -314,10 +314,10 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Heimnetz erreichbar (Wunsch des Seiteninhabers). Daneben „FRITZ!Box“ → eigenes FRITZ!Box-Dashboard http://192.168.178.75:8081/ (ebenfalls nur im Heimnetz).
   Beide stehen auch in der Datenschutzerklärung.
 - „Alles in einem“ (`/alles/`, Link im Seitenfuß klein mit `rel="nofollow"`, `noindex`): alle Dashboards auf einer Seite,
-  eigenständiges HTML `public/alles/index.html` (Stil wie das Dashboard, Liste `TEILE`: Dashboard, Wärmepumpe Vortag,
-  Wärmepumpen live, Temperatur (Shelly, Port 8090 auf dem PC), FRITZ!Box; je Abschnitt eingebettet in einem Rahmen, „Neues Fenster“, Zuklappen – gemerkt im Browser).
+  eigenständiges HTML `public/alles/index.html` (Stil wie das Dashboard, Liste `TEILE`: Dashboard,
+  Wärmepumpen live (Wärmepumpe Vortag auf Wunsch nicht), Temperatur (Shelly, Port 8090 auf dem PC), FRITZ!Box; je Abschnitt eingebettet in einem Rahmen, „Neues Fenster“, Zuklappen – gemerkt im Browser).
   Zwei Ansichten: Auf www.ahne.de (HTTPS, „Unterwegs-Ansicht“) dürfen Browser die http-Heimnetz-Dashboards nicht einbetten
-  oder prüfen (Mixed Content) – dort nur Dashboard und Wärmepumpe, die anderen mit Hinweis und Knopf „Vollansicht öffnen“.
+  oder prüfen (Mixed Content) – dort nur das Dashboard, die anderen mit Hinweis und Knopf „Vollansicht öffnen“.
   „Vollansicht“ (`VOLL` = http://`PC_IP`:8099/, Heimnetz oder VPN; 8090 belegt das Shelly-Dashboard): `scripts/alles/alles_server.py` (nur Python-
   Standardbibliothek, Port 8099, `alles_server.bat` für die Aufgabenplanung beim Start) liefert auf dem PC dieselbe Seite aus
   (holt https://www.ahne.de/alles/ alle 10 Minuten, Kopie `alles.html` als Rückfall); dort prüft die Seite per Abruf, welche

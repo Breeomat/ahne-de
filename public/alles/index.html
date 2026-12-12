@@ -67,7 +67,7 @@ select option{background:#14172a}
 <main class="huelle teile" id="teile"></main>
 <script>
 // Alles in einem: dieselbe Datei läuft an zwei Stellen.
-//  - https://www.ahne.de/alles/  (unterwegs): Dashboard und Wärmepumpe-Vortag eingebettet; Heimnetz-Dashboards nur als Hinweis,
+//  - https://www.ahne.de/alles/  (unterwegs): nur das Dashboard eingebettet; Heimnetz-Dashboards nur als Hinweis,
 //    weil Browser einer HTTPS-Seite das Einbetten/Prüfen von http://192.168.… verbieten.
 //  - Vollansicht im Heimnetz (http://…, ausgeliefert von scripts/alles/alles_server.py auf dem PC; auch per VPN):
 //    zusätzlich die Heimnetz-Dashboards, sofern erreichbar.
@@ -78,7 +78,6 @@ const PC = HEIM ? location.hostname : PC_IP;               // in der Vollansicht
 const VOLL = "http://" + PC_IP + ":8099/";                 // Adresse der Vollansicht (alles_server.py, Port 8099)
 const TEILE = [
   { id: "dashboard",   titel: "Dashboard",            url: AHNE + "dashboard/",   ueberall: true },
-  { id: "waermepumpe", titel: "Wärmepumpen · Vortag", url: AHNE + "waermepumpe/", ueberall: true },
   { id: "wplive",      titel: "Wärmepumpen live",     url: "http://192.168.178.75:8080/" },
   { id: "shelly",      titel: "Temperatur (Shelly)",  url: "http://" + PC + ":8090/" },
   { id: "fritz",       titel: "FRITZ!Box",            url: "http://192.168.178.75:8081/" },
