@@ -1,0 +1,56 @@
+{
+ "version": "1.4",
+ "status": "ok",
+ "meldung": "",
+ "stand": 1797083149.8260896,
+ "module": [
+  {
+   "name": "Dieter Keller",
+   "online": true,
+   "scharf": true,
+   "kameras": 2
+  }
+ ],
+ "kameras": [
+  {
+   "id": "372777",
+   "name": "Decke Keller",
+   "modul": "Dieter Keller",
+   "online": true,
+   "scharf": true,
+   "bewegung": false,
+   "letzte_aufnahme": null,
+   "akku": "ok",
+   "akku_volt": 1.51,
+   "temperatur": 8.9,
+   "wlan": -76,
+   "bild_zeit": 1797083149.826019,
+   "videos": [
+    {
+     "zeit": 1797082188.0,
+     "drive": "1nJvHwWUZP9Exx6Y1ki3zzfVVVYBnQQox"
+    }
+   ]
+  },
+  {
+   "id": "379218",
+   "name": "Decke Keller 2",
+   "modul": "Dieter Keller",
+   "online": true,
+   "scharf": true,
+   "bewegung": false,
+   "letzte_aufnahme": null,
+   "akku": "ok",
+   "akku_volt": 1.46,
+   "temperatur": 11.7,
+   "wlan": -64,
+   "bild_zeit": 1797083149.8260252,
+   "videos": [
+    {
+     "zeit": 1797082199.0,
+     "drive": "1rc3XvidOIObqRQzORYzC7IzN2wP0IBRT"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow"><script>window.BLINK_CFG = {statisch: true, modul: "Dieter Keller", ordner: "https://drive.google.com/drive/folders/1d5xgmLjcLqXFIwn3Jq2_FtpC2cFkkZ78"};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blink-Kameras · R2D2</title>
+<style>
+:root{--bg:#0a0c18;--karte:rgb(255 255 255 / .06);--text:#eef0ff;--leise:#a9aecb;--linie:rgb(255 255 255 / .12);--gruen:#5fd48a;--rot:#ff8080;--gelb:#f2c94c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 700px at 10% -10%,#1d2350 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.huelle{max-width:1200px;margin:0 auto;padding:18px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+h1{margin:0;font-size:1.5rem}
+h2{margin:0 0 10px;font-size:1.05rem}
+.leise{color:var(--leise);font-size:.88rem}
+.glas{background:var(--karte);border:1px solid var(--linie);border-radius:16px}
+.hinweis{padding:12px 16px;margin:14px 0}
+.hinweis.fehler{border-color:rgb(255 128 128 / .5)}
+.module{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.modul{padding:6px 12px;border-radius:999px;font-size:.88rem}
+.punkt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--leise)}
+.punkt.an{background:var(--gruen)}.punkt.aus{background:var(--rot)}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.kamera{overflow:hidden;display:flex;flex-direction:column}
+.bild{aspect-ratio:16/9;background:#05060d;display:flex;align-items:center;justify-content:center;color:var(--leise);font-size:.85rem;position:relative}
+.bild img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.gross{position:fixed;inset:0;z-index:50;background:rgb(0 0 0 / .92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;cursor:zoom-out}
+.gross[hidden]{display:none}
+.gross img{max-width:100%;max-height:calc(100% - 50px);object-fit:contain;border-radius:8px}
+.gross .unter{color:#fff;font-size:.95rem;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.gross .unter span{color:var(--leise)}
+.gross .pfeil{position:absolute;top:50%;transform:translateY(-50%);background:rgb(255 255 255 / .12);border:0;color:#fff;font-size:1.6rem;width:44px;height:64px;border-radius:10px;cursor:pointer}
+.gross .links{left:10px}.gross .rechts{right:10px}
+.bild .zeit{position:absolute;right:8px;bottom:6px;background:rgb(0 0 0 / .6);padding:1px 7px;border-radius:6px;font-size:.75rem;color:#fff}
+.inhalt{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kopf{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.name{font-weight:650}
+.werte{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.88rem}
+.werte dt{color:var(--leise)}.werte dd{margin:0}
+.marke{font-size:.75rem;padding:1px 8px;border-radius:999px;border:1px solid var(--linie);color:var(--leise)}
+.marke.scharf{border-color:rgb(95 212 138 / .6);color:var(--gruen)}
+.marke.bewegung{border-color:rgb(242 201 76 / .7);color:var(--gelb)}
+.warn{color:var(--gelb)}.schlecht{color:var(--rot)}
+button{margin-top:auto;border:1px solid var(--linie);background:transparent;color:var(--text);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;font-size:.88rem}
+button:hover{background:var(--karte)}
+button:disabled{opacity:.5;cursor:default}
+.leer{padding:30px;text-align:center;color:var(--leise)}
+.videos{font-size:.88rem;border-top:1px solid var(--linie);padding-top:8px}
+.videos ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.videos a{color:#9db4ff;text-decoration:none}.videos a:hover{text-decoration:underline}
+a.ordner{color:#9db4ff}
+</style>
+</head>
+<body>
+<div class="huelle">
+  <header>
+    <h1 id="titel">Blink-Kameras</h1>
+    <span class="leise" id="stand">lädt …</span>
+  </header>
+  <div id="hinweis" class="glas hinweis" hidden></div>
+  <div class="module" id="module"></div>
+  <div class="raster" id="raster"></div>
+  <p class="leise" id="fuss">Vorschaubilder sind die letzten, die Blink gespeichert hat (z. B. von der letzten Bewegung). „Neues Bild“ weckt die Kamera und kostet etwas Akku. Abfrage alle 5 Minuten.</p>
+</div>
+<script>
+// Einstellungen: normal (Dashboard auf R2D2), /keller (nur Modul Dieter Keller) oder statisch (öffentliche Kopie auf ahne.de,
+// dort setzt keller_veroeffentlichen.py vorher window.BLINK_CFG = {statisch: true, ordner: "<Drive-Link>"})
+const CFG = Object.assign({statisch: false, ordner: ""}, window.BLINK_CFG || {});
+CFG.modul = CFG.modul ?? (CFG.statisch || location.pathname.startsWith("/keller") ? "Dieter Keller" : null);
+CFG.ordner = CFG.ordner || "https://drive.google.com/drive/folders/1d5xgmLjcLqXFIwn3Jq2_FtpC2cFkkZ78";
+const bildUrl = k => CFG.statisch ? `bilder/${encodeURIComponent(k.id)}.jpg?t=${Math.round(k.bild_zeit)}` : `/bild/${encodeURIComponent(k.id)}.jpg?t=${Math.round(k.bild_zeit)}`;
+const videoUrl = v => CFG.statisch ? (v.drive ? `https://drive.google.com/file/d/${encodeURIComponent(v.drive)}/view` : CFG.ordner) : `/video/${encodeURIComponent(v.datei)}`;
+if (CFG.modul) {
+  document.getElementById("titel").textContent = `Blink · ${CFG.modul}`;
+  document.title = `Blink · ${CFG.modul}`;
+}
+if (CFG.statisch) document.getElementById("fuss").innerHTML = `Vorschaubilder sind die letzten, die Blink gespeichert hat. Die Seite wird automatisch aktualisiert. Alle Videos: <a class="ordner" href="${CFG.ordner}" target="_blank" rel="noopener">Ordner in Google Drive</a>.`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uhr = t => t ? new Date(t * 1000).toLocaleString("de-DE", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : "–";
+function vor(t) {
+  if (!t) return "–";
+  const s = Math.round(Date.now() / 1000 - t);
+  if (s < 90) return "gerade eben";
+  if (s < 3600) return `vor ${Math.round(s / 60)} Min.`;
+  if (s < 86400) return `vor ${Math.round(s / 3600)} Std.`;
+  return `vor ${Math.round(s / 86400)} Tagen`;
+}
+const isoZeit = iso => { const d = Date.parse(iso); return isNaN(d) ? null : d / 1000; };
+const akkuText = k => {
+  const t = k.akku === "ok" ? "gut" : k.akku === "low" ? "schwach" : (k.akku || "–");
+  return `<span class="${k.akku === "low" ? "schlecht" : ""}">${esc(t)}</span>` + (k.akku_volt ? ` <span class="leise">(${String(k.akku_volt).replace(".", ",")} V)</span>` : "");
+};
+// WLAN: Blink liefert teils Stufen (0–5), teils dBm (negativ, z. B. -76)
+function balken(n) {
+  if (typeof n !== "number") return "–";
+  const stufe = n < 0 ? (n >= -55 ? 5 : n >= -63 ? 4 : n >= -70 ? 3 : n >= -78 ? 2 : 1) : Math.max(0, Math.min(5, n));
+  return "▮".repeat(stufe) + "▯".repeat(5 - stufe) + (n < 0 ? ` <span class="leise">${n} dBm</span>` : "");
+}
+
+function videosHtml(k) {
+  if (!k.videos) return "";
+  const zeile = v => `<li>${uhr(v.zeit)} · <a href="${esc(videoUrl(v))}" target="_blank" rel="noopener">Video ansehen</a></li>`;
+  return `<div class="videos"><span class="leise">Letzte Aufnahmen</span>` +
+    (k.videos.length ? `<ul>${k.videos.map(zeile).join("")}</ul>` : `<div class="leise">keine</div>`) + `</div>`;
+}
+
+function karte(k) {
+  const bild = k.bild_zeit ? `<img data-gross="${esc(k.id)}" title="Groß anzeigen" src="${bildUrl(k)}" alt="${esc(k.name)}" loading="lazy"><span class="zeit">${uhr(k.bild_zeit)}</span>` : "kein Bild";
+  const online = k.online === null ? "" : `<span class="punkt ${k.online ? "an" : "aus"}" title="${k.online ? "online" : "offline"}"></span>`;
+  return `<article class="kamera glas">
+    <div class="bild">${bild}</div>
+    <div class="inhalt">
+      <div class="kopf"><span class="name">${online}${esc(k.name)}</span><span class="leise">${esc(k.modul)}</span></div>
+      <div>${k.scharf ? '<span class="marke scharf">scharf</span>' : '<span class="marke">nicht scharf</span>'} ${k.bewegung ? '<span class="marke bewegung">Bewegung</span>' : ""}</div>
+      <dl class="werte">
+        <dt>Letzte Aufnahme</dt><dd>${vor(isoZeit(k.letzte_aufnahme))}</dd>
+        <dt>Akku</dt><dd>${akkuText(k)}</dd>
+        <dt>Temperatur</dt><dd>${k.temperatur == null ? "–" : String(k.temperatur).replace(".", ",") + " °C"}</dd>
+        <dt>WLAN</dt><dd title="${esc(k.wlan)}">${balken(k.wlan)}</dd>
+      </dl>
+      ${videosHtml(k)}
+      ${CFG.statisch ? "" : `<button type="button" data-kamera="${esc(k.id)}">Neues Bild</button>`}
+    </div></article>`;
+}
+
+let letzte = null;
+async function laden() {
+  try {
+    const d = await (await fetch(CFG.statisch ? "daten.json" : "/api", {cache: "no-store"})).json();
+    if (CFG.modul) {
+      d.module = (d.module || []).filter(m => m.name === CFG.modul);
+      d.kameras = (d.kameras || []).filter(k => k.modul === CFG.modul);
+    } else d.kameras = (d.kameras || []).map(k => k.videos && k.videos.length ? k : Object.assign({}, k, {videos: undefined}));
+    letzte = d;
+    document.getElementById("stand").textContent = `${d.version ? "v" + d.version + " · " : ""}Stand ${uhr(d.stand)}` + (d.naechste ? ` · nächste Abfrage ${new Date(d.naechste * 1000).toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"})}` : "");
+    const h = document.getElementById("hinweis");
+    h.hidden = !d.meldung; h.textContent = d.meldung || ""; h.className = "glas hinweis" + (d.status === "fehler" || d.status === "kein_zugang" ? " fehler" : "");
+    document.getElementById("module").innerHTML = (d.module || []).map(m =>
+      `<span class="modul glas"><span class="punkt ${m.online === true ? "an" : m.online === false ? "aus" : ""}"></span>${esc(m.name)} · ${m.scharf ? "scharf" : "nicht scharf"} · ${m.kameras} Kamera${m.kameras === 1 ? "" : "s"}</span>`).join("");
+    const r = document.getElementById("raster");
+    r.innerHTML = (d.kameras || []).length ? d.kameras.map(karte).join("") : `<div class="leer glas">${d.status === "startet" ? "Verbinde mit Blink …" : "Keine Kameras"}</div>`;
+  } catch (e) {
+    document.getElementById("stand").textContent = "Dashboard nicht erreichbar";
+  }
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button[data-kamera]"); if (!b) return;
+  b.disabled = true; b.textContent = "Kamera wird geweckt …";
+  try {
+    const r = await (await fetch(`/neues_bild?kamera=${encodeURIComponent(b.dataset.kamera)}`, {method: "POST"})).json();
+    if (!r.ok) { b.textContent = r.meldung || "Fehler"; setTimeout(laden, 4000); return; }
+    await laden();
+  } catch (err) { b.textContent = "Fehler"; setTimeout(laden, 4000); }
+});
+// ---- Bild groß anzeigen: Klick aufs Bild; schließen mit Klick, Esc oder ✕; blättern mit ‹ › bzw. Pfeiltasten
+const gross = document.createElement("div");
+gross.className = "gross"; gross.hidden = true;
+gross.innerHTML = `<button class="pfeil links" type="button" aria-label="Vorherige Kamera">‹</button><img alt=""><div class="unter"><b></b><span></span></div><button class="pfeil rechts" type="button" aria-label="Nächste Kamera">›</button>`;
+document.body.append(gross);
+let grossId = null;
+const mitBild = () => (letzte?.kameras || []).filter(k => k.bild_zeit);
+function grossZeigen(id) {
+  const k = mitBild().find(x => x.id === id); if (!k) return grossZu();
+  grossId = id;
+  gross.querySelector("img").src = bildUrl(k);
+  gross.querySelector("b").textContent = k.name;
+  gross.querySelector("span").textContent = `${k.modul} · Bild von ${uhr(k.bild_zeit)}`;
+  gross.hidden = false;
+  if (document.fullscreenEnabled && !document.fullscreenElement) gross.requestFullscreen().catch(() => {});
+}
+function grossZu() {
+  gross.hidden = true; grossId = null;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+function blaettern(schritt) {
+  const liste = mitBild(), i = liste.findIndex(x => x.id === grossId);
+  if (liste.length) grossZeigen(liste[(i + schritt + liste.length) % liste.length].id);
+}
+document.addEventListener("click", e => {
+  const img = e.target.closest("img[data-gross]");
+  if (img) { grossZeigen(img.dataset.gross); return; }
+  if (gross.hidden || !gross.contains(e.target)) return;
+  if (e.target.closest(".links")) return blaettern(-1);
+  if (e.target.closest(".rechts")) return blaettern(1);
+  grossZu();
+});
+document.addEventListener("keydown", e => {
+  if (gross.hidden) return;
+  if (e.key === "Escape") grossZu(); else if (e.key === "ArrowLeft") blaettern(-1); else if (e.key === "ArrowRight") blaettern(1);
+});
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !gross.hidden) { gross.hidden = true; grossId = null; } });
+// Wischen auf dem Handy
+let wischX = null;
+gross.addEventListener("touchstart", e => { wischX = e.touches[0].clientX; }, {passive: true});
+gross.addEventListener("touchend", e => { if (wischX === null) return; const dx = e.changedTouches[0].clientX - wischX; wischX = null; if (Math.abs(dx) > 50) { e.preventDefault(); blaettern(dx < 0 ? 1 : -1); } });
+
+laden();
+setInterval(laden, 60000);
+</script>
+</body>
+</html>
