@@ -36,7 +36,6 @@ select option{background:#14172a}
 #tor button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:12px;background:var(--verlauf);background-size:200% 100%;color:#1a1405;font-weight:700;cursor:pointer;transition:background-position .6s}
 #tor button:hover{background-position:100% 0}
 .fehler{color:#ff9a9a;min-height:1.5em;margin:8px 0 0;font-size:.9rem}
-.merken{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--leise);font-size:.9rem;cursor:pointer}.merken[hidden]{display:none}
 .leiste{display:grid;grid-template-columns:1fr 150px 150px 200px;gap:10px;margin:8px 0 14px}
 @media (max-width:820px){.leiste{grid-template-columns:1fr 1fr 1fr}.leiste input{grid-column:1/-1}}
 .unterchips{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px;padding-left:12px;border-left:2px solid rgb(232 194 90 / .35)}
@@ -84,7 +83,6 @@ select option{background:#14172a}
   <p class="stand">Geschützter Bereich</p>
   <form id="login">
     <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" autofocus>
-    <label class="merken" id="merkenZeile" hidden><input type="checkbox" id="merken"> Auf diesem Gerät merken</label>
     <button type="submit" id="los">Öffnen</button>
     <p class="fehler" id="fehler"></p>
   </form>
@@ -94,7 +92,6 @@ select option{background:#14172a}
   <header class="huelle">
     <h1>Unterlagen</h1>
     <div class="stand" id="stand"></div>
-    <button class="knopf" id="sperren" type="button" hidden>Sperren (gemerktes Passwort vergessen)</button>
   </header>
   <main class="huelle">
     <div class="leiste">
@@ -118,34 +115,7 @@ let DATEN = null, aktKat = "", aktUnter = "", KEY = null, PAKET = null;
 const OFFEN = {};  // id -> {aktion, kategorie, path, sha}: vorgemerkte Auftraege, die der PC noch nicht ausgefuehrt hat
 const zuB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 
-// Eingebettet in der Heimnetz-Vollansicht (http://…:8099) gibt es keinen sicheren Kontext und damit kein crypto.subtle.
-// Dann rechnet der Ersatz aus /dashboard/ersatz-krypto.js; KEY ist in dem Fall der Schlüssel als Bytes.
-const SUBTLE = !!(window.crypto && crypto.subtle);
-function ersatzLaden() {
-  return window.ErsatzKrypto ? Promise.resolve() : new Promise((ok, fehl) => {
-    const s = document.createElement("script"); s.src = "../dashboard/ersatz-krypto.js"; s.onload = ok; s.onerror = () => fehl(new Error("Ersatz nicht ladbar")); document.head.append(s);
-  });
-}
-async function aesEnt(iv, daten) {
-  return SUBTLE ? await crypto.subtle.decrypt({name:"AES-GCM", iv}, KEY, daten) : ErsatzKrypto.gcmEntschluesseln(KEY, iv, daten);
-}
-async function aesVer(iv, klar) {
-  return SUBTLE ? await crypto.subtle.encrypt({name:"AES-GCM", iv}, KEY, klar) : ErsatzKrypto.gcmVerschluesseln(KEY, iv, klar);
-}
-async function entschluesselnErsatz(paket, pw) {
-  await ersatzLaden();
-  const { pbkdf2, gcmEntschluesseln } = window.ErsatzKrypto, roh = new TextEncoder().encode(pw);
-  if (paket.v >= 2) {
-    for (const z of paket.zugaenge) {
-      try { KEY = gcmEntschluesseln(pbkdf2(roh, b64(z.salz), paket.runden), b64(z.iv), b64(z.schluessel)); break; } catch (e) { /* naechster Zugang */ }
-    }
-    if (!KEY) throw new Error("Passwort falsch");
-  } else KEY = pbkdf2(roh, b64(paket.salz), paket.runden);
-  return JSON.parse(new TextDecoder().decode(gcmEntschluesseln(KEY, b64(paket.iv), b64(paket.daten))));
-}
-
 async function entschluesseln(paket, pw) {
-  if (!SUBTLE) return entschluesselnErsatz(paket, pw);
   const basis = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
   const ableiten = salz => crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(salz), iterations:paket.runden, hash:"SHA-256"},
     basis, {name:"AES-GCM", length:256}, false, ["decrypt", "encrypt"]);
@@ -177,7 +147,7 @@ async function gh(methode, pfad, body) {
 }
 async function verschluesseln(obj) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await aesVer(iv, new TextEncoder().encode(JSON.stringify(obj)));
+  const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, KEY, new TextEncoder().encode(JSON.stringify(obj)));
   return {v:1, iv: zuB64(iv), daten: zuB64(ct)};
 }
 async function offeneLaden() {
@@ -187,7 +157,7 @@ async function offeneLaden() {
     for (const e of liste.filter(e => e.name.endsWith(".json"))) {
       const f = await gh("GET", e.path);
       const p = JSON.parse(atob(f.content.replace(/\n/g, "")));
-      const a = JSON.parse(new TextDecoder().decode(await aesEnt(b64(p.iv), b64(p.daten))));
+      const a = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(p.iv)}, KEY, b64(p.daten))));
       OFFEN[a.id] = {...a, path: e.path, sha: e.sha};
     }
     zeigen();
@@ -233,46 +203,20 @@ document.addEventListener("change", async e => {
   try { await auftragAnlegen(id, "verschieben", s.value); } catch (err) { meldung("Fehler: " + err.message); s.value = ""; }
 });
 
-// Passwort merken: nur eingebettet in der Heimnetz-Vollansicht (kein sicherer Kontext), nicht auf www.ahne.de.
-// Der Browser hält diesen Speicher getrennt von www.ahne.de (nur gültig, solange die Seite in der Vollansicht steckt).
-const VOLL = window.self !== window.top && !window.isSecureContext;
-const MERK = "merk-pw:unterlagen";
-const merk = {
-  lesen() { try { return localStorage.getItem(MERK); } catch (e) { return null; } },
-  setzen(pw) { try { localStorage.setItem(MERK, pw); } catch (e) {} },
-  loeschen() { try { localStorage.removeItem(MERK); } catch (e) {} },
-};
-async function oeffnen(pw) {
+document.getElementById("login").addEventListener("submit", async e => {
+  e.preventDefault();
   const f = document.getElementById("fehler"), btn = document.getElementById("los");
   f.textContent = ""; btn.disabled = true; btn.textContent = "Entschlüssele …";
   try {
     const paket = EINGEBETTET || await (await fetch("daten.enc.json", {cache:"no-store"})).json();
     KEY = null;
-    DATEN = await entschluesseln(paket, pw);
+    DATEN = await entschluesseln(paket, document.getElementById("pw").value);
+    document.getElementById("pw").value = "";
     start();
-    return true;
   } catch (err) {
     f.textContent = "Passwort falsch oder Daten nicht ladbar.";
-    return err.message === "Passwort falsch" ? "falsch" : false;
   } finally { btn.disabled = false; btn.textContent = "Öffnen"; }
-}
-document.getElementById("login").addEventListener("submit", async e => {
-  e.preventDefault();
-  const pw = document.getElementById("pw").value;
-  if (await oeffnen(pw) === true) {
-    document.getElementById("pw").value = "";
-    if (VOLL && document.getElementById("merken").checked) merk.setzen(pw);
-  }
 });
-if (VOLL) {
-  document.getElementById("merkenZeile").hidden = false;
-  document.getElementById("sperren").hidden = false;
-  document.getElementById("sperren").addEventListener("click", () => { merk.loeschen(); location.reload(); });
-  const gemerkt = merk.lesen();
-  if (gemerkt) oeffnen(gemerkt).then(ok => {
-    if (ok === "falsch") { merk.loeschen(); document.getElementById("fehler").textContent = "Das gemerkte Passwort passt nicht mehr – bitte neu eingeben."; }
-  });
-}
 
 function start() {
   document.getElementById("tor").hidden = true;
