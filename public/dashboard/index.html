@@ -36,6 +36,7 @@ select option{background:#14172a}
 #tor button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:12px;background:var(--verlauf);background-size:200% 100%;color:#1a1405;font-weight:700;cursor:pointer;transition:background-position .6s}
 #tor button:hover{background-position:100% 0}
 .fehler{color:#ff9a9a;min-height:1.5em;margin:8px 0 0;font-size:.9rem}
+.merken{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--leise);font-size:.9rem;cursor:pointer}.merken[hidden]{display:none}
 .raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;padding-bottom:48px}
 .kachel{border-radius:18px;padding:18px 20px}
 .kachel h2{margin:0 0 12px;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
@@ -86,6 +87,7 @@ select option{background:#14172a}
   <p class="stand">Geschützter Bereich – gleiches Passwort wie bei den Unterlagen</p>
   <form id="login">
     <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" autofocus>
+    <label class="merken" id="merkenZeile" hidden><input type="checkbox" id="merken"> Auf diesem Gerät merken</label>
     <button type="submit" id="los">Öffnen</button>
     <p class="fehler" id="fehler"></p>
   </form>
@@ -233,21 +235,45 @@ function zeigen(D) {
   document.getElementById("raster").innerHTML = KACHELN.map(k => k(D)).join("");
 }
 
-document.getElementById("login").addEventListener("submit", async e => {
-  e.preventDefault();
+// Passwort merken: nur eingebettet in der Heimnetz-Vollansicht (http://…:8099, kein sicherer Kontext), nicht auf www.ahne.de.
+// Der Browser hält diesen Speicher getrennt von www.ahne.de (nur gültig, solange das Dashboard in der Vollansicht steckt).
+const VOLL = window.self !== window.top && !window.isSecureContext;
+const MERK = "merk-pw:dashboard";
+const merk = {
+  lesen() { try { return localStorage.getItem(MERK); } catch { return null; } },
+  setzen(pw) { try { localStorage.setItem(MERK, pw); } catch {} },
+  loeschen() { try { localStorage.removeItem(MERK); } catch {} },
+};
+
+async function oeffnen(pw) {
   const f = document.getElementById("fehler"), btn = document.getElementById("los");
   f.textContent = ""; btn.disabled = true; btn.textContent = "Entschlüssele …";
   try {
     const antwort = await fetch("daten.enc.json", {cache: "no-store"});
-    if (!antwort.ok) { f.textContent = "Noch keine Daten – das Passwort ist beim Veröffentlichen noch nicht hinterlegt."; return; }
-    const D = await entschluesseln(await antwort.json(), document.getElementById("pw").value);
-    document.getElementById("pw").value = "";
-    zeigen(D);
+    if (!antwort.ok) { f.textContent = "Noch keine Daten – das Passwort ist beim Veröffentlichen noch nicht hinterlegt."; return false; }
+    zeigen(await entschluesseln(await antwort.json(), pw));
+    return true;
   } catch (err) {
     f.textContent = "Passwort falsch oder Daten nicht ladbar.";
+    return err.message === "Passwort falsch" ? "falsch" : false;
   } finally { btn.disabled = false; btn.textContent = "Öffnen"; }
+}
+document.getElementById("login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pw = document.getElementById("pw").value;
+  if (await oeffnen(pw) === true) {
+    document.getElementById("pw").value = "";
+    if (VOLL && document.getElementById("merken").checked) merk.setzen(pw);
+  }
 });
-document.getElementById("abmelden").addEventListener("click", () => location.reload());
+document.getElementById("abmelden").addEventListener("click", () => { merk.loeschen(); location.reload(); });
+if (VOLL) {
+  document.getElementById("merkenZeile").hidden = false;
+  const gemerkt = merk.lesen();
+  if (gemerkt) oeffnen(gemerkt).then(ok => {
+    if (ok === "falsch") { merk.loeschen(); document.getElementById("fehler").textContent = "Das gemerkte Passwort passt nicht mehr – bitte neu eingeben."; }
+  });
+}
 </script>
 </body>
 </html>

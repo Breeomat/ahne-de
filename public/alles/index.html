@@ -78,6 +78,7 @@ const PC = HEIM ? location.hostname : PC_IP;               // in der Vollansicht
 const VOLL = "http://" + PC_IP + ":8099/";                 // Adresse der Vollansicht (alles_server.py, Port 8099)
 const TEILE = [
   { id: "dashboard",   titel: "Dashboard",            url: AHNE + "dashboard/",   ueberall: true },
+  { id: "unterlagen",  titel: "Unterlagen",           url: AHNE + "unterlagen/",  nurVoll: true },
   { id: "wplive",      titel: "Wärmepumpen live",     url: "http://192.168.178.75:8080/" },
   { id: "shelly",      titel: "Temperatur (Shelly)",  url: "http://" + PC + ":8090/" },
   { id: "fritz",       titel: "FRITZ!Box",            url: "http://192.168.178.75:8081/" },
@@ -90,7 +91,7 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 document.getElementById("modus").className = "modus " + (HEIM ? "heim" : "unterwegs");
 document.getElementById("modus").textContent = HEIM ? "Vollansicht · Heimnetz oder VPN" : "Unterwegs-Ansicht";
 document.getElementById("hinweis").innerHTML = HEIM
-  ? "Hier erscheint alles, was gerade erreichbar ist. Das Dashboard fragt wie gewohnt nach dem Passwort."
+  ? "Hier erscheint alles, was gerade erreichbar ist. Dashboard und Unterlagen fragen nach dem Passwort – mit „Auf diesem Gerät merken“ nur einmal pro Gerät."
   : `Die Heimnetz-Dashboards kann diese Seite nicht einbetten (Browser-Sperre für unverschlüsselte Adressen). Zu Hause oder per VPN: <a class="knopf gold" href="${VOLL}">Vollansicht öffnen</a>`;
 
 // Heimnetz-Dienst erreichbar? (nur in der Vollansicht möglich; Antwort ist „opak“, zählt nur, dass überhaupt eine kommt)

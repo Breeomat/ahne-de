@@ -1,4 +1,4 @@
-// Ersatz für crypto.subtle (PBKDF2-SHA256 + AES-256-GCM), nur zum ENTSCHLÜSSELN.
+// Ersatz für crypto.subtle (PBKDF2-SHA256 + AES-256-GCM), zum Entschlüsseln (und für die Unterlagen auch zum Verschlüsseln).
 // Wird nur geladen, wenn der Browser crypto.subtle nicht anbietet: das ist der Fall, wenn das Dashboard in der
 // Heimnetz-Vollansicht (http://…, kein „sicherer Kontext“) eingebettet ist. Auf https://www.ahne.de wird es nicht benutzt.
 // Ergebnis wie WebCrypto: wirft bei falschem Schlüssel (Prüfsumme/Tag stimmt nicht).
@@ -87,23 +87,41 @@
   const big = (b) => b.reduce((a, x) => (a << 8n) | BigInt(x), 0n);
   const R = 0xe1n << 120n;
   function gmul(x, y) { let z = 0n, v = y; for (let i = 127n; i >= 0n; i--) { if ((x >> i) & 1n) z ^= v; v = v & 1n ? (v >> 1n) ^ R : v >> 1n; } return z; }
-  function gcmEntschluesseln(key, iv, daten) {
-    const w = schluesselplan(key), H = big(aesBlock(w, new Uint8Array(16)));
-    const ct = daten.subarray(0, daten.length - 16), tag = daten.subarray(daten.length - 16);
-    const j0 = new Uint8Array(16); j0.set(iv); j0[15] = 1;
+  function gcmTag(w, H, j0, ct) {
     let y = 0n;
     for (let o = 0; o < ct.length; o += 16) { const b = new Uint8Array(16); b.set(ct.subarray(o, o + 16)); y = gmul(y ^ big(b), H); }
     y = gmul(y ^ BigInt(ct.length * 8), H);
-    const s = aesBlock(w, j0); const erwartet = new Uint8Array(16);
-    for (let i = 15; i >= 0; i--) { erwartet[i] = Number(y & 0xffn) ^ s[i]; y >>= 8n; }
-    let diff = 0; for (let i = 0; i < 16; i++) diff |= erwartet[i] ^ tag[i];
-    if (diff) throw new Error('Prüfsumme falsch');
-    const aus = new Uint8Array(ct.length), z = new Uint8Array(j0);
-    for (let o = 0; o < ct.length; o += 16) {
+    const s = aesBlock(w, j0), tag = new Uint8Array(16);
+    for (let i = 15; i >= 0; i--) { tag[i] = Number(y & 0xffn) ^ s[i]; y >>= 8n; }
+    return tag;
+  }
+  function gcmCtr(w, j0, ein) {
+    const aus = new Uint8Array(ein.length), z = new Uint8Array(j0);
+    for (let o = 0; o < ein.length; o += 16) {
       for (let i = 15; i >= 12; i--) { if (++z[i] !== 256) break; z[i] = 0; } // Zähler +1 (32 Bit)
-      const k = aesBlock(w, z); for (let i = 0; i < 16 && o + i < ct.length; i++) aus[o + i] = ct[o + i] ^ k[i];
+      const k = aesBlock(w, z); for (let i = 0; i < 16 && o + i < ein.length; i++) aus[o + i] = ein[o + i] ^ k[i];
     }
     return aus;
   }
-  window.ErsatzKrypto = { pbkdf2, gcmEntschluesseln, sha256: (b) => zuBytes(sha256(b)) };
+  function gcmVorbereiten(key, iv) {
+    const w = schluesselplan(key), H = big(aesBlock(w, new Uint8Array(16)));
+    const j0 = new Uint8Array(16); j0.set(iv); j0[15] = 1;
+    return { w, H, j0 };
+  }
+  function gcmEntschluesseln(key, iv, daten) {
+    const { w, H, j0 } = gcmVorbereiten(key, iv);
+    const ct = daten.subarray(0, daten.length - 16), tag = daten.subarray(daten.length - 16);
+    const erwartet = gcmTag(w, H, j0, ct);
+    let diff = 0; for (let i = 0; i < 16; i++) diff |= erwartet[i] ^ tag[i];
+    if (diff) throw new Error('Prüfsumme falsch');
+    return gcmCtr(w, j0, ct);
+  }
+  // Verschlüsseln (für die Aufträge der Unterlagen in der Vollansicht); Ergebnis wie WebCrypto: Geheimtext + 16 Byte Tag
+  function gcmVerschluesseln(key, iv, klar) {
+    const { w, H, j0 } = gcmVorbereiten(key, iv);
+    const ct = gcmCtr(w, j0, klar), aus = new Uint8Array(ct.length + 16);
+    aus.set(ct); aus.set(gcmTag(w, H, j0, ct), ct.length);
+    return aus;
+  }
+  window.ErsatzKrypto = { pbkdf2, gcmEntschluesseln, gcmVerschluesseln, sha256: (b) => zuBytes(sha256(b)) };
 })();
