@@ -5,9 +5,9 @@ Die Seite selbst liegt auf www.ahne.de/alles/. Dieses Skript holt sie von dort (
 sonst die zuletzt gespeicherte Kopie alles.html neben dem Skript) und liefert sie unverschlüsselt im Heimnetz aus.
 Nur so dürfen Browser die Heimnetz-Dashboards (http://192.168.178.…) einbetten; per VPN geht es genauso.
 
-Start:    python alles_server.py            (Port 8090)
-          python alles_server.py --port 8091
-Danach im Browser: http://<Adresse dieses PCs>:8090/
+Start:    python alles_server.py            (Port 8099)
+          python alles_server.py --port 8098
+Danach im Browser: http://<Adresse dieses PCs>:8099/
 Dauerhaft: alles_server.bat in der Windows-Aufgabenplanung „Beim Start“ bzw. „Bei Anmeldung“ starten.
 Nur Python-Standardbibliothek. Liefert nur diese eine Seite aus, sonst nichts.
 """
@@ -62,7 +62,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser(description="Vollansicht „Alles in einem“ im Heimnetz ausliefern.")
-    ap.add_argument("--port", type=int, default=8090)
+    ap.add_argument("--port", type=int, default=8099)
     port = ap.parse_args().port
     print(f"Alles in einem: http://<Adresse dieses PCs>:{port}/  (Beenden mit Strg+C)")
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()

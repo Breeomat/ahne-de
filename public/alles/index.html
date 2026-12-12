@@ -73,11 +73,14 @@ select option{background:#14172a}
 //    zusätzlich die Heimnetz-Dashboards, sofern erreichbar.
 const AHNE = location.hostname.endsWith("ahne.de") ? "/" : "https://www.ahne.de/";
 const HEIM = location.protocol === "http:";               // ausgeliefert im Heimnetz (oder lokal getestet)
-const VOLL = "http://192.168.178.75:8090/";                // Adresse der Vollansicht (PC mit alles_server.py)
+const PC_IP = "192.168.178.75";                            // PC (R2D2) mit alles_server.py und Shelly-Dashboard
+const PC = HEIM ? location.hostname : PC_IP;               // in der Vollansicht: derselbe Rechner, der die Seite ausliefert
+const VOLL = "http://" + PC_IP + ":8099/";                 // Adresse der Vollansicht (alles_server.py, Port 8099)
 const TEILE = [
   { id: "dashboard",   titel: "Dashboard",            url: AHNE + "dashboard/",   ueberall: true },
   { id: "waermepumpe", titel: "Wärmepumpen · Vortag", url: AHNE + "waermepumpe/", ueberall: true },
   { id: "wplive",      titel: "Wärmepumpen live",     url: "http://192.168.178.95:8080/" },
+  { id: "shelly",      titel: "Temperatur (Shelly)",  url: "http://" + PC + ":8090/" },
   { id: "fritz",       titel: "FRITZ!Box",            url: "http://192.168.178.75:8081/" },
 ];
 const merk = { lesen(k) { try { return localStorage.getItem("alles:" + k); } catch { return null; } }, setzen(k, v) { try { localStorage.setItem("alles:" + k, v); } catch {} } };
