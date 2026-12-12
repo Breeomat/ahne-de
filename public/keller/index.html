@@ -57,6 +57,18 @@ button:disabled{opacity:.5;cursor:default}
 .videos ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
 .videos a{color:#9db4ff;text-decoration:none}.videos a:hover{text-decoration:underline}
 a.ordner{color:#9db4ff}
+.tverlauf{padding:12px 14px;margin:0 0 14px}
+.tkopf{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.tkopf h2{margin:0}
+.tknoepfe{display:flex;gap:6px}
+.tknoepfe button{margin:0;padding:3px 10px;font-size:.82rem}
+.tknoepfe button.an{background:rgb(255 255 255 / .14);border-color:rgb(255 255 255 / .3)}
+#tdiagramm svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.tlegende{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;margin-top:6px}
+.tlegende span{cursor:pointer;user-select:none;white-space:nowrap}
+.tlegende span.aus{opacity:.35;text-decoration:line-through}
+.tlegende em{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+#tlesen{min-height:1.3em;margin-top:4px}
 </style>
 </head>
 <body>
@@ -69,6 +81,12 @@ a.ordner{color:#9db4ff}
   </header>
   <div id="hinweis" class="glas hinweis" hidden></div>
   <div class="module" id="module"></div>
+  <section class="glas tverlauf">
+    <div class="tkopf"><h2>Temperatur-Verlauf</h2><div class="tknoepfe" id="tknoepfe"></div></div>
+    <div id="tdiagramm" class="leise">lädt …</div>
+    <div class="tlegende" id="tlegende"></div>
+    <div class="leise" id="tlesen"></div>
+  </section>
   <div class="raster" id="raster"></div>
   <p class="leise" id="fuss">Vorschaubilder sind die letzten, die Blink gespeichert hat (z. B. von der letzten Bewegung). „Neues Bild“ weckt die Kamera und kostet etwas Akku. Abfrage alle 5 Minuten.</p>
 </div>
@@ -204,11 +222,83 @@ let wischX = null;
 gross.addEventListener("touchstart", e => { wischX = e.touches[0].clientX; }, {passive: true});
 gross.addEventListener("touchend", e => { if (wischX === null) return; const dx = e.changedTouches[0].clientX - wischX; wischX = null; if (Math.abs(dx) > 50) { e.preventDefault(); blaettern(dx < 0 ? 1 : -1); } });
 
+// ---- Temperatur-Verlauf (Linien pro Kamera, wie beim Shelly-Verlauf im Wärmepumpen-Dashboard)
+const T_BEREICHE = [[24, "24 Std"], [168, "7 Tage"], [720, "30 Tage"]];
+const T_FARBEN = ["#6ea8ff","#ff9f6e","#5fd48a","#f2c94c","#c58bff","#ff7fa8","#4fd1c5","#a3e635","#7dd3fc","#ffb4a2","#e8a0ff","#b0b8ff"];
+let tStd = +(localStorage.getItem("blink-temp-std") || 24), tDaten = null;
+const tAus = new Set(JSON.parse(localStorage.getItem("blink-temp-aus") || "[]"));
+function tKnoepfe() {
+  document.getElementById("tknoepfe").innerHTML = T_BEREICHE.map(([h, l]) => `<button type="button" data-tstd="${h}" class="${h === tStd ? "an" : ""}">${l}</button>`).join("");
+}
+async function tLaden() {
+  try {
+    const url = CFG.statisch ? `temperatur_${tStd}.json?t=${Date.now()}` : `/temperatur?stunden=${tStd}` + (CFG.modul ? `&modul=${encodeURIComponent(CFG.modul)}` : "");
+    tDaten = await (await fetch(url, {cache: "no-store"})).json();
+    tZeichnen();
+  } catch (e) { document.getElementById("tdiagramm").textContent = "Verlauf nicht erreichbar."; }
+}
+function kurve(P) { // glatte Kurve ohne Überschwingen (monoton kubisch)
+  const n = P.length, dx = [], m = [], t = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = P[i + 1][0] - P[i][0] || 1e-6; m[i] = (P[i + 1][1] - P[i][1]) / dx[i]; }
+  t[0] = m[0]; t[n - 1] = m[n - 2];
+  for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let i = 0; i < n - 1; i++) { const k = dx[i] / 3; d += `C${(P[i][0] + k).toFixed(1)},${(P[i][1] + t[i] * k).toFixed(1)} ${(P[i + 1][0] - k).toFixed(1)},${(P[i + 1][1] - t[i + 1] * k).toFixed(1)} ${P[i + 1][0]},${P[i + 1][1]}`; }
+  return d;
+}
+let tGeo = null;
+function tZeichnen() {
+  const box = document.getElementById("tdiagramm"), leg = document.getElementById("tlegende");
+  const reihen = (tDaten?.kameras || []).map((r, i) => Object.assign(r, {farbe: T_FARBEN[i % T_FARBEN.length]}));
+  leg.innerHTML = reihen.map(r => `<span data-tid="${esc(r.id)}" class="${tAus.has(r.id) ? "aus" : ""}" title="Ein-/ausblenden"><em style="background:${r.farbe}"></em>${esc(r.name)}</span>`).join("");
+  const sicht = reihen.filter(r => !tAus.has(r.id) && r.punkte.length);
+  const werte = sicht.flatMap(r => r.punkte.map(p => p[1]));
+  if (!werte.length) { box.innerHTML = `<div class="leise">Noch keine Daten für diesen Zeitraum. Die Aufzeichnung läuft seit 12.12.2026, alle 5 Minuten.</div>`; tGeo = null; document.getElementById("tlesen").textContent = ""; return; }
+  const W = 640, H = 230, L = 34, R = 8, O = 8, U = 22, t0 = tDaten.von, t1 = tDaten.bis;
+  let lo = Math.floor(Math.min(...werte) - 1), hi = Math.ceil(Math.max(...werte) + 1);
+  const x = t => L + (t - t0) / (t1 - t0) * (W - L - R), y = a => O + (1 - (a - lo) / (hi - lo)) * (H - O - U);
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  const st = Math.max(1, Math.round((hi - lo) / 5));
+  for (let a = Math.ceil(lo / st) * st; a <= hi; a += st) s += `<line x1="${L}" x2="${W - R}" y1="${y(a)}" y2="${y(a)}" stroke="rgb(255 255 255 / .1)"/><text x="${L - 5}" y="${y(a) + 4}" text-anchor="end" font-size="11" fill="#a9aecb">${a}°</text>`;
+  if (lo < 0 && hi > 0) s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#7dd3fc" stroke-dasharray="5 4" opacity=".7"/><text x="${W - R}" y="${y(0) - 3}" text-anchor="end" font-size="10" fill="#7dd3fc">Frost</text>`;
+  const n = 6, lang = (t1 - t0) > 36 * 3600;
+  for (let i = 0; i <= n; i++) { const tt = t0 + (t1 - t0) * i / n, d = new Date(tt * 1000);
+    s += `<text x="${x(tt)}" y="${H - 5}" text-anchor="${i === n ? "end" : i === 0 ? "start" : "middle"}" font-size="11" fill="#a9aecb">${lang ? d.toLocaleDateString("de-DE", {day: "2-digit", month: "2-digit"}) : d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"})}</text>`; }
+  const luecke = Math.max(1800, 3 * (t1 - t0) / 400);
+  for (const r of sicht) {
+    const teile = []; let akt = [], vorher = null;
+    for (const [tt, w] of r.punkte) { if (vorher !== null && tt - vorher > luecke) { teile.push(akt); akt = []; } akt.push([+x(tt).toFixed(1), +y(w).toFixed(1)]); vorher = tt; }
+    teile.push(akt);
+    for (const g of teile) s += g.length > 1 ? `<path d="${kurve(g)}" fill="none" stroke="${r.farbe}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` : g.length ? `<circle cx="${g[0][0]}" cy="${g[0][1]}" r="2.5" fill="${r.farbe}"/>` : "";
+  }
+  s += `<line id="tlinie" y1="${O}" y2="${H - U}" stroke="#a9aecb" opacity="0"/></svg>`;
+  box.innerHTML = s; tGeo = {W, L, R, t0, t1, sicht, luecke};
+  document.getElementById("tlesen").textContent = "Über den Verlauf fahren oder tippen.";
+}
+function tLesen(e) {
+  if (!tGeo) return;
+  const svg = e.currentTarget.querySelector("svg"); if (!svg) return;
+  const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * tGeo.W;
+  const tt = tGeo.t0 + (px - tGeo.L) / (tGeo.W - tGeo.L - tGeo.R) * (tGeo.t1 - tGeo.t0);
+  if (tt < tGeo.t0 || tt > tGeo.t1) return;
+  const linie = document.getElementById("tlinie"); linie.setAttribute("x1", px); linie.setAttribute("x2", px); linie.setAttribute("opacity", ".6");
+  const teile = tGeo.sicht.map(r => { let best = null; for (const p of r.punkte) if (!best || Math.abs(p[0] - tt) < Math.abs(best[0] - tt)) best = p;
+    return best && Math.abs(best[0] - tt) <= tGeo.luecke ? `<span style="color:${r.farbe}">${esc(r.name)} ${String(best[1].toFixed(1)).replace(".", ",")} °C</span>` : ""; }).filter(Boolean);
+  const d = new Date(tt * 1000);
+  document.getElementById("tlesen").innerHTML = `${d.toLocaleDateString("de-DE", {day: "2-digit", month: "2-digit"})} ${d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"})} · ` + (teile.join(" · ") || "keine Werte");
+}
+document.getElementById("tdiagramm").addEventListener("pointermove", tLesen);
+document.getElementById("tdiagramm").addEventListener("pointerdown", tLesen);
+document.getElementById("tknoepfe").addEventListener("click", e => { const b = e.target.closest("button[data-tstd]"); if (!b) return; tStd = +b.dataset.tstd; localStorage.setItem("blink-temp-std", tStd); tKnoepfe(); tLaden(); });
+document.getElementById("tlegende").addEventListener("click", e => { const s = e.target.closest("span[data-tid]"); if (!s) return;
+  tAus.has(s.dataset.tid) ? tAus.delete(s.dataset.tid) : tAus.add(s.dataset.tid); localStorage.setItem("blink-temp-aus", JSON.stringify([...tAus])); tZeichnen(); });
+tKnoepfe(); tLaden(); setInterval(tLaden, 5 * 60000);
+
 // ---- Aktualisieren: Knopf ↻, beim Zurückkehren in die App (iPhone-Web-App) und durch Herunterziehen
 const neuKnopf = document.getElementById("neu");
 async function aktualisieren() {
   neuKnopf.disabled = true; neuKnopf.innerHTML = `<span class="dreht">↻</span>`;
-  await Promise.all([laden(), new Promise(r => setTimeout(r, 500))]);
+  await Promise.all([laden(), tLaden(), new Promise(r => setTimeout(r, 500))]);
   neuKnopf.disabled = false; neuKnopf.textContent = "↻";
 }
 neuKnopf.addEventListener("click", aktualisieren);
