@@ -2,7 +2,7 @@
  "version": "1.7",
  "status": "ok",
  "meldung": "",
- "stand": 1797453422.3664966,
+ "stand": 1797464891.997449,
  "module": [
   {
    "name": "Dieter Keller",
@@ -21,10 +21,10 @@
    "bewegung": false,
    "letzte_aufnahme": null,
    "akku": "ok",
-   "akku_volt": 1.51,
-   "temperatur": 10.6,
-   "wlan": -60,
-   "bild_zeit": 1797453111.4425762,
+   "akku_volt": 1.71,
+   "temperatur": 11.7,
+   "wlan": -64,
+   "bild_zeit": 1797454036.598352,
    "videos": [
     {
      "zeit": 1797084368.0,
@@ -45,10 +45,10 @@
    "bewegung": false,
    "letzte_aufnahme": null,
    "akku": "ok",
-   "akku_volt": 1.46,
+   "akku_volt": 1.72,
    "temperatur": 13.9,
-   "wlan": -57,
-   "bild_zeit": 1797453111.4425943,
+   "wlan": -58,
+   "bild_zeit": 1797454036.5983613,
    "videos": [
     {
      "zeit": 1797082199.0,
