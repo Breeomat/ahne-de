@@ -58,9 +58,13 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   bewusst KEINE Nachbildung (eigener Name, eigene Figuren, eigenes Haus, eigene Fallen und Töne). Herr Hausmann (oben) gegen
   Minka (unten), Haus aus 3 × 3 Räumen (`RAUM`, Treppen `VERT`, Türen zwischen Nachbarräumen), je Raum 2–3 Möbel
   (`zeichneMoebel`). Vier Picknick-Sachen (Wurst, Käse, Milch, Fisch) in zufälligen Möbeln; wer alle vier hat und durch die
-  Haustür im Flur geht, gewinnt (Uhr 4 Minuten). Fallen (je höchstens 3, 6 s Pause): Herr Hausmann Gurke (Möbel) und
-  Staubsauger (Tür), Minka Haare (Möbel, Niesen) und Wollknäuel (Tür); Opfer ist 3 s benommen und verliert eine Sache auf den
-  Boden. Treffen sich beide, raufen sie (Kissen bzw. Pfote, Gegner lässt etwas fallen). Spielarten: gegen den Computer
+  Haustür im Flur geht, gewinnt (Uhr 5 Minuten leicht, 4 Minuten schwer). Treffen sich beide, raufen sie (Kissen bzw. Pfote, Gegner lässt etwas fallen). Fallen (je höchstens 3, 5–6 s Pause): je Spieler drei für Möbel und drei für Türen, der Reihe nach (`REIHE`, Wirkung in `ARTEN`):
+  Herr Hausmann Gurke/Wecker/Wasserspritze (Möbel), Staubsauger/Seifenschaum/Wassereimer (Tür); Minka Katzenhaare/Spielzeugmaus/Federn,
+  Wollknäuel/Milchpfütze/Blumentopf. Wirkungen: benommen (Sache fällt herunter), langsam (5 s), verwirrt (links/rechts vertauscht),
+  rutschen (zurück durch die Tür); Texte `arten` je Sprache. Schwierigkeit (`STUFE`, Knöpfe auf der Starttafel, im Browser gemerkt,
+  Test `?stufe=leicht|schwer`): „Leicht“ (Standard, auf Wunsch – das Spiel war zu schwer) mit langsamerem Computer, weniger Fallen,
+  kürzerer Benommenheit, 5 Minuten, Häkchen an selbst durchsuchten Möbeln und Punkten im Mini-Plan für Räume mit versteckten Sachen;
+  „Schwer“ wie die erste Fassung. Spielarten: gegen den Computer
   (`kiDenken`: sucht Möbel ab, jagt den Träger, stellt Fallen) oder zwei Spieler an einer Tastatur; Tastenhilfe unter dem Bild (`tastenhilfe()`, passend zur Spielart, auf Touch-Geräten ausgeblendet); Knöpfe für Handys.
   Pixel-Grafik 320 × 200 (3-fach gezeichnet), Ton im Browser (aus). Test: `?modus=mann|katze|zwei`, `?zeit=30`.
 - „Haus-Männchen“ (öffentlich, Link im Seitenfuß; oben Knopf „← Zurück zu ahne.de“, `.haus__zurueck`; Knöpfe, Gruppen, Anzeigeleiste, Rahmen, Tagebuch, Zeitung und Sternkarte im Stil der Startseite: Glas-Karten mit Goldrand, Pillen-Knöpfe, Goldverlauf, Farben aus den Tokens in `global.css`): `/haus/` bzw. `/en/house/`, `src/components/Haus.astro`. Eigener

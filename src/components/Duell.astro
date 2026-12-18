@@ -33,12 +33,22 @@ const tIt = {
   gefunden: (s: string) => `Trovato: ${s.toLowerCase()}!`,
   aufgehoben: (s: string) => `Raccolto: ${s.toLowerCase()}!`,
   nichts: 'Qui non c’è niente.',
-  falleGestellt: 'Trappola piazzata.',
   falleWarten: 'Trappola non ancora pronta.',
   falleMax: 'Al massimo 3 trappole.',
   falleHier: 'Trappole solo su mobili o porte.',
   falleSchon: 'Qui c’è già la tua trappola.',
-  fallen: [['Cetriolo!', 'Aspirapolvere!'], ['Etciù! Peli di gatto!', 'Gomitolo di lana!']],
+  arten: {
+    gurke: ['Cetriolo', 'Aiuto, un cetriolo!'], wecker: ['Sveglia', 'DRIIIN! Tutto confuso!'], spritze: ['Pistola ad acqua', 'Fradicio – tutto lento!'],
+    sauger: ['Aspirapolvere', 'Aspirapolvere!'], seife: ['Schiuma di sapone', 'Sciuff – scivolato indietro!'], eimer: ['Secchio d’acqua', 'Splash! Fradicio!'],
+    haare: ['Peli di gatto', 'Etciù! Peli di gatto!'], maus: ['Topolino giocattolo', 'Un topo?! Tutto confuso!'], federn: ['Piume', 'Piume! Ih ih, che solletico!'],
+    wolle: ['Gomitolo di lana', 'Gomitolo – inciampato!'], milch: ['Pozza di latte', 'Sciuff – scivolato indietro!'], topf: ['Vaso di fiori', 'Terriccio dappertutto!'],
+  },
+  gestellt: '§: trappola piazzata.',
+  erwischt: 'Colpito: §!',
+  stufe: 'Difficoltà',
+  stufen: ['Facile', 'Difficile'],
+  stufeInfo: 'Facile: il computer è più lento e piazza meno trappole, resti stordito meno a lungo, i mobili già perquisiti hanno una spunta e i puntini sulla mappa in basso a destra mostrano dove ci sono ancora cose nascoste. 5 minuti di tempo.',
+  fallenInfo: 'Ognuno ha sei trappole diverse, che si alternano a turno. Mario: cetriolo, sveglia, pistola ad acqua (mobili), aspirapolvere, schiuma di sapone, secchio d’acqua (porte). Laura: peli di gatto, topolino giocattolo, piume (mobili), gomitolo di lana, pozza di latte, vaso di fiori (porte). Alcune stordiscono (e si perde una cosa), altre rallentano, confondono (destra e sinistra invertite) o fanno scivolare indietro.',
   getroffen: ['Cuscino!', 'Zampata!'],
   verloren: (s: string) => `Perso: ${s.toLowerCase()}!`,
   fehlt: (n: number) => (n === 1 ? 'Manca ancora 1 cosa.' : `Mancano ancora ${n} cose.`),
@@ -77,12 +87,22 @@ const t = it ? tIt : de
       gefunden: (s: string) => `${s} gefunden!`,
       aufgehoben: (s: string) => `${s} aufgehoben!`,
       nichts: 'Nichts drin.',
-      falleGestellt: 'Falle gestellt.',
       falleWarten: 'Falle noch nicht bereit.',
       falleMax: 'Höchstens 3 Fallen.',
       falleHier: 'Fallen nur an Möbeln oder Türen.',
       falleSchon: 'Hier ist schon deine Falle.',
-      fallen: [['Gurke!', 'Staubsauger!'], ['Hatschi! Haare!', 'Wollknäuel!']],
+      arten: {
+        gurke: ['Gurke', 'Iiih, eine Gurke!'], wecker: ['Wecker', 'RRRING! Ganz durcheinander!'], spritze: ['Wasserspritze', 'Pitschnass – alles langsam!'],
+        sauger: ['Staubsauger', 'Staubsauger!'], seife: ['Seifenschaum', 'Rutsch – zurück!'], eimer: ['Wassereimer', 'Platsch! Pitschnass!'],
+        haare: ['Katzenhaare', 'Hatschi! Haare!'], maus: ['Spielzeugmaus', 'Eine Maus?! Ganz durcheinander!'], federn: ['Federn', 'Federn! Hihi, das kitzelt!'],
+        wolle: ['Wollknäuel', 'Wollknäuel – gestolpert!'], milch: ['Milchpfütze', 'Rutsch – zurück!'], topf: ['Blumentopf', 'Blumenerde überall!'],
+      },
+      gestellt: '§ gestellt.',
+      erwischt: 'Treffer: §!',
+      stufe: 'Schwierigkeit',
+      stufen: ['Leicht', 'Schwer'],
+      stufeInfo: 'Leicht: Der Computer ist langsamer und stellt weniger Fallen, ihr seid kürzer benommen, durchsuchte Möbel bekommen ein Häkchen, und Punkte im Plan unten rechts zeigen, wo noch Sachen versteckt sind. 5 Minuten Zeit.',
+      fallenInfo: 'Jeder hat sechs verschiedene Fallen, die sich der Reihe nach abwechseln. Herr Hausmann: Gurke, Wecker, Wasserspritze (Möbel), Staubsauger, Seifenschaum, Wassereimer (Türen). Minka: Katzenhaare, Spielzeugmaus, Federn (Möbel), Wollknäuel, Milchpfütze, Blumentopf (Türen). Manche machen benommen (dann fällt eine Sache herunter), andere langsam, verwirrt (links und rechts vertauscht) oder man rutscht zurück.',
       getroffen: ['Kissen!', 'Pfote!'],
       verloren: (s: string) => `${s} verloren!`,
       fehlt: (n: number) => (n === 1 ? 'Noch 1 Sache fehlt.' : `Noch ${n} Sachen fehlen.`),
@@ -119,12 +139,22 @@ const t = it ? tIt : de
       gefunden: (s: string) => `Found the ${s.toLowerCase()}!`,
       aufgehoben: (s: string) => `Picked up the ${s.toLowerCase()}!`,
       nichts: 'Nothing here.',
-      falleGestellt: 'Trap set.',
       falleWarten: 'Trap not ready yet.',
       falleMax: 'Three traps at most.',
       falleHier: 'Traps go on furniture or doors.',
       falleSchon: 'Your trap is already here.',
-      fallen: [['Cucumber!', 'Vacuum cleaner!'], ['Atchoo! Cat hair!', 'Ball of wool!']],
+      arten: {
+        gurke: ['Cucumber', 'Eek, a cucumber!'], wecker: ['Alarm clock', 'RRRING! All muddled!'], spritze: ['Water pistol', 'Soaked – everything slow!'],
+        sauger: ['Vacuum cleaner', 'Vacuum cleaner!'], seife: ['Soap suds', 'Whoosh – slid back!'], eimer: ['Water bucket', 'Splash! Soaked!'],
+        haare: ['Cat hair', 'Atchoo! Cat hair!'], maus: ['Toy mouse', 'A mouse?! All muddled!'], federn: ['Feathers', 'Feathers! Hehe, that tickles!'],
+        wolle: ['Ball of wool', 'Ball of wool – tripped!'], milch: ['Milk puddle', 'Whoosh – slid back!'], topf: ['Flowerpot', 'Potting soil everywhere!'],
+      },
+      gestellt: '§ set.',
+      erwischt: 'Got them: §!',
+      stufe: 'Difficulty',
+      stufen: ['Easy', 'Hard'],
+      stufeInfo: 'Easy: the computer is slower and sets fewer traps, you stay dazed for less time, searched furniture gets a tick, and dots on the map at the bottom right show where things are still hidden. 5 minutes.',
+      fallenInfo: 'Each player has six different traps that take turns. Mr Hausmann: cucumber, alarm clock, water pistol (furniture), vacuum cleaner, soap suds, water bucket (doors). Minka: cat hair, toy mouse, feathers (furniture), ball of wool, milk puddle, flowerpot (doors). Some leave you dazed (and you drop a thing), others make you slow, muddled (left and right swapped) or slide you back.',
       getroffen: ['Pillow!', 'Paw!'],
       verloren: (s: string) => `Dropped the ${s.toLowerCase()}!`,
       fehlt: (n: number) => (n === 1 ? '1 thing still missing.' : `${n} things still missing.`),
@@ -166,6 +196,12 @@ const texte = {
           <div class="duell__knoepfe">
             {t.modi.map((m, i) => <button type="button" class="duell__knopf" data-modus={['mann', 'katze', 'zwei'][i]}>{m}</button>)}
           </div>
+          <div class="duell__stufe" role="group" aria-label={t.stufe}>
+            <span>{t.stufe}:</span>
+            {t.stufen.map((n, i) => <button type="button" class="duell__knopf duell__knopf--leise" data-stufe={['leicht', 'schwer'][i]} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}
+          </div>
+          <p class="duell__klein">{t.stufeInfo}</p>
+          <p class="duell__klein">{t.fallenInfo}</p>
           <p class="duell__klein">{t.steuerung1}</p>
           <p class="duell__klein">{t.steuerung2}</p>
           <p class="duell__klein duell__hinweis">{t.eigenerEntwurf}</p>
@@ -250,7 +286,36 @@ const texte = {
 
   // ------------------------------------------------------------ Spielzustand
   let MOEBEL = [], SACHEN = [], FALLEN = [], S = [], zeit = 0, laeuft = false, modus = 'mann', ende = null;
-  const ZEIT = Math.max(10, Number(q.get('zeit')) || 240);
+
+  // Schwierigkeit: „leicht“ (Standard) oder „schwer“ (wie die erste Fassung)
+  const STUFE = {
+    leicht: { zeit: 300, kiTempo: 0.7, kiSuchen: 1.0, kiPause: [0.5, 1.1], kiRaum: 0.5, kiFallenCd: 12, kiFallenMax: 2, kiTuer: 0.3, kiGleich: 0.12, kiHitCd: 2.2, kiReakt: [0.7, 1.3],
+      suchen: 0.45, benommen: 2, fallenCd: 5, hinweis: true, raufVerlust: 0.5 },
+    schwer: { zeit: 240, kiTempo: 0.86, kiSuchen: 0.6, kiPause: [0.15, 0.15], kiRaum: 0.15, kiFallenCd: 6, kiFallenMax: 3, kiTuer: 0.9, kiGleich: 0.3, kiHitCd: 0.9, kiReakt: [0.3, 0.8],
+      suchen: 0.6, benommen: 3, fallenCd: 6, hinweis: false, raufVerlust: 1 },
+  };
+  let stufe = 'leicht';
+  try { if (localStorage.getItem('duell-stufe') === 'schwer') stufe = 'schwer'; } catch {}
+  if (['leicht', 'schwer'].includes(q.get('stufe'))) stufe = q.get('stufe');
+  let D = STUFE[stufe];
+  const zufall = ([a, b]) => a + Math.random() * (b - a);
+  function stufeZeigen() { wurzel.querySelectorAll('[data-stufe]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stufe === stufe))); }
+  wurzel.querySelectorAll('[data-stufe]').forEach((b) => b.addEventListener('click', () => {
+    stufe = b.dataset.stufe; D = STUFE[stufe]; stufeZeigen();
+    try { localStorage.setItem('duell-stufe', stufe); } catch {}
+  }));
+  stufeZeigen();
+
+  // Fallen: je Spieler drei für Möbel und drei für Türen, sie wechseln sich der Reihe nach ab.
+  // Wirkung: benommen (Sache fällt herunter), langsam, verwirrt (links/rechts vertauscht), rutschen (zurück durch die Tür)
+  const ARTEN = {
+    gurke: 'benommen', wecker: 'verwirrt', spritze: 'langsam', sauger: 'benommen', seife: 'rutschen', eimer: 'langsam',
+    haare: 'benommen', maus: 'verwirrt', federn: 'langsam', wolle: 'benommen', milch: 'rutschen', topf: 'langsam',
+  };
+  const REIHE = [
+    { moebel: ['gurke', 'wecker', 'spritze'], tuer: ['sauger', 'seife', 'eimer'] },
+    { moebel: ['haare', 'maus', 'federn'], tuer: ['wolle', 'milch', 'topf'] },
+  ];
   const mischen = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // Tastenhilfe unter dem Bild, passend zur Spielart
@@ -266,7 +331,7 @@ const texte = {
 
   function neuesSpiel(m) {
     tastenhilfe(m);
-    modus = m; ende = null; zeit = ZEIT; FALLEN = [];
+    modus = m; ende = null; zeit = Number(q.get('zeit')) > 0 ? Math.max(10, Number(q.get('zeit'))) : D.zeit; FALLEN = [];
     MOEBEL = [];
     RAUM.forEach((r, i) => r.m.forEach((typ, k) => MOEBEL.push({ id: MOEBEL.length, raum: i, x: SLOTS[k], typ })));
     const verstecke = mischen(MOEBEL.filter((mb) => mb.raum !== 0 && mb.raum !== 8 && mb.raum !== AUSGANG));
@@ -278,7 +343,7 @@ const texte = {
   }
   function spieler(i, raum, x) {
     return { i, raum, x, dir: i ? -1 : 1, lauf: 0, stun: 0, busy: 0, busyArt: '', busyZiel: null, fallenCd: 0, hitCd: 0, sachen: [],
-      mensch: true, effekt: null, msg: '', msgT: 0, schwung: 0,
+      mensch: true, effekt: null, msg: '', msgT: 0, schwung: 0, langsam: 0, verwirrt: 0, rutschV: 0, naechste: { moebel: 0, tuer: 0 }, gesucht: new Set(),
       ki: { durchsucht: new Set(), warte: 0.5, falleGleich: false } };
   }
   const sache = (i) => T.sachen[i];
@@ -349,8 +414,8 @@ const texte = {
     const alt = s.raum;
     s.raum = nach; s.x = x;
     const f = FALLEN.find((f) => f.typ === 'tuer' && f.ziel === key && f.von !== s.i);
-    if (f) { FALLEN.splice(FALLEN.indexOf(f), 1); ausloesen(s, f); }
-    if (!s.mensch && alt !== nach) s.ki.warte = 0.15;
+    if (!s.mensch && alt !== nach) s.ki.warte = D.kiRaum;
+    if (f) { FALLEN.splice(FALLEN.indexOf(f), 1); ausloesen(s, f, alt, x); }
   }
 
   function fallenLassen(s, art) {
@@ -361,30 +426,39 @@ const texte = {
     s.verlorenMsg = T.verloren.replace('§', sache(it.art));
   }
 
-  function ausloesen(s, f) {
-    const typ = [['gurke', 'sauger'], ['haare', 'wolle']][f.von][f.typ === 'moebel' ? 0 : 1];
-    s.stun = 3; s.busy = 0; s.effekt = { typ, t: 0 };
-    s.verlorenMsg = '';
-    fallenLassen(s);
-    meldung(s, T.fallen[f.von][f.typ === 'moebel' ? 0 : 1] + (s.verlorenMsg ? ' ' + s.verlorenMsg : ''));
-    meldung(S[f.von], T.fallen[f.von][f.typ === 'moebel' ? 0 : 1]);
+  function ausloesen(s, f, alt, x) {
+    const art = f.art, w = ARTEN[art];
+    // gegen den Computer ist der Mensch in der leichten Stufe kürzer betroffen
+    const mild = s.mensch && modus !== 'zwei' ? D.benommen / 3 : 1;
+    s.busy = 0; s.verlorenMsg = '';
+    if (w === 'benommen') { s.stun = 3 * mild; s.effekt = { typ: art, t: 0, dauer: s.stun }; fallenLassen(s); }
+    else if (w === 'langsam') { s.langsam = 5 * mild; s.stun = 0.5; s.effekt = { typ: art, t: 0, dauer: s.langsam }; }
+    else if (w === 'verwirrt') { s.verwirrt = 4.5 * mild; s.stun = 0.6; s.effekt = { typ: art, t: 0, dauer: s.verwirrt }; }
+    else if (w === 'rutschen') {
+      // zurück in den Raum, aus dem man kam, und ein Stück hineinrutschen
+      if (alt != null) { s.raum = alt; s.x = x > 160 ? 12 : 308; s.rutschV = x > 160 ? 150 : -150; }
+      s.stun = 1.3 * mild; s.effekt = { typ: art, t: 0, dauer: 1.3 };
+    }
+    meldung(s, T.arten[art][1] + (s.verlorenMsg ? ' ' + s.verlorenMsg : ''));
+    meldung(S[f.von], T.erwischt.replace('§', T.arten[art][0]));
     ton.falle();
   }
 
   function hieb(s) {
     const o = gegner(s);
-    s.dir = o.x < s.x ? -1 : 1; s.schwung = 0.3; s.hitCd = 0.9;
-    o.stun = 1.4; o.busy = 0; o.effekt = { typ: 'hieb', t: 0 };
+    s.dir = o.x < s.x ? -1 : 1; s.schwung = 0.3; s.hitCd = s.mensch ? 0.9 : D.kiHitCd;
+    o.stun = 1.4; o.busy = 0; o.effekt = { typ: 'hieb', t: 0, dauer: 1.4 };
     o.x = Math.max(12, Math.min(308, o.x + s.dir * 16));
     o.verlorenMsg = '';
-    fallenLassen(o);
+    if (!o.mensch || modus === 'zwei' || Math.random() < D.raufVerlust) fallenLassen(o);
     meldung(o, T.getroffen[s.i] + (o.verlorenMsg ? ' ' + o.verlorenMsg : ''));
     ton.hieb();
   }
 
   function falleStellen(s) {
     if (s.fallenCd > 0) return meldung(s, T.falleWarten);
-    if (FALLEN.filter((f) => f.von === s.i).length >= 3) return meldung(s, T.falleMax);
+    const max = s.mensch ? 3 : D.kiFallenMax;
+    if (FALLEN.filter((f) => f.von === s.i).length >= max) return meldung(s, T.falleMax);
     const m = moebelBei(s);
     let f = null;
     if (m) f = { von: s.i, typ: 'moebel', ziel: m.id };
@@ -392,8 +466,10 @@ const texte = {
     else if (s.x > 290 && nachbar(s.raum, 'r') != null) f = { von: s.i, typ: 'tuer', ziel: tuerKey(s.raum, nachbar(s.raum, 'r')) };
     if (!f) return meldung(s, T.falleHier);
     if (FALLEN.some((x) => x.von === s.i && x.typ === f.typ && x.ziel === f.ziel)) return meldung(s, T.falleSchon);
-    FALLEN.push(f); s.fallenCd = 6; s.busy = 0.45; s.busyArt = 'stellen';
-    meldung(s, T.falleGestellt); ton.stellen();
+    const reihe = REIHE[s.i][f.typ];
+    f.art = reihe[s.naechste[f.typ] % reihe.length]; s.naechste[f.typ]++;
+    FALLEN.push(f); s.fallenCd = s.mensch ? D.fallenCd : D.kiFallenCd; s.busy = 0.45; s.busyArt = 'stellen';
+    meldung(s, T.gestellt.replace('§', T.arten[f.art][0])); ton.stellen();
   }
 
   function busyEnde(s) {
@@ -401,8 +477,9 @@ const texte = {
     else if (s.busyArt === 'suchen') {
       const m = MOEBEL[s.busyZiel];
       const f = FALLEN.find((f) => f.typ === 'moebel' && f.ziel === m.id && f.von !== s.i);
-      if (f) { FALLEN.splice(FALLEN.indexOf(f), 1); ausloesen(s, f); return; }
-      if (!s.mensch) { s.ki.durchsucht.add(m.id); if (Math.random() < 0.3) s.ki.falleGleich = true; }
+      if (f) { FALLEN.splice(FALLEN.indexOf(f), 1); s.busyArt = ''; ausloesen(s, f); return; }
+      s.gesucht.add(m.id);
+      if (!s.mensch) { s.ki.durchsucht.add(m.id); s.ki.warte = zufall(D.kiPause); if (Math.random() < D.kiGleich) s.ki.falleGleich = true; }
       const it = SACHEN.find((x) => x.moebel === m.id);
       if (it) { it.moebel = null; it.traeger = s.i; s.sachen.push(it); meldung(s, T.gefunden.replace('§', sache(it.art))); ton.gefunden(); }
       else { meldung(s, T.nichts); ton.nichts(); }
@@ -412,12 +489,15 @@ const texte = {
 
   function schritt(s, dt) {
     s.msgT -= dt; s.fallenCd = Math.max(0, s.fallenCd - dt); s.hitCd = Math.max(0, s.hitCd - dt); s.schwung = Math.max(0, s.schwung - dt);
-    if (s.effekt) { s.effekt.t += dt; if (s.stun <= 0) s.effekt = null; }
+    s.langsam = Math.max(0, s.langsam - dt); s.verwirrt = Math.max(0, s.verwirrt - dt);
+    if (s.effekt) { s.effekt.t += dt; if (s.stun <= 0 && s.effekt.t >= (s.effekt.dauer ?? 0)) s.effekt = null; }
+    if (s.rutschV) { s.x = Math.max(12, Math.min(308, s.x + s.rutschV * dt)); s.rutschV *= Math.pow(0.04, dt); if (Math.abs(s.rutschV) < 8) s.rutschV = 0; }
     if (s.stun > 0) { s.stun -= dt; return; }
     if (s.busy > 0) { s.busy -= dt; if (s.busy <= 0) busyEnde(s); return; }
     const e = s.mensch ? eingabe(s) : kiDenken(s, dt);
+    if (s.verwirrt > 0) [e.l, e.r] = [e.r, e.l];
     let vx = (e.r ? 1 : 0) - (e.l ? 1 : 0);
-    if (vx) { s.dir = vx; s.x += vx * V * dt * (s.mensch ? 1 : 0.86) * (s.i ? 1.06 : 1); s.lauf += dt; } else s.lauf = 0;
+    if (vx) { s.dir = vx; s.x += vx * V * dt * (s.mensch ? 1 : D.kiTempo) * (s.i ? 1.06 : 1) * (s.langsam > 0 ? 0.45 : 1); s.lauf += dt; } else s.lauf = 0;
     if (s.x < 5) { const n = nachbar(s.raum, 'l'); if (n != null) wechsel(s, n, 306, tuerKey(s.raum, n)); else s.x = 5; }
     else if (s.x > 315) { const n = nachbar(s.raum, 'r'); if (n != null) wechsel(s, n, 14, tuerKey(s.raum, n)); else s.x = 315; }
     // Sachen auf dem Boden aufheben
@@ -436,7 +516,7 @@ const texte = {
     }
     if (e.a && !amAusgang) {
       if (o.raum === s.raum && Math.abs(o.x - s.x) < 24 && o.stun <= 0 && s.hitCd <= 0) hieb(s);
-      else { const m = moebelBei(s); if (m) { s.busy = 0.6; s.busyArt = 'suchen'; s.busyZiel = m.id; s.dir = m.x < s.x ? -1 : 1; ton.suchen(); } }
+      else { const m = moebelBei(s); if (m) { s.busy = s.mensch ? D.suchen : D.kiSuchen; s.busyArt = 'suchen'; s.busyZiel = m.id; s.dir = m.x < s.x ? -1 : 1; ton.suchen(); } }
     }
     if (e.f) falleStellen(s);
   }
@@ -469,14 +549,14 @@ const texte = {
       if (art === 'l') e.l = 1; else if (art === 'r') e.r = 1;
       else { const dx = TREPPE_X - s.x; if (Math.abs(dx) > 5) dx < 0 ? (e.l = 1) : (e.r = 1); else art === 'o' ? (e.u = 1) : (e.d = 1); }
       // ab und zu eine Türfalle hinter sich lassen
-      if ((art === 'l' && s.x < 28) || (art === 'r' && s.x > 292)) if (s.fallenCd <= 0 && Math.random() < dt * 0.9) { e.f = 1; e.l = e.r = 0; }
+      if ((art === 'l' && s.x < 28) || (art === 'r' && s.x > 292)) if (s.fallenCd <= 0 && Math.random() < dt * D.kiTuer) { e.f = 1; e.l = e.r = 0; }
       return e;
     }
     const dx = ziel.x - s.x;
     const nah = ziel.tat === 'jagen' ? 16 : 4;
     if (Math.abs(dx) > nah) dx < 0 ? (e.l = 1) : (e.r = 1);
     else if (ziel.tat === 'suchen') { e.a = 1; ki.warte = 0.15; }
-    else if (ziel.tat === 'jagen' && s.hitCd <= 0) { e.a = 1; ki.warte = 0.3 + Math.random() * 0.5; }
+    else if (ziel.tat === 'jagen' && s.hitCd <= 0) { e.a = 1; ki.warte = zufall(D.kiReakt); }
     else if (ziel.tat === 'ausgang') e.u = 1;
     return e;
   }
@@ -519,7 +599,11 @@ const texte = {
       R(x - 13, oy + 16, 26, 48, P.dunkelbraun); R(x - 11, oy + 18, 22, 46, '#2E6A3A'); R(x - 8, oy + 22, 16, 10, '#9AD0F0'); R(x - 9, oy + 36, 18, 1, '#1E4A28'); R(x - 9, oy + 50, 18, 1, '#1E4A28');
       R(x + 6, oy + 42, 3, 2, P.gold); txt(T.haustuer, x, oy + 12, P.gold, 5, 'center');
     }
-    for (const m of MOEBEL) if (m.raum === r) zeichneMoebel(m.typ, m.x, fy, FALLEN.some((f) => f.von === wer && f.typ === 'moebel' && f.ziel === m.id) ? wer : null);
+    for (const m of MOEBEL) if (m.raum === r) {
+      zeichneMoebel(m.typ, m.x, fy, FALLEN.some((f) => f.von === wer && f.typ === 'moebel' && f.ziel === m.id) ? wer : null);
+      // leicht: Häkchen an Möbeln, die man selbst schon durchsucht hat
+      if (D.hinweis && S[wer]?.mensch && S[wer].gesucht.has(m.id)) { const hx = m.x + 8, hy = fy - 8; R(hx, hy, 2, 2, '#7AE07A'); R(hx + 2, hy + 1, 2, 2, '#7AE07A'); R(hx + 4, hy - 1, 2, 2, '#7AE07A'); R(hx + 6, hy - 3, 2, 2, '#7AE07A'); }
+    }
     // eigene Türfallen sichtbar
     for (const f of FALLEN) if (f.von === wer && f.typ === 'tuer') {
       const [a, b] = f.ziel.split('-').map(Number);
@@ -636,6 +720,27 @@ const texte = {
       if (e === 'haare') { for (let k = 0; k < 8; k++) R(s.x - 10 + ((k * 7) % 20), fy - 30 + ((k * 5 + t0 * 30) % 18), 2, 1, KF.fell); if (Math.floor(t0 * 2) % 2 === 0) txt('HATSCHI!', s.x, fy - 38, P.weiss, 5, 'center'); }
       if (e === 'wolle') { R(s.x + 8, fy - 6, 6, 6, '#C83A6A'); R(s.x + 9, fy - 5, 4, 1, '#E86A9A'); for (let k = 0; k < 6; k++) R(s.x - 10 + k * 3, fy - 2 - (k % 2) * 3, 3, 1, '#C83A6A'); }
     }
+    // weitere Fallen: Wirkung hält über die Benommenheit hinaus
+    const ef = s.effekt?.typ, t1 = s.effekt?.t ?? 0, kopf = fy + hop - (s.i === 0 ? 30 : 16), jetzt = performance.now() / 1000;
+    if (ef === 'wecker') {
+      if (t1 < 1.5) { const wx = s.x + Math.sin(t1 * 40) * 1.5; R(wx - 4, kopf - 12, 8, 7, '#D8843A'); R(wx - 3, kopf - 11, 6, 5, P.weiss); R(wx, kopf - 10, 1, 3, P.schwarz); R(wx - 5, kopf - 13, 3, 2, P.gelb); R(wx + 2, kopf - 13, 3, 2, P.gelb); txt('RING!', s.x, kopf - 15, P.gelb, 5, 'center'); }
+    }
+    if (ef === 'maus') { const mx = s.x + Math.cos(jetzt * 5) * 16; R(mx - 3, fy - 3, 6, 3, P.grau); R(mx + (Math.sin(jetzt * 5) > 0 ? -5 : 3), fy - 2, 2, 1, '#E88A9A'); R(mx - 1, fy - 4, 2, 1, P.hellgrau); }
+    if (ef === 'wecker' || ef === 'maus') if (s.verwirrt > 0) for (let k = 0; k < 2; k++) txt('?', s.x + Math.cos(jetzt * 3 + k * Math.PI) * 7, kopf - 4 + Math.sin(jetzt * 3 + k * Math.PI) * 2, '#E8A8F0', 6, 'center');
+    if ((ef === 'spritze' || ef === 'eimer') && s.langsam > 0) {
+      for (let k = 0; k < 5; k++) R(s.x - 8 + k * 4, kopf + ((jetzt * 30 + k * 7) % 24), 1, 2, '#7AB4E8');
+      if (ef === 'eimer' && t1 < 1.2) { R(s.x - 5, kopf - 6, 10, 6, P.grau); R(s.x - 6, kopf - 1, 12, 1, P.hellgrau); }
+      if (ef === 'spritze' && t1 < 0.8) for (let k = 0; k < 4; k++) R(s.x + 30 - t1 * 30 - k * 5, kopf + 4 + k, 3, 1, '#7AB4E8');
+    }
+    if (ef === 'federn' && s.langsam > 0) for (let k = 0; k < 6; k++) { const fx = s.x - 12 + ((k * 9) % 24) + Math.sin(jetzt * 2 + k) * 3; R(fx, kopf - 6 + ((jetzt * 6 + k * 4) % 26), 3, 1, P.weiss); R(fx + 1, kopf - 7 + ((jetzt * 6 + k * 4) % 26), 1, 1, '#D8D8D0'); }
+    if (ef === 'topf' && s.langsam > 0) {
+      for (let k = 0; k < 6; k++) R(s.x - 6 + k * 2.4, kopf - 2 + (k % 3), 2, 1.5, '#5A3A20');
+      if (t1 < 1.2) { R(s.x - 4, kopf - 8, 8, 5, '#C8643A'); R(s.x - 5, kopf - 9, 10, 2, '#A84A2A'); R(s.x - 1, kopf - 13, 2, 4, P.gruen); }
+    }
+    if (ef === 'seife' || ef === 'milch') {
+      R(s.x - 12, fy - 1, 24, 2, ef === 'seife' ? '#D8E8F0' : '#F4F4EC');
+      if (ef === 'seife') for (let k = 0; k < 4; k++) R(s.x - 8 + k * 5, fy - 6 - ((jetzt * 12 + k * 3) % 10), 2, 2, '#E8F4FF');
+    }
   }
 
   // ------------------------------------------------------------ Anzeige je Hälfte
@@ -665,6 +770,8 @@ const texte = {
     for (let r = 0; r < 9; r++) {
       const mx = 282 + (r % 3) * 12, my = ly + 3 + Math.floor(r / 3) * 6;
       R(mx, my, 11, 5, r === s.raum ? (wer ? KF.hell : '#F08070') : r === AUSGANG ? '#2E6A3A' : '#3A3A50');
+      // leicht: Punkt für Räume, in denen noch etwas versteckt ist oder herumliegt
+      if (D.hinweis && s.mensch && SACHEN.some((it) => (it.moebel != null && MOEBEL[it.moebel].raum === r && !s.gesucht.has(it.moebel)) || (it.boden && it.boden.raum === r))) R(mx + 4.5, my + 1.5, 2, 2, P.gold);
     }
     g.restore();
   }
@@ -736,6 +843,9 @@ const texte = {
     padding: .5rem 1rem; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-weight: 600;
     background: linear-gradient(90deg, #F2D27A, #E8A85A); color: #1A1420;
   }
+  .duell__stufe { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; align-items: center; margin: .2rem 0 .4rem; }
+  .duell__stufe .duell__knopf { padding: .3rem .9rem; }
+  .duell__stufe .duell__knopf[aria-pressed="true"] { background: linear-gradient(90deg, #F2D27A, #E8A85A); color: #1A1420; }
   .duell__knopf--leise { background: rgb(255 255 255 / .08); color: var(--akzent); border: 1px solid rgb(242 210 122 / .35); }
   .duell__tasten { margin-top: .8rem; padding: .7rem 1rem; border-radius: 14px; border: 1px solid rgb(242 210 122 / .25); background: rgb(255 255 255 / .03); font-size: .88rem; }
   .duell__tasten :global(strong) { display: block; margin-bottom: .3rem; color: var(--akzent); }
