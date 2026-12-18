@@ -101,6 +101,7 @@ const texte = it
     <div class="haus__oben">
       <a class="haus__zurueck" href={url(seiten.start[it ? 'en' : sprache])}>← {texte.zurueck}</a>
       {it ? <a class="haus__zurueck" href={url(seiten.haus.de)} lang="de">Deutsch</a> : <a class="haus__zurueck" href={url('it/casa/')} lang="it" hreflang="it">Italiano · Mario &amp; Laura</a>}
+      <a class="haus__zurueck" href={url(seiten.duell[it ? 'en' : sprache])}>🎮 {sprache === 'de' ? 'Hausduell' : 'House Duel'}</a>
     </div>
     <h1>{texte.titel}</h1>
     <p class="haus__intro">{texte.beschreibung}</p>

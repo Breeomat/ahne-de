@@ -52,6 +52,16 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   echten Orten abholen/liefern (Koordinaten aus `dorfkarte.ts` von stockhausen-online), 2 Minuten, Akku → Ladestation am
   Sportplatz; Wind (Stärke/Richtung) und Regen aus `src/data/wetter.json`. `noindex`, nicht in der Sitemap, speichert nichts.
   Test: `?wetter=regen&wind=30&richtung=270`. Zugang: 3× schnell auf „Brummis Ladestation“ tippen (`Brummi.astro`), Brummi gibt ab und zu den Hinweis.
+- „Hausduell“ / „House Duel“ (öffentlich, in der Sitemap, Link oben auf den Haus-Seiten „🎮 Hausduell“): `/duell/` bzw. `/en/duel/`,
+  `src/components/Duell.astro`. Eigener Entwurf im Stil alter Split-Screen-Heimcomputer-Spiele (Wunsch: „wie Spy vs Spy“) –
+  bewusst KEINE Nachbildung (eigener Name, eigene Figuren, eigenes Haus, eigene Fallen und Töne). Herr Hausmann (oben) gegen
+  Minka (unten), Haus aus 3 × 3 Räumen (`RAUM`, Treppen `VERT`, Türen zwischen Nachbarräumen), je Raum 2–3 Möbel
+  (`zeichneMoebel`). Vier Picknick-Sachen (Wurst, Käse, Milch, Fisch) in zufälligen Möbeln; wer alle vier hat und durch die
+  Haustür im Flur geht, gewinnt (Uhr 4 Minuten). Fallen (je höchstens 3, 6 s Pause): Herr Hausmann Gurke (Möbel) und
+  Staubsauger (Tür), Minka Haare (Möbel, Niesen) und Wollknäuel (Tür); Opfer ist 3 s benommen und verliert eine Sache auf den
+  Boden. Treffen sich beide, raufen sie (Kissen bzw. Pfote, Gegner lässt etwas fallen). Spielarten: gegen den Computer
+  (`kiDenken`: sucht Möbel ab, jagt den Träger, stellt Fallen) oder zwei Spieler an einer Tastatur; Knöpfe für Handys.
+  Pixel-Grafik 320 × 200 (3-fach gezeichnet), Ton im Browser (aus). Test: `?modus=mann|katze|zwei`, `?zeit=30`.
 - „Haus-Männchen“ (öffentlich, Link im Seitenfuß; oben Knopf „← Zurück zu ahne.de“, `.haus__zurueck`; Knöpfe, Gruppen, Anzeigeleiste, Rahmen, Tagebuch, Zeitung und Sternkarte im Stil der Startseite: Glas-Karten mit Goldrand, Pillen-Knöpfe, Goldverlauf, Farben aus den Tokens in `global.css`): `/haus/` bzw. `/en/house/`, `src/components/Haus.astro`. Eigener
   Entwurf (keine Nachbildung eines bestehenden Spiels). Dreistöckiges Haus im Querschnitt, Pixel-Grafik (Spielkoordinaten 320×240, gezeichnet
   in Viertelpixeln auf 1280×960, angezeigt 1:1 ohne Glättung; Figuren (Herr Hausmann, Gäste, Kinder, Minka) werden je

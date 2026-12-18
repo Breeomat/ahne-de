@@ -10,6 +10,8 @@ export const seiten = {
   visitenkarte: { de: 'visitenkarte/', en: 'en/business-card/' },
   // öffentlich: Pixel-Spiel „Haus-Männchen“ (Haus.astro), in der Sitemap
   haus: { de: 'haus/', en: 'en/house/' },
+  // öffentlich: Split-Screen-Duell Herr Hausmann gegen Minka (Duell.astro), in der Sitemap
+  duell: { de: 'duell/', en: 'en/duel/' },
   // versteckt: Browserspiel „Brummis Paketdienst“ (Spiel.astro), nicht in der Sitemap, noindex
   spiel: { de: 'spiel/', en: 'en/game/' },
   // öffentlich: kurze Notizen zum „Testfeld“ (Notizen.astro, Einträge in src/lib/notizen.ts), in der Sitemap
