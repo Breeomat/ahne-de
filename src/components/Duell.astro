@@ -51,6 +51,11 @@ const t = de
       du: 'Du',
       spieler: ['Spieler 1', 'Spieler 2'],
       knoepfe: { suchen: 'Suchen', falle: 'Falle' },
+      tasten: {
+        titel: 'Tasten',
+        laufen: 'laufen', treppe: 'Treppe hoch/runter, ↑ an der Haustür: hinaus', suchen: 'Möbel durchsuchen / raufen', falle: 'Falle stellen (an Möbel oder Tür)',
+        umschalt: 'rechte Umschalttaste', leer: 'Leertaste', oder: 'oder',
+      },
       eigenerEntwurf: 'Eigener Entwurf im Stil alter Heimcomputer-Spiele. Läuft komplett im Browser, nichts wird gespeichert oder gesendet.',
     }
   : {
@@ -88,6 +93,11 @@ const t = de
       du: 'You',
       spieler: ['Player 1', 'Player 2'],
       knoepfe: { suchen: 'Search', falle: 'Trap' },
+      tasten: {
+        titel: 'Keys',
+        laufen: 'walk', treppe: 'stairs up/down, ↑ at the front door: leave', suchen: 'search furniture / scrap', falle: 'set a trap (at furniture or a door)',
+        umschalt: 'right Shift', leer: 'Space', oder: 'or',
+      },
       eigenerEntwurf: 'An original game in the style of old home-computer games. Runs entirely in your browser; nothing is saved or sent.',
     };
 // Funktionen als Vorlagen mit Platzhalter übergeben
@@ -127,6 +137,7 @@ const texte = {
         </div>
       </div>
     </div>
+    <div class="duell__tasten" aria-live="polite"></div>
     <div class="duell__pad" aria-hidden="true">
       <div class="duell__kreuz">
         <button type="button" data-taste="u">▲</button>
@@ -198,7 +209,19 @@ const texte = {
   const ZEIT = Math.max(10, Number(q.get('zeit')) || 240);
   const mischen = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+  // Tastenhilfe unter dem Bild, passend zur Spielart
+  const K = (...t) => t.map((x) => `<kbd>${x}</kbd>`).join(' ');
+  function tastenhilfe(m) {
+    const TT = T.tasten, o = ` ${TT.oder} `;
+    const zeile = (name, l, u, a, f) => `<div class="duell__tzeile">${name ? `<b>${name}</b>` : ''}<span>${l} ${TT.laufen}</span><span>${u} ${TT.treppe}</span><span>${a} ${TT.suchen}</span><span>${f} ${TT.falle}</span></div>`;
+    wurzel.querySelector('.duell__tasten').innerHTML = `<strong>${TT.titel}</strong>` + (m === 'zwei'
+      ? zeile(T.namen[0], K('A', 'D'), K('W', 'S'), K('F'), K('G')) + zeile(T.namen[1], K('←', '→'), K('↑', '↓'), K('Enter'), K(TT.umschalt) + o + K('L'))
+      : zeile('', K('←', '→') + o + K('A', 'D'), K('↑', '↓') + o + K('W', 'S'), K(TT.leer) + o + K('F'), K('E') + o + K('G')));
+  }
+  tastenhilfe('mann');
+
   function neuesSpiel(m) {
+    tastenhilfe(m);
     modus = m; ende = null; zeit = ZEIT; FALLEN = [];
     MOEBEL = [];
     RAUM.forEach((r, i) => r.m.forEach((typ, k) => MOEBEL.push({ id: MOEBEL.length, raum: i, x: SLOTS[k], typ })));
@@ -670,6 +693,15 @@ const texte = {
     background: linear-gradient(90deg, #F2D27A, #E8A85A); color: #1A1420;
   }
   .duell__knopf--leise { background: rgb(255 255 255 / .08); color: var(--akzent); border: 1px solid rgb(242 210 122 / .35); }
+  .duell__tasten { margin-top: .8rem; padding: .7rem 1rem; border-radius: 14px; border: 1px solid rgb(242 210 122 / .25); background: rgb(255 255 255 / .03); font-size: .88rem; }
+  .duell__tasten :global(strong) { display: block; margin-bottom: .3rem; color: var(--akzent); }
+  .duell__tasten :global(.duell__tzeile) { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; align-items: center; margin: .25rem 0; }
+  .duell__tasten :global(.duell__tzeile b) { min-width: 8.5rem; }
+  .duell__tasten :global(kbd) {
+    display: inline-block; min-width: 1.6em; padding: .05rem .4rem; border-radius: 6px; text-align: center; font: inherit; font-size: .82rem; font-weight: 600;
+    border: 1px solid rgb(242 210 122 / .45); border-bottom-width: 2px; background: rgb(255 255 255 / .06); color: var(--akzent);
+  }
+  @media (hover: none) and (pointer: coarse) { .duell__tasten { display: none; } }
   .duell__pad { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .9rem; user-select: none; -webkit-user-select: none; touch-action: none; }
   .duell__pad button {
     border-radius: 12px; border: 1px solid rgb(242 210 122 / .35); background: rgb(255 255 255 / .05); color: var(--akzent);

@@ -60,7 +60,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Haustür im Flur geht, gewinnt (Uhr 4 Minuten). Fallen (je höchstens 3, 6 s Pause): Herr Hausmann Gurke (Möbel) und
   Staubsauger (Tür), Minka Haare (Möbel, Niesen) und Wollknäuel (Tür); Opfer ist 3 s benommen und verliert eine Sache auf den
   Boden. Treffen sich beide, raufen sie (Kissen bzw. Pfote, Gegner lässt etwas fallen). Spielarten: gegen den Computer
-  (`kiDenken`: sucht Möbel ab, jagt den Träger, stellt Fallen) oder zwei Spieler an einer Tastatur; Knöpfe für Handys.
+  (`kiDenken`: sucht Möbel ab, jagt den Träger, stellt Fallen) oder zwei Spieler an einer Tastatur; Tastenhilfe unter dem Bild (`tastenhilfe()`, passend zur Spielart, auf Touch-Geräten ausgeblendet); Knöpfe für Handys.
   Pixel-Grafik 320 × 200 (3-fach gezeichnet), Ton im Browser (aus). Test: `?modus=mann|katze|zwei`, `?zeit=30`.
 - „Haus-Männchen“ (öffentlich, Link im Seitenfuß; oben Knopf „← Zurück zu ahne.de“, `.haus__zurueck`; Knöpfe, Gruppen, Anzeigeleiste, Rahmen, Tagebuch, Zeitung und Sternkarte im Stil der Startseite: Glas-Karten mit Goldrand, Pillen-Knöpfe, Goldverlauf, Farben aus den Tokens in `global.css`): `/haus/` bzw. `/en/house/`, `src/components/Haus.astro`. Eigener
   Entwurf (keine Nachbildung eines bestehenden Spiels). Dreistöckiges Haus im Querschnitt, Pixel-Grafik (Spielkoordinaten 320×240, gezeichnet
