@@ -23,7 +23,9 @@ const seitentitel = titel ? `${titel} · ${person.name}` : `${person.name} · ${
 const kanonisch = new URL(Astro.url.pathname, Astro.site).href;
 const fehlerseite = Astro.url.pathname.startsWith(url('404'));
 const fassungen: { sprache: Sprache | 'it'; href: string }[] = (['de', 'en'] as const).map((s) => ({ sprache: s, href: url(seiten[seite][s]) }));
-if (seite === 'haus') fassungen.push({ sprache: 'it', href: url('it/casa/') }); // Haus-Männchen auch auf Italienisch (Mario und Laura)
+// Haus-Männchen und Hausduell auch auf Italienisch (Mario und Laura)
+const italienisch: Record<string, string> = { haus: 'it/casa/', duell: 'it/duello/' };
+if (italienisch[seite]) fassungen.push({ sprache: 'it', href: url(italienisch[seite]) });
 // Strukturierte Daten (schema.org) für Suchmaschinen: wer hinter der Seite steht
 const strukturiert = {
   '@context': 'https://schema.org',

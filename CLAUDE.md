@@ -53,7 +53,8 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Sportplatz; Wind (Stärke/Richtung) und Regen aus `src/data/wetter.json`. `noindex`, nicht in der Sitemap, speichert nichts.
   Test: `?wetter=regen&wind=30&richtung=270`. Zugang: 3× schnell auf „Brummis Ladestation“ tippen (`Brummi.astro`), Brummi gibt ab und zu den Hinweis.
 - „Hausduell“ / „House Duel“ (öffentlich, in der Sitemap, Link oben auf den Haus-Seiten „🎮 Hausduell“): `/duell/` bzw. `/en/duel/`,
-  `src/components/Duell.astro`. Eigener Entwurf im Stil alter Split-Screen-Heimcomputer-Spiele (Wunsch: „wie Spy vs Spy“) –
+  `src/components/Duell.astro`; italienisch „Duello in casa“ mit Mario und Laura unter `/it/duello/` (Texte `tIt`, „Italiano“ in der
+  Sprachwahl über `italienisch` in `Basis.astro`, Link von `/it/casa/`). Eigener Entwurf im Stil alter Split-Screen-Heimcomputer-Spiele (Wunsch: „wie Spy vs Spy“) –
   bewusst KEINE Nachbildung (eigener Name, eigene Figuren, eigenes Haus, eigene Fallen und Töne). Herr Hausmann (oben) gegen
   Minka (unten), Haus aus 3 × 3 Räumen (`RAUM`, Treppen `VERT`, Türen zwischen Nachbarräumen), je Raum 2–3 Möbel
   (`zeichneMoebel`). Vier Picknick-Sachen (Wurst, Käse, Milch, Fisch) in zufälligen Möbeln; wer alle vier hat und durch die

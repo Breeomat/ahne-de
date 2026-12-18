@@ -4,18 +4,62 @@
 // (unten) aus dem Haus-Männchen suchen im Haus (3 × 3 Räume) die vier Picknick-Sachen, stellen sich gegenseitig Fallen
 // und raufen, wenn sie sich treffen. Wer zuerst mit allen vier Sachen aus der Haustür im Flur geht, gewinnt.
 // Pixel-Grafik auf 320 × 200 (gezeichnet 3-fach), alles im Browser, nichts wird gespeichert oder gesendet.
+// Italienisch „Duello in casa“ (/it/duello/, Mario und Laura, Rahmentexte englisch wie beim Haus).
 // Test: ?modus=mann|katze|zwei startet sofort; ?zeit=30 kürzt die Uhr (Sekunden).
 import Basis from '../layouts/Basis.astro';
 import { url } from '../lib/site';
 import { seiten, type Sprache } from '../lib/sprache';
 
 interface Props {
-  sprache: Sprache;
+  sprache: Sprache | 'it';
 }
 const { sprache } = Astro.props;
-const de = sprache === 'de';
+const de = sprache === 'de', it = sprache === 'it';
 
-const t = de
+const tIt = {
+  titel: 'Duello in casa',
+  beschreibung: 'Duello in casa: Mario contro la gatta Laura a schermo diviso – trova le cose del picnic, piazza trappole, azzuffati. Gioco retrò nel browser.',
+  intro: 'Mario e Laura vogliono entrambi fare un picnic. Salame, formaggio, latte e pesce sono nascosti nei mobili. Vince chi li trova tutti e quattro per primo ed esce dalla porta di casa nell’ingresso. Piazzatevi trappole a vicenda – e se vi incontrate, ci si azzuffa!',
+  modi: ['Mario contro il computer', 'Laura contro il computer', 'Due giocatori'],
+  steuerung1: 'Un giocatore: frecce o WASD per camminare, ↑/↓ alle scale, barra spaziatrice per cercare/azzuffarsi, E per la trappola. Sul telefono usa i pulsanti sotto l’immagine.',
+  steuerung2: 'Due giocatori: Mario WASD, F cerca, G trappola · Laura frecce, Invio cerca, Maiusc destro (o L) trappola.',
+  nochmal: 'Gioca ancora',
+  menue: 'Cambia modalità',
+  zumHaus: 'Alla casa di Mario',
+  ton: ['🔈 Audio sì', '🔇 Audio no'],
+  namen: ['Mario', 'Laura'],
+  raeume: ['Soffitta', 'Camera da letto', 'Bagno', 'Studio', 'Soggiorno', 'Cucina', 'Cantina', 'Ingresso', 'Garage'],
+  sachen: ['Salame', 'Formaggio', 'Latte', 'Pesce'],
+  gefunden: (s: string) => `Trovato: ${s.toLowerCase()}!`,
+  aufgehoben: (s: string) => `Raccolto: ${s.toLowerCase()}!`,
+  nichts: 'Qui non c’è niente.',
+  falleGestellt: 'Trappola piazzata.',
+  falleWarten: 'Trappola non ancora pronta.',
+  falleMax: 'Al massimo 3 trappole.',
+  falleHier: 'Trappole solo su mobili o porte.',
+  falleSchon: 'Qui c’è già la tua trappola.',
+  fallen: [['Cetriolo!', 'Aspirapolvere!'], ['Etciù! Peli di gatto!', 'Gomitolo di lana!']],
+  getroffen: ['Cuscino!', 'Zampata!'],
+  verloren: (s: string) => `Perso: ${s.toLowerCase()}!`,
+  fehlt: (n: number) => (n === 1 ? 'Manca ancora 1 cosa.' : `Mancano ancora ${n} cose.`),
+  haustuer: 'Porta di casa',
+  falle: 'Trappola',
+  bereit: 'pronta',
+  sieg: (n: string) => `${n} va a fare il picnic e vince!`,
+  unentschieden: 'Tempo scaduto – oggi niente picnic per nessuno.',
+  computer: 'Computer',
+  du: 'Tu',
+  spieler: ['Giocatore 1', 'Giocatore 2'],
+  knoepfe: { suchen: 'Cerca', falle: 'Trappola' },
+  tasten: {
+    titel: 'Tasti',
+    laufen: 'camminare', treppe: 'scale su/giù, ↑ alla porta di casa: uscire', suchen: 'cercare nei mobili / azzuffarsi', falle: 'piazzare una trappola (su un mobile o una porta)',
+    umschalt: 'Maiusc destro', leer: 'Spazio', oder: 'o',
+  },
+  eigenerEntwurf: 'Gioco originale nello stile dei vecchi home computer. Funziona tutto nel browser, non viene salvato né inviato nulla.',
+};
+
+const t = it ? tIt : de
   ? {
       titel: 'Hausduell',
       beschreibung: 'Hausduell: Herr Hausmann gegen Katze Minka im geteilten Bildschirm – Picknick-Sachen suchen, Fallen stellen, raufen. Retro-Spiel im Browser.',
@@ -110,7 +154,7 @@ const texte = {
 <Basis sprache={sprache} seite="duell" titel={t.titel} beschreibung={t.beschreibung}>
   <div class="duell" data-texte={JSON.stringify(texte)}>
     <div class="duell__oben">
-      <a class="duell__link" href={url(seiten.haus[sprache])}>← {t.zumHaus}</a>
+      <a class="duell__link" href={it ? url('it/casa/') : url(seiten.haus[sprache])}>← {t.zumHaus}</a>
       <button type="button" class="duell__link duell__ton" data-aktion="ton">{t.ton[0]}</button>
     </div>
     <div class="duell__buehne">
