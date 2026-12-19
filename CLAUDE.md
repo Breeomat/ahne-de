@@ -347,9 +347,10 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   und was auf stockhausen-online.de übernommen wurde) in `src/lib/notizen.ts` (neueste zuerst, DE und EN), Seite
   `src/components/Notizen.astro`. Nichts erfinden, nur Umgesetztes.
 - Seitenfuß (`Basis.astro`): oben Abschnitt „Dashboards“ mit Karten (Liste `dashboards`: Symbol, Name, Hinweis, Marke
-  öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Wärmepumpe, Dashboard, Alles in einem
-  (beide `rel="nofollow"`), Wärmepumpen live (:8080), Temperatur (Shelly, :8090), FRITZ!Box (:8081) – auf Wunsch „schön dargestellt“.
-  Darunter © · Haus-Männchen · Notizen, klein Unterlagen (`rel="nofollow"`), rechts Impressum · Datenschutz. Auf der Startseite
+  öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Haus-Männchen, Notizen, Wärmepumpe,
+  Dashboard, Alles in einem, Unterlagen (diese drei `rel="nofollow"`), Wärmepumpen live (:8080), Temperatur (Shelly, :8090),
+  Stromzähler (Poweropti, :8085), Wandanzeige (:8081/wand), FRITZ!Box (:8081) – auf Wunsch „schön dargestellt“.
+  Darunter nur ©, rechts Impressum · Datenschutz. Neue Heimnetz-Links auch in der Datenschutzerklärung nennen. Auf der Startseite
   extra Platz unten für Brummis Ladestation.
 - Seitentitel: Startseite „Marc Ahne · Stockhausen im Vogelsberg“ (`titelZusatz` in `ui`), sonst „<titel> · Marc Ahne“;
   Haus-Seiten mit eigenem `seitentitel` (Überschrift bleibt `titel`). Meta-Beschreibungen 120–155 Zeichen.

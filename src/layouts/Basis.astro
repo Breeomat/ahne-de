@@ -38,11 +38,16 @@ const strukturiert = {
 const DE = rs === 'de';
 const HEIM = DE ? 'nur im Heimnetz' : 'home network only';
 const dashboards: { symbol: string; name: string; hinweis: string; href: string; art: 'offen' | 'heim' | 'passwort'; marke: string; rel?: string; titel: string }[] = [
+  { symbol: '🏠', name: sprache === 'it' ? 'La casa di Mario' : DE ? 'Haus-Männchen' : 'House figure', hinweis: DE ? 'Herr Hausmann und Minka' : sprache === 'it' ? 'Mario e Laura' : 'Mr Hausmann and Minka', href: sprache === 'it' ? url('it/casa/') : url(seiten.haus[rs]), art: 'offen', marke: DE ? 'öffentlich' : 'public', titel: DE ? 'Das Haus-Männchen' : 'The house figure' },
+  { symbol: '📝', name: t.notizen, hinweis: DE ? 'aus dem Testfeld' : 'from the test bed', href: url(seiten.notizen[rs]), art: 'offen', marke: DE ? 'öffentlich' : 'public', titel: t.notizen },
   { symbol: '♨️', name: DE ? 'Wärmepumpe' : 'Heat pump', hinweis: DE ? 'Verlauf von gestern' : 'Yesterday (in German)', href: url('waermepumpe/'), art: 'offen', marke: DE ? 'öffentlich' : 'public', titel: DE ? 'Wärmepumpen-Auswertung des Vortags' : 'Heat pump data from yesterday' },
   { symbol: '📊', name: 'Dashboard', hinweis: DE ? 'Termine, Wetter, Müll' : 'Calendar, weather, bins', href: url('dashboard/'), art: 'passwort', marke: DE ? 'Passwort' : 'Password', rel: 'nofollow', titel: DE ? 'Termine und Wetter, passwortgeschützt' : 'Appointments and weather, password protected' },
   { symbol: '🧩', name: DE ? 'Alles in einem' : 'All in one', hinweis: DE ? 'alle Dashboards auf einer Seite' : 'every dashboard on one page', href: url('alles/'), art: 'passwort', marke: DE ? 'Passwort' : 'Password', rel: 'nofollow', titel: DE ? 'Alle Dashboards auf einer Seite' : 'All dashboards on one page' },
+  { symbol: '📁', name: DE ? 'Unterlagen' : 'Documents', hinweis: DE ? 'Dokumentenablage' : 'Document archive', href: url('unterlagen/'), art: 'passwort', marke: DE ? 'Passwort' : 'Password', rel: 'nofollow', titel: DE ? 'Dokumentenablage, passwortgeschützt' : 'Document archive, password protected' },
   { symbol: '🔥', name: DE ? 'Wärmepumpen live' : 'Heat pumps live', hinweis: DE ? 'aktuelle Werte' : 'current readings', href: 'http://192.168.178.75:8080/', art: 'heim', marke: HEIM, titel: DE ? 'Live-Dashboard, nur im Heimnetz erreichbar' : 'Live dashboard, home network only' },
   { symbol: '🌡️', name: DE ? 'Temperatur' : 'Temperature', hinweis: DE ? 'Shelly-Sensoren' : 'Shelly sensors', href: 'http://192.168.178.75:8090/', art: 'heim', marke: HEIM, titel: DE ? 'Temperatur-Dashboard, nur im Heimnetz erreichbar' : 'Temperature dashboard, home network only' },
+  { symbol: '⚡', name: DE ? 'Stromzähler' : 'Electricity meter', hinweis: 'Poweropti', href: 'http://192.168.178.75:8085/', art: 'heim', marke: HEIM, titel: DE ? 'Stromzähler-Dashboard, nur im Heimnetz erreichbar' : 'Electricity meter dashboard, home network only' },
+  { symbol: '🖼️', name: DE ? 'Wandanzeige' : 'Wall display', hinweis: DE ? 'Ansicht für die Wand' : 'View for the wall', href: 'http://192.168.178.75:8081/wand', art: 'heim', marke: HEIM, titel: DE ? 'Wandanzeige, nur im Heimnetz erreichbar' : 'Wall display, home network only' },
   { symbol: '📶', name: 'FRITZ!Box', hinweis: DE ? 'Netz und Internet' : 'Network and internet', href: 'http://192.168.178.75:8081/', art: 'heim', marke: HEIM, titel: DE ? 'FRITZ!Box-Dashboard, nur im Heimnetz erreichbar' : 'FRITZ!Box dashboard, home network only' },
 ];
 ---
@@ -87,9 +92,7 @@ const dashboards: { symbol: string; name: string; hinweis: string; href: string;
     <footer class="fuss">
       <div class="huelle">
         <div class="fuss__links">
-          <span>© {new Date().getFullYear()} {person.name} · <a href={sprache === 'it' ? url('it/casa/') : url(seiten.haus[sprache])}>{sprache === 'de' ? 'Haus-Männchen' : sprache === 'it' ? 'La casa di Mario' : 'House figure'}</a>
-            · <a href={url(seiten.notizen[rs])}>{t.notizen}</a></span>
-          <span class="fuss__privat"><a href={url('unterlagen/')} rel="nofollow" title={sprache === 'de' ? 'Dokumentenablage, passwortgeschützt' : 'Document archive, password protected'}>{sprache === 'de' ? 'Unterlagen' : 'Documents'}</a></span>
+          <span>© {new Date().getFullYear()} {person.name}</span>
         </div>
         <nav aria-label={t.rechtliches}>
           <a href={url(seiten.impressum[rs])}>{t.impressum}</a>
