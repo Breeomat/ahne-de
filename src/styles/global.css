@@ -72,6 +72,25 @@ a:hover { text-decoration-thickness: 2px; }
 .fuss nav { display: flex; gap: 1.25rem; }
 .fuss__links { display: flex; flex-direction: column; gap: 0.35rem; }
 .fuss__privat { font-size: 0.8rem; opacity: 0.75; }
+/* Dashboards im Seitenfuß als Karten */
+.fuss__dash { flex-basis: 100%; order: -1; margin-bottom: 0.75rem; }
+.fuss__dashtitel { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--akzent); }
+.fuss__dash ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.6rem; }
+.fuss .dashkarte {
+  display: flex; align-items: center; gap: 0.7rem; height: 100%; padding: 0.65rem 0.8rem; border-radius: 14px; text-decoration: none;
+  border: 1px solid rgb(242 210 122 / 0.22); background: rgb(255 255 255 / 0.035); color: var(--text);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.fuss .dashkarte:hover, .fuss .dashkarte:focus-visible { border-color: rgb(242 210 122 / 0.6); background: rgb(242 210 122 / 0.08); transform: translateY(-2px); }
+.dashkarte__symbol { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 10px; background: rgb(242 210 122 / 0.1); font-size: 1.2rem; }
+.dashkarte__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.dashkarte__text strong { font-weight: 600; }
+.dashkarte__text small { font-size: 0.78rem; color: var(--text-leise); }
+.dashkarte__marke { margin-left: auto; flex: none; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.68rem; white-space: nowrap; border: 1px solid currentColor; }
+.dashkarte__marke--offen { color: #7ad69a; }
+.dashkarte__marke--passwort { color: var(--akzent); }
+.dashkarte__marke--heim { color: #8ab8f0; }
+@media (prefers-reduced-motion: reduce) { .fuss .dashkarte { transition: none; } .fuss .dashkarte:hover { transform: none; } }
 .fuss a { color: inherit; }
 
 .zurueck { display: inline-block; margin-bottom: 2rem; font-size: 0.95rem; }

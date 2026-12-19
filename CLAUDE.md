@@ -325,7 +325,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Kalender je Zeile). Ohne Passwort-Secret keine Daten. Aktualisiert bei jedem Push, nachts mit dem Zeitplan und zusätzlich morgens (cron `7 5 * * *`, ca. 6 Uhr Winterzeit;
   GitHub startet geplante Läufe oft verspätet). Serientermine werden in Ortszeit berechnet (`vorkommen`), damit
   EXDATE/RECURRENCE-ID nach der Zeitumstellung passen.
-- „Wärmepumpen live“ (Seitenfuß, `Basis.astro`): Link auf das lokale Dashboard http://192.168.178.75:8080/ – nur im
+- „Wärmepumpen live“ (Seitenfuß, `Basis.astro`): Link (Karte im Seitenfuß) auf das lokale Dashboard http://192.168.178.75:8080/ – nur im
   Heimnetz erreichbar (Wunsch des Seiteninhabers). Daneben „FRITZ!Box“ → eigenes FRITZ!Box-Dashboard http://192.168.178.75:8081/ (ebenfalls nur im Heimnetz).
   Beide stehen auch in der Datenschutzerklärung.
 - „Alles in einem“ (`/alles/`, Link im Seitenfuß klein mit `rel="nofollow"`, `noindex`): alle Dashboards auf einer Seite,
@@ -346,8 +346,10 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
 - Notizen (`/notizen/`, `/en/notes/`, öffentlich, in der Sitemap): kurze Einträge zum „Testfeld“ (was hier ausprobiert wurde
   und was auf stockhausen-online.de übernommen wurde) in `src/lib/notizen.ts` (neueste zuerst, DE und EN), Seite
   `src/components/Notizen.astro`. Nichts erfinden, nur Umgesetztes.
-- Seitenfuß (`Basis.astro`): erste Zeile © · Haus-Männchen · Notizen · Wärmepumpe · Wärmepumpen live · FRITZ!Box (bleiben auf
-  Wunsch), darunter klein Unterlagen · Dashboard · Alles in einem (`rel="nofollow"`), rechts Impressum · Datenschutz. Auf der Startseite
+- Seitenfuß (`Basis.astro`): oben Abschnitt „Dashboards“ mit Karten (Liste `dashboards`: Symbol, Name, Hinweis, Marke
+  öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Wärmepumpe, Dashboard, Alles in einem
+  (beide `rel="nofollow"`), Wärmepumpen live (:8080), Temperatur (Shelly, :8090), FRITZ!Box (:8081) – auf Wunsch „schön dargestellt“.
+  Darunter © · Haus-Männchen · Notizen, klein Unterlagen (`rel="nofollow"`), rechts Impressum · Datenschutz. Auf der Startseite
   extra Platz unten für Brummis Ladestation.
 - Seitentitel: Startseite „Marc Ahne · Stockhausen im Vogelsberg“ (`titelZusatz` in `ui`), sonst „<titel> · Marc Ahne“;
   Haus-Seiten mit eigenem `seitentitel` (Überschrift bleibt `titel`). Meta-Beschreibungen 120–155 Zeichen.

@@ -34,6 +34,17 @@ const strukturiert = {
   address: { '@type': 'PostalAddress', addressLocality: 'Herbstein-Stockhausen', addressCountry: 'DE' },
   url: new URL(url(seiten.start[rs]), Astro.site).href,
 };
+// Dashboards im Seitenfuß (als Karten): Wärmepumpe (Vortag), Heimnetz-Dashboards auf dem PC, passwortgeschützte Seiten
+const DE = rs === 'de';
+const HEIM = DE ? 'nur im Heimnetz' : 'home network only';
+const dashboards: { symbol: string; name: string; hinweis: string; href: string; art: 'offen' | 'heim' | 'passwort'; marke: string; rel?: string; titel: string }[] = [
+  { symbol: '♨️', name: DE ? 'Wärmepumpe' : 'Heat pump', hinweis: DE ? 'Verlauf von gestern' : 'Yesterday (in German)', href: url('waermepumpe/'), art: 'offen', marke: DE ? 'öffentlich' : 'public', titel: DE ? 'Wärmepumpen-Auswertung des Vortags' : 'Heat pump data from yesterday' },
+  { symbol: '📊', name: 'Dashboard', hinweis: DE ? 'Termine, Wetter, Müll' : 'Calendar, weather, bins', href: url('dashboard/'), art: 'passwort', marke: DE ? 'Passwort' : 'Password', rel: 'nofollow', titel: DE ? 'Termine und Wetter, passwortgeschützt' : 'Appointments and weather, password protected' },
+  { symbol: '🧩', name: DE ? 'Alles in einem' : 'All in one', hinweis: DE ? 'alle Dashboards auf einer Seite' : 'every dashboard on one page', href: url('alles/'), art: 'passwort', marke: DE ? 'Passwort' : 'Password', rel: 'nofollow', titel: DE ? 'Alle Dashboards auf einer Seite' : 'All dashboards on one page' },
+  { symbol: '🔥', name: DE ? 'Wärmepumpen live' : 'Heat pumps live', hinweis: DE ? 'aktuelle Werte' : 'current readings', href: 'http://192.168.178.75:8080/', art: 'heim', marke: HEIM, titel: DE ? 'Live-Dashboard, nur im Heimnetz erreichbar' : 'Live dashboard, home network only' },
+  { symbol: '🌡️', name: DE ? 'Temperatur' : 'Temperature', hinweis: DE ? 'Shelly-Sensoren' : 'Shelly sensors', href: 'http://192.168.178.75:8090/', art: 'heim', marke: HEIM, titel: DE ? 'Temperatur-Dashboard, nur im Heimnetz erreichbar' : 'Temperature dashboard, home network only' },
+  { symbol: '📶', name: 'FRITZ!Box', hinweis: DE ? 'Netz und Internet' : 'Network and internet', href: 'http://192.168.178.75:8081/', art: 'heim', marke: HEIM, titel: DE ? 'FRITZ!Box-Dashboard, nur im Heimnetz erreichbar' : 'FRITZ!Box dashboard, home network only' },
+];
 ---
 <!doctype html>
 <html lang={sprache} data-stil={schlicht ? undefined : 'modern'}>
@@ -77,18 +88,27 @@ const strukturiert = {
       <div class="huelle">
         <div class="fuss__links">
           <span>© {new Date().getFullYear()} {person.name} · <a href={sprache === 'it' ? url('it/casa/') : url(seiten.haus[sprache])}>{sprache === 'de' ? 'Haus-Männchen' : sprache === 'it' ? 'La casa di Mario' : 'House figure'}</a>
-            · <a href={url(seiten.notizen[rs])}>{t.notizen}</a>
-            · <a href={url('waermepumpe/')}>{sprache === 'de' ? 'Wärmepumpe' : 'Heat pump (German)'}</a>
-            · <a href="http://192.168.178.75:8080/" title={sprache === 'de' ? 'Live-Dashboard, nur im Heimnetz erreichbar' : 'Live dashboard, home network only'}>{sprache === 'de' ? 'Wärmepumpen live' : 'Heat pumps live'}</a>
-            · <a href="http://192.168.178.75:8081/" title={sprache === 'de' ? 'FRITZ!Box-Dashboard, nur im Heimnetz erreichbar' : 'FRITZ!Box dashboard, home network only'}>FRITZ!Box</a></span>
-          <span class="fuss__privat"><a href={url('unterlagen/')} rel="nofollow" title={sprache === 'de' ? 'Dokumentenablage, passwortgeschützt' : 'Document archive, password protected'}>{sprache === 'de' ? 'Unterlagen' : 'Documents'}</a>
-            · <a href={url('dashboard/')} rel="nofollow" title={sprache === 'de' ? 'Termine und Wetter, passwortgeschützt' : 'Appointments and weather, password protected'}>Dashboard</a>
-            · <a href={url('alles/')} rel="nofollow" title={sprache === 'de' ? 'Alle Dashboards auf einer Seite' : 'All dashboards on one page'}>{sprache === 'de' ? 'Alles in einem' : 'All in one'}</a></span>
+            · <a href={url(seiten.notizen[rs])}>{t.notizen}</a></span>
+          <span class="fuss__privat"><a href={url('unterlagen/')} rel="nofollow" title={sprache === 'de' ? 'Dokumentenablage, passwortgeschützt' : 'Document archive, password protected'}>{sprache === 'de' ? 'Unterlagen' : 'Documents'}</a></span>
         </div>
         <nav aria-label={t.rechtliches}>
           <a href={url(seiten.impressum[rs])}>{t.impressum}</a>
           <a href={url(seiten.datenschutz[rs])}>{t.datenschutz}</a>
         </nav>
+        <section class="fuss__dash" aria-label="Dashboards">
+          <h2 class="fuss__dashtitel">Dashboards</h2>
+          <ul>
+            {dashboards.map((d) => (
+              <li>
+                <a class="dashkarte" href={d.href} rel={d.rel} title={d.titel}>
+                  <span class="dashkarte__symbol" aria-hidden="true">{d.symbol}</span>
+                  <span class="dashkarte__text"><strong>{d.name}</strong><small>{d.hinweis}</small></span>
+                  <span class={`dashkarte__marke dashkarte__marke--${d.art}`}>{d.marke}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </footer>
     <script>
