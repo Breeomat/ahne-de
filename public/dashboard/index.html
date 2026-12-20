@@ -117,12 +117,30 @@ function ersatzLaden() {
     const s = document.createElement("script"); s.src = "ersatz-krypto.js"; s.onload = ok; s.onerror = () => fehl(new Error("Ersatz nicht ladbar")); document.head.append(s);
   });
 }
+// Die Ableitung aus dem Passwort dauert im Ersatz mehrere Sekunden. Mit „Auf diesem Gerät merken“ wird ihr Ergebnis je Salz
+// gemerkt (schluesselSpeicher); „Sperren“ löscht es. Gespeichert wird erst nach erfolgreichem Öffnen.
+const SCHLUESSEL = "merk-schluessel:dashboard";
+const schluesselSpeicher = {
+  neu: {},
+  lesen() { try { return JSON.parse(localStorage.getItem(SCHLUESSEL)) || {}; } catch { return {}; } },
+  sichern() { if (Object.keys(this.neu).length) try { localStorage.setItem(SCHLUESSEL, JSON.stringify(this.neu)); } catch {} this.neu = {}; },
+  loeschen() { this.neu = {}; try { localStorage.removeItem(SCHLUESSEL); } catch {} },
+};
 async function entschluesselnErsatz(paket, pw) {
   await ersatzLaden();
-  const { pbkdf2, gcmEntschluesseln } = window.ErsatzKrypto, enc = new TextEncoder();
+  const { pbkdf2, gcmEntschluesseln, sha256 } = window.ErsatzKrypto, enc = new TextEncoder();
+  const zuB64 = (u) => btoa(String.fromCharCode(...u)), gemerkt = schluesselSpeicher.lesen();
+  const ableiten = (z) => {
+    const id = zuB64(sha256(enc.encode(JSON.stringify([pw, z.salz, paket.runden]))));
+    if (gemerkt[id]) return b64(gemerkt[id]);
+    const k = pbkdf2(enc.encode(pw), b64(z.salz), paket.runden);
+    schluesselSpeicher.neu[id] = zuB64(k);
+    return k;
+  };
+  schluesselSpeicher.neu = {};
   let key = null;
   for (const z of paket.zugaenge) {
-    try { key = gcmEntschluesseln(pbkdf2(enc.encode(pw), b64(z.salz), paket.runden), b64(z.iv), b64(z.schluessel)); break; } catch (e) { /* nächster Zugang */ }
+    try { key = gcmEntschluesseln(ableiten(z), b64(z.iv), b64(z.schluessel)); break; } catch (e) { /* nächster Zugang */ }
   }
   if (!key) throw new Error("Passwort falsch");
   return JSON.parse(new TextDecoder().decode(gcmEntschluesseln(key, b64(paket.iv), b64(paket.daten))));
@@ -241,7 +259,7 @@ const MERK = "merk-pw:dashboard";
 const merk = {
   lesen() { try { return localStorage.getItem(MERK); } catch { return null; } },
   setzen(pw) { try { localStorage.setItem(MERK, pw); } catch {} },
-  loeschen() { try { localStorage.removeItem(MERK); } catch {} },
+  loeschen() { try { localStorage.removeItem(MERK); } catch {} schluesselSpeicher.loeschen(); },
 };
 
 // Chrome/Edge: Speichern im Passwort-Manager anbieten (Safari macht das selbst über das Formular)
@@ -266,7 +284,7 @@ document.getElementById("login").addEventListener("submit", async e => {
   const pw = document.getElementById("pw").value;
   if (await oeffnen(pw) === true) {
     document.getElementById("pw").value = "";
-    if (document.getElementById("merken").checked) merk.setzen(pw);
+    if (document.getElementById("merken").checked) { merk.setzen(pw); schluesselSpeicher.sichern(); }
     speichernAnbieten("Dashboard", pw);
   }
 });
@@ -274,6 +292,7 @@ document.getElementById("abmelden").addEventListener("click", () => { merk.loesc
 {
   const gemerkt = merk.lesen();
   if (gemerkt) oeffnen(gemerkt).then(ok => {
+    if (ok === true) schluesselSpeicher.sichern();
     if (ok === "falsch") { merk.loeschen(); document.getElementById("fehler").textContent = "Das gemerkte Passwort passt nicht mehr – bitte neu eingeben."; }
   });
 }

@@ -212,8 +212,12 @@ const b64 = (buf) => Buffer.from(buf).toString('base64');
 const roh = crypto.getRandomValues(new Uint8Array(32));
 const datenKey = await crypto.subtle.importKey('raw', roh, { name: 'AES-GCM' }, false, ['encrypt']);
 const zugaenge = [];
-for (const pw of passwoerter) {
-  const salz = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+// Festes Salz je Passwort-Platz (nicht geheim, zufällig gewählt): So bleibt der aus dem Passwort abgeleitete Schlüssel über
+// Veröffentlichungen hinweg gleich, und die Heimnetz-Vollansicht (8099, langsamer Ersatz in JavaScript) kann ihn sich merken.
+// Datenschlüssel und IVs sind weiterhin jedes Mal neu.
+const SALZ_BASIS = Buffer.from('q1tjSP+TGUS31TXlFfZkjw==', 'base64');
+for (const [nr, pw] of passwoerter.entries()) {
+  const salz = new Uint8Array(await crypto.subtle.digest('SHA-256', Buffer.concat([SALZ_BASIS, Buffer.from([nr])]))).slice(0, 16), iv = crypto.getRandomValues(new Uint8Array(12));
   const basis = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
   const kek = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salz, iterations: RUNDEN, hash: 'SHA-256' }, basis, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
   zugaenge.push({ salz: b64(salz), iv: b64(iv), schluessel: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, kek, roh)) });
