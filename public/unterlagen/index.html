@@ -75,6 +75,9 @@ select option{background:#14172a}
 .vorgemerkt{background:rgb(139 157 255 / .18);color:#c3ccff;border-radius:6px;padding:1px 8px;font-weight:600}
 .dok.markiert{opacity:.6}
 .meldung{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b1f36;border:1px solid var(--linie);border-radius:12px;padding:10px 16px;font-size:.9rem;z-index:5}
+.merken{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--leise);font-size:.9rem;cursor:pointer}
+.merken[hidden],.sperren[hidden]{display:none}
+.sperren{margin-top:8px;background:transparent;border:1px solid var(--linie);border-radius:999px;color:var(--leise);padding:4px 12px;cursor:pointer;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -82,7 +85,9 @@ select option{background:#14172a}
   <h1>Unterlagen</h1>
   <p class="stand">Geschützter Bereich</p>
   <form id="login">
-    <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" autofocus>
+    <input type="text" name="username" value="Unterlagen" autocomplete="username" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none">
+    <input type="password" id="pw" name="password" placeholder="Passwort" autocomplete="current-password" autofocus>
+    <label class="merken" id="merkenZeile" hidden><input type="checkbox" id="merkenHier"> Auf diesem Gerät merken</label>
     <button type="submit" id="los">Öffnen</button>
     <p class="fehler" id="fehler"></p>
   </form>
@@ -92,6 +97,7 @@ select option{background:#14172a}
   <header class="huelle">
     <h1>Unterlagen</h1>
     <div class="stand" id="stand"></div>
+    <button class="sperren" id="sperrenHier" type="button" hidden>Sperren</button>
   </header>
   <main class="huelle">
     <div class="leiste">
@@ -203,18 +209,42 @@ document.addEventListener("change", async e => {
   try { await auftragAnlegen(id, "verschieben", s.value); } catch (err) { meldung("Fehler: " + err.message); s.value = ""; }
 });
 
+// Passwort merken (nur mit Häkchen): im Speicher dieses Browsers. In der Heimnetz-Vollansicht (8099) macht das
+// stattdessen /unterlagen-voll/zusatz.js, darum dort hier ausgeschaltet.
+const VOLL = window.self !== window.top && !window.isSecureContext;
+const MERK = "merk-pw:unterlagen-www";
+const merk = {
+  lesen() { try { return localStorage.getItem(MERK); } catch (e) { return null; } },
+  setzen(pw) { try { localStorage.setItem(MERK, pw); } catch (e) {} },
+  loeschen() { try { localStorage.removeItem(MERK); } catch (e) {} },
+};
+// Chrome/Edge: Speichern im Passwort-Manager anbieten (Safari macht das selbst über das Formular)
+function speichernAnbieten(name, pw) {
+  try { if (window.PasswordCredential) navigator.credentials.store(new PasswordCredential({id: name, password: pw})).catch(() => {}); } catch (e) {}
+}
+let automatisch = false;
 document.getElementById("login").addEventListener("submit", async e => {
   e.preventDefault();
+  const pw = document.getElementById("pw").value, auto = automatisch;
+  automatisch = false;
   const f = document.getElementById("fehler"), btn = document.getElementById("los");
   f.textContent = ""; btn.disabled = true; btn.textContent = "Entschlüssele …";
   try {
     const paket = EINGEBETTET || await (await fetch("daten.enc.json", {cache:"no-store"})).json();
     KEY = null;
-    DATEN = await entschluesseln(paket, document.getElementById("pw").value);
+    DATEN = await entschluesseln(paket, pw);
     document.getElementById("pw").value = "";
+    if (!VOLL && !auto) {
+      if (document.getElementById("merkenHier").checked) merk.setzen(pw);
+      speichernAnbieten("Unterlagen", pw);
+    }
     start();
   } catch (err) {
     f.textContent = "Passwort falsch oder Daten nicht ladbar.";
+    if (auto) {
+      document.getElementById("pw").value = "";
+      if (err.message === "Passwort falsch") { merk.loeschen(); f.textContent = "Das gemerkte Passwort passt nicht mehr – bitte neu eingeben."; }
+    }
   } finally { btn.disabled = false; btn.textContent = "Öffnen"; }
 });
 
@@ -316,6 +346,13 @@ function zeigen() {
         ${(x.hinweise||[]).map(h => `<span class="hin">${esc(h)}</span>`).join("")}
         <span title="Ursprünglicher Dateiname">${esc(x.alt)}</span>${aktionen(x)}</div>
     </article>`).join("") : `<div class="leer">Keine Dokumente gefunden.</div>`;
+}
+if (!VOLL) {
+  document.getElementById("merkenZeile").hidden = false;
+  document.getElementById("sperrenHier").hidden = false;
+  document.getElementById("sperrenHier").addEventListener("click", () => { merk.loeschen(); location.reload(); });
+  const gemerkt = merk.lesen();
+  if (gemerkt) { automatisch = true; document.getElementById("pw").value = gemerkt; document.getElementById("login").requestSubmit(); }
 }
 </script>
 </body>
