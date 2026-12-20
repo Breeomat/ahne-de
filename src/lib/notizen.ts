@@ -6,6 +6,18 @@ import type { Text } from './sprache';
 // Nichts erfinden: nur aufschreiben, was wirklich umgesetzt wurde.
 export const notizen: { datum: string; titel: Text; text: Text; entstehung?: Text }[] = [
   {
+    datum: '2026-12-20',
+    titel: { de: 'Die KI-Dokumentenablage', en: 'The AI document filing system' },
+    text: {
+      de: 'Briefe, Rechnungen und Belege scanne ich nur noch ein, den Rest erledigt eine KI. Alle 15 Minuten schaut ein kleines Programm auf dem PC nach neuen Scans. Claude liest jedes Dokument und erkennt Absender, Datum, Betrag und Thema. Dann bekommt die Datei einen sprechenden Namen und landet im passenden Ordner, zum Beispiel unter Haus & Energie oder Auto. Doppelte Scans werden erkannt und nicht noch einmal abgelegt. Inzwischen sind es über 900 Dokumente. Unter <a href="/unterlagen/">Unterlagen</a> gibt es dazu eine Liste mit Volltextsuche und Filtern. Sie ist verschlüsselt und wird erst im Browser mit dem Passwort geöffnet. Die Dokumente selbst liegen nicht auf der Webseite, ein Klick öffnet sie im eigenen Cloud-Speicher.',
+      en: 'I now just scan letters, bills and receipts, and an AI does the rest. Every 15 minutes a small program on the PC looks for new scans. Claude reads each document and picks out the sender, date, amount and topic. The file then gets a meaningful name and goes into the right folder, for example House & energy or Car. Duplicate scans are recognised and not filed twice. There are now more than 900 documents. Under <a href="/unterlagen/">Documents</a> there is a list with full-text search and filters. It is encrypted and only opened in the browser with the password. The documents themselves are not on the website; a click opens them in my own cloud storage.',
+    },
+    entstehung: {
+      de: 'Begonnen hat es am 20. November in einem Chat mit Claude am PC, einen Tag später stand die erste verschlüsselte Liste online. Später kamen Knöpfe zum Löschen und Verschieben dazu: Die Seite legt dafür einen verschlüsselten Auftrag ab, den der PC beim nächsten Lauf ausführt. Gelöscht wird nur in den Papierkorb. Inzwischen gibt es mehrere Passwörter, und seit dem 12. Dezember steckt die Liste auch in „Alles in einem“. Pro Dokument kostet das Einordnen etwa zwei Cent. Damit ein anderer Rechner die Ablage übernehmen kann, gibt es jetzt eine Anleitung. Wichtig dabei: Es darf immer nur ein Rechner gleichzeitig ablegen.',
+      en: 'It started on 20 November in a chat with Claude on the PC, and a day later the first encrypted list was online. Later came buttons for deleting and moving: the page stores an encrypted request, which the PC carries out on its next run. Deleting only ever goes to the recycle bin. There are now several passwords, and since 12 December the list has also been part of “All in one”. Filing costs about two cents per document. So that another computer can take over, there is now a handover guide. The key rule: only one computer may do the filing at any one time.',
+    },
+  },
+  {
     datum: '2026-12-18',
     titel: { de: 'Hausduell: leichter und mit neuen Fallen', en: 'House Duel: easier and with new traps' },
     text: {
