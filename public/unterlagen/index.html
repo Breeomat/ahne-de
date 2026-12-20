@@ -96,6 +96,9 @@ select option{background:#14172a}
 .pgrund{color:#ff9a9a}
 .pwarn{color:#ff9a9a}
 @media (max-width:600px){.pein{grid-template-columns:1fr}.pein .pdetail{grid-column:1}}
+.blaettern{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:-30px 0 48px}
+.blaettern .chip{font-variant-numeric:tabular-nums}
+.blaettern .chip[disabled]{opacity:.35;cursor:default}
 .sperren{margin-top:8px;background:transparent;border:1px solid var(--linie);border-radius:999px;color:var(--leise);padding:4px 12px;cursor:pointer;font-size:.85rem}
 </style>
 </head>
@@ -130,6 +133,7 @@ select option{background:#14172a}
     <div class="unterchips" id="unterchips" hidden></div>
     <div class="zahl" id="zahl"></div>
     <div class="liste" id="liste"></div>
+    <nav class="blaettern" id="blaettern" aria-label="Seiten"></nav>
   </main>
 </div>
 
@@ -373,6 +377,13 @@ function aktionen(x) {
     <button class="knopf rot" data-aktion="loeschen">Löschen</button></span>`;
 }
 
+const PRO_SEITE = 50;
+let blatt = 0, filterAlt = "";
+document.getElementById("blaettern").addEventListener("click", e => {
+  const b = e.target.closest("[data-blatt]"); if (!b || b.disabled) return;
+  blatt = +b.dataset.blatt; zeigen();
+  document.getElementById("zahl").scrollIntoView({behavior: "smooth", block: "start"});
+});
 function zeigen() {
   const q = document.getElementById("suche").value.toLowerCase().split(/\s+/).filter(Boolean);
   const jahr = document.getElementById("jahr").value;
@@ -385,7 +396,18 @@ function zeigen() {
   try { localStorage.setItem("unterlagen-sort", sort); } catch (e) {}
   if (sort === "alt") d = [...d].reverse();
   if (sort === "ein") d = [...d].sort((a, b) => (b.ein || "").localeCompare(a.ein || "") || b.datum.localeCompare(a.datum));
-  document.getElementById("zahl").textContent = `${d.length} Treffer`;
+  // Bei neuer Suche/neuem Filter wieder vorne anfangen; nach Aktualisieren (z. B. Aufträge) auf der Seite bleiben
+  const filter = JSON.stringify([q, jahr, person, aktKat, aktUnter, sort]);
+  if (filter !== filterAlt) { blatt = 0; filterAlt = filter; }
+  const seiten = Math.max(1, Math.ceil(d.length / PRO_SEITE));
+  blatt = Math.min(blatt, seiten - 1);
+  const von = blatt * PRO_SEITE, bis = Math.min(von + PRO_SEITE, d.length);
+  document.getElementById("zahl").textContent = d.length > PRO_SEITE ? `${d.length} Treffer · ${von + 1}–${bis}` : `${d.length} Treffer`;
+  document.getElementById("blaettern").innerHTML = seiten < 2 ? "" :
+    `<button class="chip" data-blatt="${blatt - 1}" ${blatt ? "" : "disabled"}>‹ Zurück</button>` +
+    Array.from({length: seiten}, (_, i) => `<button class="chip" data-blatt="${i}" aria-pressed="${i === blatt}">${i * PRO_SEITE + 1}–${Math.min((i + 1) * PRO_SEITE, d.length)}</button>`).join("") +
+    `<button class="chip" data-blatt="${blatt + 1}" ${blatt < seiten - 1 ? "" : "disabled"}>Weiter ›</button>`;
+  d = d.slice(von, bis);
   const datum = s => s ? s.split("-").reverse().join(".") : "";
   const eingang = s => s ? new Date(s).toLocaleString("de-DE", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"}) : "";
   const frisch = s => s && (Date.now() - new Date(s)) < 7 * 864e5;
