@@ -103,7 +103,7 @@ const dashboards: { symbol: string; name: string; hinweis: string; href: string;
           <ul>
             {dashboards.map((d) => (
               <li>
-                <a class="dashkarte" href={d.href} rel={d.rel} title={d.titel}>
+                <a class="dashkarte" href={d.href} target="_blank" rel={[d.rel, 'noopener'].filter(Boolean).join(' ')} title={d.titel}>
                   <span class="dashkarte__symbol" aria-hidden="true">{d.symbol}</span>
                   <span class="dashkarte__text"><strong>{d.name}</strong><small>{d.hinweis}</small></span>
                   <span class={`dashkarte__marke dashkarte__marke--${d.art}`}>{d.marke}</span>
