@@ -306,6 +306,24 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Verdichter zu der Uhrzeit lief, Leuchtfarbe nach Betriebsart – Wiedergabe, keine Live-Anzeige. Ohne Dashboard-Skript
   nur die Tagesauswertung des Vortags (`waermepumpen_auswertung.py`) als index.html. `noindex`, nicht in der
   Sitemap, keine IP-Adressen. Meta-Beschreibung für Link-Vorschauen: `BESCHREIBUNG` im Skript (Kopie auf dem PC muss aktuell sein). Die Dateien nicht von Hand bearbeiten, sie werden jede Nacht überschrieben.
+- Unterlagen (/unterlagen/, Dokumentenablage, Karte „📁 Unterlagen“ im Seitenfuß mit `rel="nofollow"`, `noindex, nofollow`):
+  eigenständiges HTML `public/unterlagen/index.html` mit Passwortfeld; Daten in `public/unterlagen/daten.enc.json`, erst im
+  Browser entschlüsselt (`crypto.subtle`, Passwort geht an keinen Server). Format v2: zufälliger Datenschlüssel (AES-GCM 256)
+  für die Daten, je Passwort in `zugaenge` verpackt (PBKDF2-SHA256, 600 000 Runden, eigenes Salz) – mehrere Passwörter möglich;
+  Format v1 (ein Salz, Schlüssel direkt aus dem Passwort) wird noch gelesen. Inhalt nach dem Entschlüsseln: `dokumente`
+  (Titel, Absender, Datum, Betrag, Person, Kategorie/Unterkategorie, Tags, Volltext, Link zur Datei), `kategorien`,
+  `unterkategorien`, `stand`, `auftrag`. Ansicht mit Volltextsuche, Filter Person/Jahr, Sortierung, Kategorie-Chips.
+  `daten.enc.json` entsteht NICHT im Build: sie kommt als eigener Commit per GitHub-API („Unterlagen: daten.enc.json
+  aktualisiert“) vom PC des Seiteninhabers. Die Skripte liegen NICHT in diesem Repository, sondern auf Google Drive unter
+  `G:\Meine Ablage\AI Ordner\_System\ablage\`: `ablage.py` (Ablage), `webseite.py` (verschlüsselt und lädt `daten.enc.json` bzw.
+  `index.html` hoch), `seite.html` (Vorlage der Seite), `register.js`, `auftraege.py` (führt Löschen/Verschieben aus),
+  `absender.py`, `unterkategorien.py`; `automatisch.py` läuft per `pythonw.exe` aus `C:\Users\marc\.ki-ablage\venv`.
+  Entstanden in der Claude-Sitzung „AI-gesteuerte Dokumentenablage“ (20.11.2026, auf dem PC). Änderungen an der Seite dort in
+  `seite.html` machen, sonst überschreibt der nächste Upload sie. Nicht von Hand bearbeiten.
+  Löschen/Verschieben: Die Seite legt verschlüsselte Aufträge (`auftraege/<zeit>-<id>.json`, mit dem Datenschlüssel) per
+  GitHub-API in einem privaten Repository ab (Repository und Token nur in `DATEN.auftrag`, also im verschlüsselten Teil); der PC
+  führt sie zur vollen/halben Stunde aus (Meldung auf der Seite sagt „innerhalb von 15 Minuten“). Bis dahin „vorgemerkt“,
+  zurücknehmbar. `public/robots.txt` sperrt nur `daten.enc.json`. In der Datenschutzerklärung erwähnt.
 - Dashboard (/dashboard/, Link im Seitenfuß neben „Unterlagen“ mit `rel="nofollow"`, `noindex`): passwortgeschützt mit demselben Passwort wie /unterlagen/.
   `public/dashboard/index.html` (Stil wie die Unterlagen, Kacheln in `KACHELN` – neue Inhalte dort ergänzen) entschlüsselt
   `daten.enc.json` erst im Browser (Format v2 wie die Unterlagen: zufälliger Datenschlüssel, je Passwort mit PBKDF2
