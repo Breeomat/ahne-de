@@ -74,7 +74,7 @@ a:hover { text-decoration-thickness: 2px; }
 .fuss__privat { font-size: 0.8rem; opacity: 0.75; }
 /* Dashboards im Seitenfuß als Karten */
 .fuss__dash { flex-basis: 100%; order: -1; margin-bottom: 0.75rem; }
-.fuss__dashtitel { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--akzent); }
+.fuss__dashtitel { margin: 0 0 0.6rem; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; color: var(--akzent); }
 .fuss__dash ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.6rem; }
 .fuss .dashkarte {
   display: flex; align-items: center; gap: 0.7rem; height: 100%; padding: 0.65rem 0.8rem; border-radius: 14px; text-decoration: none;

@@ -98,8 +98,8 @@ const dashboards: { symbol: string; name: string; hinweis: string; href: string;
           <a href={url(seiten.impressum[rs])}>{t.impressum}</a>
           <a href={url(seiten.datenschutz[rs])}>{t.datenschutz}</a>
         </nav>
-        <section class="fuss__dash" aria-label="Dashboards">
-          <h2 class="fuss__dashtitel">Dashboards</h2>
+        <section class="fuss__dash" aria-labelledby="mehr-titel">
+          <h2 class="fuss__dashtitel" id="mehr-titel">{DE ? 'Mehr auf ahne.de' : sprache === 'it' ? 'Altro su ahne.de' : 'More on ahne.de'}</h2>
           <ul>
             {dashboards.map((d) => (
               <li>
