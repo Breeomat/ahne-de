@@ -77,6 +77,25 @@ select option{background:#14172a}
 .meldung{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b1f36;border:1px solid var(--linie);border-radius:12px;padding:10px 16px;font-size:.9rem;z-index:5}
 .merken{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--leise);font-size:.9rem;cursor:pointer}
 .merken[hidden],.sperren[hidden]{display:none}
+.protokoll{border-radius:16px;margin:0 0 14px;padding:0 16px}
+.protokoll summary{cursor:pointer;padding:11px 0;font-weight:600;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.protokoll summary::-webkit-details-marker{display:none}
+.protokoll summary:before{content:"▸";color:var(--gold);transition:transform .2s}
+.protokoll[open] summary:before{transform:rotate(90deg)}
+.protokoll .pz{color:var(--leise);font-weight:400;font-size:.88rem}
+.pliste{display:flex;flex-direction:column;padding-bottom:12px}
+.pein{display:grid;grid-template-columns:96px 1fr;gap:3px 12px;padding:8px 0;border-top:1px solid var(--linie);font-size:.9rem}
+.pein .pzeit{color:var(--leise);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pein .pdetail{grid-column:2;color:var(--leise);font-size:.8rem;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.pein a{color:var(--text)}
+.part{border-radius:6px;padding:0 8px;font-size:.78rem;font-weight:600;margin-right:6px;white-space:nowrap}
+.part.eingeordnet{background:rgb(124 245 214 / .16);color:#8ff5d8}
+.part.duplikat{background:rgb(139 157 255 / .18);color:#c3ccff}
+.part.geloescht{background:rgb(255 255 255 / .1);color:var(--leise)}
+.part.fehler,.part.format{background:rgb(255 120 120 / .16);color:#ff9a9a}
+.pgrund{color:#ff9a9a}
+.pwarn{color:#ff9a9a}
+@media (max-width:600px){.pein{grid-template-columns:1fr}.pein .pdetail{grid-column:1}}
 .sperren{margin-top:8px;background:transparent;border:1px solid var(--linie);border-radius:999px;color:var(--leise);padding:4px 12px;cursor:pointer;font-size:.85rem}
 </style>
 </head>
@@ -100,6 +119,7 @@ select option{background:#14172a}
     <button class="sperren" id="sperrenHier" type="button" hidden>Sperren</button>
   </header>
   <main class="huelle">
+    <details class="protokoll glas" id="protokoll"><summary>Protokoll <span class="pz" id="pzahl"></span></summary><div class="pliste" id="pliste"></div></details>
     <div class="leiste">
       <input type="search" id="suche" placeholder="Suchen: Absender, Titel, Text, Betrag …">
       <select id="person"><option value="">Alle Personen</option></select>
@@ -280,7 +300,44 @@ function start() {
   try { const s = localStorage.getItem("unterlagen-sort"); if (s) document.getElementById("sort").value = s; } catch (e) {}
   ["suche","jahr","sort"].forEach(id => document.getElementById(id).addEventListener("input", zeigen));
   zeigen();
+  protokollZeigen();
   offeneLaden();
+}
+
+// Protokoll der letzten Vorgaenge der Ablage (neueste zuerst, hoechstens 25; kommt aus register.json)
+function protokollZeigen() {
+  const P = DATEN.protokoll || [];
+  const ART = {eingeordnet: "Eingeordnet", duplikat: "Doppelt", geloescht: "Früher gelöscht", fehler: "Fehler", format: "Nicht unterstützt"};
+  const zeit = s => new Date(s).toLocaleString("de-DE", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+  const dok = id => id && DATEN.dokumente.find(x => x.id === id);
+  const verweis = (id, text) => { const d = dok(id); return d ? `<a href="${esc(d.link)}" target="_blank" rel="noopener noreferrer">${esc(text || d.titel)}</a>` : esc(text || ""); };
+  const datei = s => esc(String(s || "").split("/").pop());
+  const ordner = s => { const t = String(s || "").split("/"); return t.length > 1 ? t.slice(0, -1).join("/") : ""; };
+  const probleme = P.filter(p => p.art === "fehler" || p.art === "format").length;
+  document.getElementById("pzahl").innerHTML = P.length
+    ? `· letzte ${P.length} Vorgänge · zuletzt ${esc(zeit(P[0].zeit))}` + (probleme ? ` · <span class="pwarn">${probleme} Problem${probleme > 1 ? "e" : ""}</span>` : "")
+    : "· noch leer";
+  document.getElementById("pliste").innerHTML = P.length ? P.map(p => {
+    let haupt = "", d = [];
+    if (p.art === "eingeordnet") {
+      haupt = verweis(p.id, p.titel || datei(p.datei));
+      d.push(`<span class="kat">${esc(p.kategorie)}${p.unterkategorie ? ` <span class="unter">› ${esc(p.unterkategorie)}</span>` : ""}</span>`);
+      (p.hinweise || []).forEach(h => d.push(`<span class="hin">${esc(h)}</span>`));
+      if (p.aehnlich) d.push(`ähnlich wie ${verweis(p.aehnlich, p.aehnlich_titel)}`);
+    } else if (p.art === "duplikat") {
+      haupt = `${datei(p.quelle)} <span class="meta">gleich wie</span> ${verweis(p.von, p.von_titel || datei(p.von_datei))}`;
+    } else {
+      haupt = datei(p.quelle);
+      if (p.grund) d.push(`<span class="pgrund">${esc(p.grund)}</span>`);
+    }
+    if (p.aktion) d.push(esc(p.aktion));
+    if (ordner(p.quelle)) d.push(`aus ${esc(ordner(p.quelle))}`);
+    if (p.art === "eingeordnet" && p.quelle) d.push(`<span title="Ursprünglicher Dateiname">${datei(p.quelle)}</span>`);
+    if (p.sekunden != null && p.art !== "duplikat") d.push(`${p.sekunden} s`);
+    if (p.kosten) d.push(`${(p.kosten * 100).toLocaleString("de-DE", {maximumFractionDigits: 1})} ct`);
+    return `<div class="pein"><div class="pzeit">${esc(zeit(p.zeit))}</div><div><span class="part ${esc(p.art)}">${ART[p.art] || esc(p.art)}</span>${haupt}</div>
+      <div class="pdetail">${d.join(" · ")}</div></div>`;
+  }).join("") : `<div class="meta" style="padding:6px 0">Noch keine Einträge. Das Protokoll beginnt mit den nächsten Dokumenten.</div>`;
 }
 
 function unterchipsZeigen() {
