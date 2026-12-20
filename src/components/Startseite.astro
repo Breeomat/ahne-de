@@ -9,6 +9,7 @@ import { rezepte } from '../lib/rezepte';
 import logbuch from '../data/logbuch.json';
 import { person, url } from '../lib/site';
 import { seiten, ui, type Sprache } from '../lib/sprache';
+import { marke, notizen } from '../lib/notizen';
 import { einleitung, testfeld, ehrenamt, gernMache } from '../lib/ueber-mich';
 
 interface Props {
@@ -22,6 +23,14 @@ const eintrag = logbuch as { datum: string | null; de?: string; en?: string };
 const logbuchDatum = eintrag.datum
   ? new Date(`${eintrag.datum}T12:00:00`).toLocaleDateString(sprache === 'de' ? 'de-DE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
   : '';
+// Die drei neuesten Notizen als Anreißer: Titel, Datum und der erste Satz ohne HTML
+const neueNotizen = notizen.slice(0, 3).map((n) => ({
+  titel: n.titel[sprache],
+  link: `${url(seiten.notizen[sprache])}#${marke(n)}`,
+  iso: n.datum,
+  datum: new Date(`${n.datum}T12:00:00`).toLocaleDateString(sprache === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+  anfang: n.text[sprache].replace(/<[^>]+>/g, '').split(/(?<=[.?!])\s/)[0],
+}));
 ---
 <Basis sprache={sprache} seite="start">
   <Drohnenflug sprache={sprache} />
@@ -55,6 +64,18 @@ const logbuchDatum = eintrag.datum
       </p>
     </section>
   )}
+
+  <section class="block startnotizen">
+  <h2>{sprache === 'de' ? 'Neu in den Notizen' : 'New in the notes'}</h2>
+  {neueNotizen.map((n) => (
+    <article>
+      <h3><a href={n.link}>{n.titel}</a></h3>
+      <p class="notiz__datum"><time datetime={n.iso}>{n.datum}</time></p>
+      <p>{n.anfang}</p>
+    </article>
+  ))}
+  <p><a href={url(seiten.notizen[sprache])}>{sprache === 'de' ? 'Alle Notizen lesen' : 'Read all notes'} →</a></p>
+  </section>
 
   <section class="block">
   <h2>{t.ehrenamt}</h2>

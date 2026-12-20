@@ -2,7 +2,7 @@
 import Basis from '../layouts/Basis.astro';
 import { url } from '../lib/site';
 import { seiten, ui, type Sprache } from '../lib/sprache';
-import { notizen } from '../lib/notizen';
+import { marke, notizen } from '../lib/notizen';
 
 interface Props {
   sprache: Sprache;
@@ -19,10 +19,11 @@ const datum = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString(de
   <h1>{t.notizen}</h1>
   <p>{de ? 'Was ich auf ahne.de ausprobiere und was davon auf anderen Seiten landet.' : 'What I try out on ahne.de and what ends up on other websites.'}</p>
   {notizen.map((n) => (
-    <article class="notiz block">
+    <article class="notiz block" id={marke(n)}>
       <h2>{n.titel[sprache]}</h2>
       <p class="notiz__datum"><time datetime={n.datum}>{datum(n.datum)}</time></p>
       <p set:html={n.text[sprache]} />
+      {n.entstehung && <p><strong>{de ? 'So ist es entstanden:' : 'How it came about:'}</strong> <Fragment set:html={n.entstehung[sprache]} /></p>}
     </article>
   ))}
 </Basis>

@@ -345,7 +345,9 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
   Arbeitgeber (Wunsch des Seiteninhabers) – das steht nur auf der versteckten Visitenkarte.
 - Notizen (`/notizen/`, `/en/notes/`, öffentlich, in der Sitemap): kurze Einträge zum „Testfeld“ (was hier ausprobiert wurde
   und was auf stockhausen-online.de übernommen wurde) in `src/lib/notizen.ts` (neueste zuerst, DE und EN), Seite
-  `src/components/Notizen.astro`. Nichts erfinden, nur Umgesetztes.
+  `src/components/Notizen.astro`. Nichts erfinden, nur Umgesetztes. `entstehung` (optional) = zweiter Absatz „So ist es
+  entstanden“. Die drei neuesten stehen mit Datum und erstem Satz auf der Startseite („Neu in den Notizen“, `neueNotizen` in
+  `Startseite.astro`), Link über `marke()`. Öffentlich, darum keine Heimnetz-Adressen, Kamera-Standorte oder Anwesenheit.
 - Seitenfuß (`Basis.astro`): oben Abschnitt „Dashboards“ mit Karten (Liste `dashboards`: Symbol, Name, Hinweis, Marke
   öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Haus-Männchen, Notizen, Wärmepumpe,
   Dashboard, Alles in einem, Unterlagen (diese drei `rel="nofollow"`), Wärmepumpen live (:8080), Temperatur (Shelly, :8090),
