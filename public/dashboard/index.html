@@ -86,8 +86,9 @@ select option{background:#14172a}
   <h1>Dashboard</h1>
   <p class="stand">Geschützter Bereich – gleiches Passwort wie bei den Unterlagen</p>
   <form id="login">
-    <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" autofocus>
-    <label class="merken" id="merkenZeile" hidden><input type="checkbox" id="merken"> Auf diesem Gerät merken</label>
+    <input type="text" name="username" value="Dashboard" autocomplete="username" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none">
+    <input type="password" id="pw" name="password" placeholder="Passwort" autocomplete="current-password" autofocus>
+    <label class="merken" id="merkenZeile"><input type="checkbox" id="merken"> Auf diesem Gerät merken</label>
     <button type="submit" id="los">Öffnen</button>
     <p class="fehler" id="fehler"></p>
   </form>
@@ -235,9 +236,7 @@ function zeigen(D) {
   document.getElementById("raster").innerHTML = KACHELN.map(k => k(D)).join("");
 }
 
-// Passwort merken: nur eingebettet in der Heimnetz-Vollansicht (http://…:8099, kein sicherer Kontext), nicht auf www.ahne.de.
-// Der Browser hält diesen Speicher getrennt von www.ahne.de (nur gültig, solange das Dashboard in der Vollansicht steckt).
-const VOLL = window.self !== window.top && !window.isSecureContext;
+// Passwort merken (nur mit Häkchen): im Speicher dieses Browsers, auf www.ahne.de und in der Heimnetz-Vollansicht (8099) getrennt.
 const MERK = "merk-pw:dashboard";
 const merk = {
   lesen() { try { return localStorage.getItem(MERK); } catch { return null; } },
@@ -245,6 +244,10 @@ const merk = {
   loeschen() { try { localStorage.removeItem(MERK); } catch {} },
 };
 
+// Chrome/Edge: Speichern im Passwort-Manager anbieten (Safari macht das selbst über das Formular)
+function speichernAnbieten(name, pw) {
+  try { if (window.PasswordCredential) navigator.credentials.store(new PasswordCredential({id: name, password: pw})).catch(() => {}); } catch (e) {}
+}
 async function oeffnen(pw) {
   const f = document.getElementById("fehler"), btn = document.getElementById("los");
   f.textContent = ""; btn.disabled = true; btn.textContent = "Entschlüssele …";
@@ -263,12 +266,12 @@ document.getElementById("login").addEventListener("submit", async e => {
   const pw = document.getElementById("pw").value;
   if (await oeffnen(pw) === true) {
     document.getElementById("pw").value = "";
-    if (VOLL && document.getElementById("merken").checked) merk.setzen(pw);
+    if (document.getElementById("merken").checked) merk.setzen(pw);
+    speichernAnbieten("Dashboard", pw);
   }
 });
 document.getElementById("abmelden").addEventListener("click", () => { merk.loeschen(); location.reload(); });
-if (VOLL) {
-  document.getElementById("merkenZeile").hidden = false;
+{
   const gemerkt = merk.lesen();
   if (gemerkt) oeffnen(gemerkt).then(ok => {
     if (ok === "falsch") { merk.loeschen(); document.getElementById("fehler").textContent = "Das gemerkte Passwort passt nicht mehr – bitte neu eingeben."; }
