@@ -1,6 +1,6 @@
 # ahne-de
 
-Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, Hosting über GitHub Pages
+Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 7, statisch, Hosting über GitHub Pages
 (Workflow `.github/workflows/deploy.yml`, baut bei jedem Push auf `main`).
 
 ## Inhalte pflegen
@@ -387,6 +387,8 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 5, statisch, H
 - Links immer über `url()` aus `src/lib/site.ts` (Basis-Pfad).
 - Farben/Schriften: Tokens in `src/styles/global.css`, Schriften lokal (Fontsource), keine externen Dienste.
 - Vor dem Push: `npm run build` muss fehlerfrei laufen.
+- Astro 7 (seit Dezember 2026, vorher 5): `compressHTML: true` in `astro.config.mjs` nicht entfernen, sonst kleben Wörter zusammen.
+  Im CSS `-webkit-backdrop-filter` immer VOR `backdrop-filter` schreiben, sonst fällt die Unschärfe beim Verkleinern weg.
 - Der Workflow baut immer den neuesten Stand von `main` (`ref: main` beim Checkout), damit verspätete Läufe älterer
   Commits keine neuere Veröffentlichung überschreiben.
 - Veröffentlichen bricht ohne Meldung ab („veroeffentlichen“ nach 1–2 s, keine Schritte)? Dann erlaubt die Umgebung

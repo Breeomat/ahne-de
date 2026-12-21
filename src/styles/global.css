@@ -263,7 +263,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: 0.45rem 0.9rem; border-radius: 999px;
   background: rgb(5 10 18 / 0.6); border: 1px solid rgb(159 245 220 / 0.25);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap;
 }
 .rec { display: inline-flex; align-items: center; gap: 0.4rem; color: #ffd1d6; }
 .rec i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d61; box-shadow: 0 0 8px #ff4d61; animation: blinken 1.2s steps(1) infinite; }
