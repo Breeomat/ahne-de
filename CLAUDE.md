@@ -361,13 +361,16 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 7, statisch, H
 - Texte „über mich“ (Einleitung, Ehrenamt, Hobbys) je Sprache: `src/lib/ueber-mich.ts`. Einleitung nach Konzept „Variante C“
   (Dezember 2026): zwei Absätze `einleitung` und `testfeld` (HTML, Links auf stockhausen-online.de und das Haus-Männchen). Nichts über Beruf und
   Arbeitgeber (Wunsch des Seiteninhabers) – das steht nur auf der versteckten Visitenkarte.
+- „Stockhausen in 3D“ (`/stockhausen-3d/`, öffentlich, nur Deutsch, Karte „🚲 Stockhausen in 3D“ im Seitenfuß, seit 24.12.2026): fertiges
+  Spiel in `public/stockhausen-3d/`, NICHT hier bearbeiten. Quelle auf dem PC des Seiteninhabers: Ordner `stockhausen-3d`, übertragen mit
+  `python nach-ahne-de.py` dort. Three.js und Schrift liegen mit im Ordner (keine fremden Server). Hinweis auf OpenStreetMap und HVBG bleibt sichtbar.
 - Notizen (`/notizen/`, `/en/notes/`, öffentlich, in der Sitemap): kurze Einträge zum „Testfeld“ (was hier ausprobiert wurde
   und was auf stockhausen-online.de übernommen wurde) in `src/lib/notizen.ts` (neueste zuerst, DE und EN), Seite
   `src/components/Notizen.astro`. Nichts erfinden, nur Umgesetztes. `entstehung` (optional) = zweiter Absatz „So ist es
   entstanden“. Die drei neuesten stehen mit Datum und erstem Satz auf der Startseite („Neu in den Notizen“, `neueNotizen` in
   `Startseite.astro`), Link über `marke()`. Öffentlich, darum keine Heimnetz-Adressen, Kamera-Standorte oder Anwesenheit.
 - Seitenfuß (`Basis.astro`): oben Abschnitt „Mehr auf ahne.de“ (EN „More on ahne.de“, IT „Altro su ahne.de“) mit Karten (Liste `dashboards`: Symbol, Name, Hinweis, Marke
-  öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Haus-Männchen, Notizen, Wärmepumpe,
+  öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Haus-Männchen, Stockhausen in 3D, Notizen, Wärmepumpe,
   Dashboard, Alles in einem, Unterlagen (diese drei `rel="nofollow"`), Wärmepumpen live (:8080), Temperatur (Shelly, :8090),
   Stromzähler (Poweropti, :8085), Wandanzeige (:8081/wand), FRITZ!Box (:8081) – auf Wunsch „schön dargestellt“; alle Karten öffnen in einem neuen Tab (`target="_blank"`, `rel` mit `noopener`).
   Darunter nur ©, rechts Impressum · Datenschutz. Neue Heimnetz-Links auch in der Datenschutzerklärung nennen. Auf der Startseite
