@@ -372,7 +372,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 7, statisch, H
 - Seitenfuß (`Basis.astro`): oben Abschnitt „Mehr auf ahne.de“ (EN „More on ahne.de“, IT „Altro su ahne.de“) mit Karten (Liste `dashboards`: Symbol, Name, Hinweis, Marke
   öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Haus-Männchen, Stockhausen in 3D, Notizen, Wärmepumpe,
   Dashboard, Alles in einem, Unterlagen (diese drei `rel="nofollow"`), Wärmepumpen live (:8080), Temperatur (Shelly, :8090),
-  Stromzähler (Poweropti, :8085), Wandanzeige (:8081/wand), FRITZ!Box (:8081) – auf Wunsch „schön dargestellt“; alle Karten öffnen in einem neuen Tab (`target="_blank"`, `rel` mit `noopener`).
+  Stromzähler (Poweropti, :8085), Wandanzeige (:8081/wand), Blink (Kameras, :8083), FRITZ!Box (:8081) – auf Wunsch „schön dargestellt“; alle Karten öffnen in einem neuen Tab (`target="_blank"`, `rel` mit `noopener`).
   Darunter nur ©, rechts Impressum · Datenschutz. Neue Heimnetz-Links auch in der Datenschutzerklärung nennen. Auf der Startseite
   extra Platz unten für Brummis Ladestation.
 - Seitentitel: Startseite „Marc Ahne · Stockhausen im Vogelsberg“ (`titelZusatz` in `ui`), sonst „<titel> · Marc Ahne“;
