@@ -145,8 +145,8 @@ export const notizen: { datum: string; titel: Text; text: Text; entstehung?: Tex
     datum: '2026-11-07',
     titel: { de: 'Was machen die Wärmepumpen?', en: 'What are the heat pumps up to?' },
     text: {
-      de: 'Zwei Wärmepumpen heizen das Haus. Ein eigenes Dashboard zeigt, was sie gerade tun: Temperaturen, Warmwasser, Strom und Wärme. Eine <a href="/waermepumpe/">Auswertung vom Vortag</a> ist öffentlich.',
-      en: 'Two heat pumps heat the house. A dashboard of its own shows what they are doing: temperatures, hot water, electricity and heat. A <a href="/waermepumpe/">report on the previous day</a> (in German) is public.',
+      de: 'Zwei Wärmepumpen heizen das Haus. Ein eigenes Dashboard zeigt, was sie gerade tun: Temperaturen, Warmwasser, Strom und Wärme.',
+      en: 'Two heat pumps heat the house. A dashboard of its own shows what they are doing: temperatures, hot water, electricity and heat.',
     },
     entstehung: {
       de: 'Das Programm fragt beide Pumpen direkt im Heimnetz ab und liest nur, es verstellt nichts. Jede Messung wird gespeichert, inzwischen etwa alle zehn Sekunden. Jede Nacht um 1 Uhr lädt der PC den Bericht vom Vortag hoch. Die zwei gezeichneten Außengeräte oben auf der Seite spielen den ganzen Tag im Zeitraffer nach.',
