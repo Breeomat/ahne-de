@@ -292,7 +292,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 7, statisch, H
 - Logo: goldener Stempel „MA“ mit „Stockhausen · Vogelsberg“ im Ring, `src/components/Logo.astro` (Startseite neben dem
   Namen). Browser-Symbol vereinfacht ohne Ringtext: `public/favicon.svg`; `favicon-32.png`, `favicon-192.png` und
   `apple-touch-icon.png` (dunkler Grund) daraus per Playwright erzeugt.
-- Wärmepumpe (/waermepumpe/, Link im Seitenfuß): kommt NICHT aus dem Build, sondern vom PC des Seiteninhabers.
+- Wärmepumpe (/waermepumpe/, auf Wunsch kein Link mehr im Seitenfuß; die Seite bleibt, das Haus-Männchen liest dort die Werte): kommt NICHT aus dem Build, sondern vom PC des Seiteninhabers.
   `scripts/waermepumpe/waermepumpe_hochladen.py` liegt dort neben `waermepumpen_dashboard.py` und
   `waermepumpen_auswertung.py` (Ordner `logs` mit den Logdateien und `waermepumpen_strom_verlauf.csv`) und läuft nachts
   um 1 Uhr per Aufgabenplanung (`waermepumpe_hochladen.bat`). Es schreibt in EINEM Commit per GitHub-API (Token in
@@ -370,7 +370,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 7, statisch, H
   entstanden“. Die drei neuesten stehen mit Datum und erstem Satz auf der Startseite („Neu in den Notizen“, `neueNotizen` in
   `Startseite.astro`), Link über `marke()`. Öffentlich, darum keine Heimnetz-Adressen, Kamera-Standorte oder Anwesenheit.
 - Seitenfuß (`Basis.astro`): oben Abschnitt „Mehr auf ahne.de“ (EN „More on ahne.de“, IT „Altro su ahne.de“) mit Karten (Liste `dashboards`: Symbol, Name, Hinweis, Marke
-  öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Haus-Männchen, Stockhausen in 3D, Notizen, Wärmepumpe,
+  öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Haus-Männchen, Stockhausen in 3D, Notizen,
   Dashboard, Alles in einem, Unterlagen (diese drei `rel="nofollow"`), Wärmepumpen live (:8080), Temperatur (Shelly, :8090),
   Stromzähler (Poweropti, :8085), Wandanzeige (:8081/wand), Blink (Kameras, :8083), FRITZ!Box (:8081) – auf Wunsch „schön dargestellt“; alle Karten öffnen in einem neuen Tab (`target="_blank"`, `rel` mit `noopener`).
   Darunter nur ©, rechts Impressum · Datenschutz. Neue Heimnetz-Links auch in der Datenschutzerklärung nennen. Auf der Startseite
