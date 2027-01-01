@@ -348,7 +348,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 7, statisch, H
   Beide stehen auch in der Datenschutzerklärung.
 - „Alles in einem“ (`/alles/`, Link im Seitenfuß klein mit `rel="nofollow"`, `noindex`): alle Dashboards auf einer Seite,
   eigenständiges HTML `public/alles/index.html` (Stil wie das Dashboard, Liste `TEILE`: Dashboard,
-  Wärmepumpen live (Wärmepumpe Vortag auf Wunsch nicht), Temperatur (Shelly, Port 8090 auf dem PC), FRITZ!Box; je Abschnitt eingebettet in einem Rahmen, „Neues Fenster“, Zuklappen – gemerkt im Browser).
+  Wärmepumpen live (Wärmepumpe Vortag auf Wunsch nicht), Temperatur (Shelly, Port 8090 auf dem PC), Fernbedienung (Port 8087), FRITZ!Box; je Abschnitt eingebettet in einem Rahmen, „Neues Fenster“, Zuklappen – gemerkt im Browser).
   Zwei Ansichten: Auf www.ahne.de (HTTPS, „Unterwegs-Ansicht“) dürfen Browser die http-Heimnetz-Dashboards nicht einbetten
   oder prüfen (Mixed Content) – dort nur das Dashboard, die anderen mit Hinweis und Knopf „Vollansicht öffnen“.
   „Vollansicht“ (`VOLL` = http://`PC_IP`:8099/, Heimnetz oder VPN; 8090 belegt das Shelly-Dashboard): `scripts/alles/alles_server.py` (nur Python-
@@ -372,7 +372,7 @@ Persönliche Seite von Marc Ahne unter https://www.ahne.de. Astro 7, statisch, H
 - Seitenfuß (`Basis.astro`): oben Abschnitt „Mehr auf ahne.de“ (EN „More on ahne.de“, IT „Altro su ahne.de“) mit Karten (Liste `dashboards`: Symbol, Name, Hinweis, Marke
   öffentlich/Passwort/nur im Heimnetz; Stile `.fuss__dash`, `.dashkarte` in `global.css`): Haus-Männchen, Stockhausen in 3D, Notizen,
   Dashboard, Alles in einem, Unterlagen (diese drei `rel="nofollow"`), Wärmepumpen live (:8080), Temperatur (Shelly, :8090),
-  Stromzähler (Poweropti, :8085), Wandanzeige (:8081/wand), Blink (Kameras, :8083), FRITZ!Box (:8081) – auf Wunsch „schön dargestellt“; alle Karten öffnen in einem neuen Tab (`target="_blank"`, `rel` mit `noopener`).
+  Stromzähler (Poweropti, :8085), Fernbedienung (Fernseher, :8087), Wandanzeige (:8081/wand), Blink (Kameras, :8083), FRITZ!Box (:8081) – auf Wunsch „schön dargestellt“; alle Karten öffnen in einem neuen Tab (`target="_blank"`, `rel` mit `noopener`).
   Darunter nur ©, rechts Impressum · Datenschutz. Neue Heimnetz-Links auch in der Datenschutzerklärung nennen. Auf der Startseite
   extra Platz unten für Brummis Ladestation.
 - Seitentitel: Startseite „Marc Ahne · Stockhausen im Vogelsberg“ (`titelZusatz` in `ui`), sonst „<titel> · Marc Ahne“;
