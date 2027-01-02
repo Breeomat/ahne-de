@@ -133,6 +133,15 @@ const Quad = {
     const soll = f.rutscht ? 0 : kl((gas - .3) / .5, 0, 1) * Math.max({ fest: .2, weg: .42, wiese: .5, nass: .1 }[boden], boden === 'nass' ? 0 : 1 - V / (fest ? 12 : 15), o.stoss * (fest ? .6 : .85)); o.s += (soll - o.s) * Math.min(1, dt * (soll > o.s ? 9 : 3.5)); o.ph += dt * (6 + 1.8 * Math.sin(o.ph * .37));
     o.w = o.s * Math.min(1, V / 2.5) * ((Math.sin(o.ph) + .35 * Math.sin(o.ph * 2.3 + 1)) * (fest ? .13 : .16) + (lenk || 0) * .1); return o;
   },
+  // Driften in der freien Fahrt (02.01.2027, Marcs Wunsch), nicht im Rennen: dort gilt Rennen.rutsche, sonst wären alte Zeiten nicht mehr vergleichbar.
+  // f.be: Driftwinkel, die Fahrtrichtung ist f.w - f.be. f.kreisel 0 bis 1: Gas und volle Lenkung aus langsamer Fahrt halten, dann dreht es sich im Kreis. voll: Lenkeinschlag -1 bis 1, am Handy schon schräg nach vorn voll
+  drifte(f, gas, lenk, voll, boden, dt, dreh) {
+    const kl = (v, a, b) => Math.max(a, Math.min(b, v)), V = Math.abs(f.v), nass = boden === 'nass', an = gas > .5 && Math.abs(voll) > .75 && f.v > -.2 && !nass && (V < 7 || f.kreisel > .3); let be = f.be || 0;
+    f.kreisel = kl((f.kreisel || 0) + (an ? dt / .8 : -dt / .45), 0, 1); const k = f.kreisel, e = k * k * (3 - 2 * k); if (an) f.kreiselS = Math.sign(voll);
+    dreh += ((f.kreiselS || 0) * { fest: 2.7, weg: 2.6, wiese: 2.5, nass: 0 }[boden] - dreh) * e * (an ? 1 : Math.abs(lenk)); f.v += (4.4 - f.v) * Math.min(1, dt * 3) * e * (an ? 1 : 0);
+    const ziel = f.v < .5 || nass ? 0 : lenk * (1 - e) * (.16 + .34 * gas) * Math.min(1, V / 4) * { fest: 1, weg: 1.25, wiese: 1.4 }[boden] + (an ? e * f.kreiselS * .85 : 0), d = ziel - be, mehr = Math.abs(ziel) > Math.abs(be) && ziel * be >= 0, n = (mehr ? Math.min(3 * dt, .6 * Math.abs(dreh) * dt / Math.max(.01, Math.abs(d))) : Math.min(1, 3.2 * dt)); // das Heck kommt nie schneller, als das Quad einlenkt, sonst führe es erst zur falschen Seite
+    f.be = be + d * Math.min(1, n); f.v -= Math.sign(f.v) * Math.min(V, Math.abs(f.be) * (1 - e) * 2.4 * dt); return dreh;
+  },
   // s: v, lenk, x/z/w, sl aus schlupf(), boden(x, z), y Höhe der Gruppe, helm = Vorlage für den Helm. Räder folgen dem Boden, Aufbau folgt gedämpft
   bewege(t, s, dt) {
     const V = (x, y, z) => new THREE.Vector3(x, y, z), kl = (v, a, b) => Math.max(a, Math.min(b, v)), S = t.S, v = (s.v || 0) / S, wed = s.sl?.w || 0, lenk = kl((s.lenk || 0) - wed * 2.4, -1, 1); t.ganz.rotation.y = wed; t.ganz.position.set(-Math.sin(wed) * .64 * S, 0, (1 - Math.cos(wed)) * .64 * S); // dreht um die Vorderachse, vorn wird gegengelenkt

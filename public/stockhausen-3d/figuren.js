@@ -682,11 +682,16 @@ const Leute = {
   },
   // mix: [[Bewegung, Zeit in s, Gewicht], …] zu einer Haltung mischen
   haltung(m, mix) {
-    const B = m.B, Q = this.hilf ||= [new THREE.Quaternion(), new THREE.Quaternion()]; let sum = 0; m.ort.set(0, 0, 0);
-    for (const [name, zeit, w] of mix) { if (w < .01) continue; const c = m.clip[name], d = c.d, rund = name !== 'winkt', f = rund ? ((zeit / c.s) % c.n + c.n) % c.n : Math.min(zeit / c.s, c.n - 1.001), i = Math.floor(f), k = (i + 1) % c.n, u = f - i, a = i * 91, b = k * 91, t = w / (sum + w); sum += w;
+    const B = m.B, Q = this.hilf ||= [new THREE.Quaternion(), new THREE.Quaternion()]; let sum = 0, wink = 0, wz = 0; m.ort.set(0, 0, 0);
+    for (const [name, zeit, w] of mix) { if (w < .01) continue; if (name === 'winkt') { wink = w; wz = zeit; } const c = m.clip[name === 'winkt' ? 'steht' : name], d = c.d, f = ((zeit / c.s) % c.n + c.n) % c.n, i = Math.floor(f), k = (i + 1) % c.n, u = f - i, a = i * 91, b = k * 91, t = w / (sum + w); sum += w;
       const z = j => (d[a + j] + (d[b + j] - d[a + j]) * u) / 16000 * m.hoch; m.ort.x += (z(0) - m.ort.x) * t; m.ort.y += (z(1) - m.ort.y) * t; m.ort.z += (z(2) - m.ort.z) * t;
       for (let j = 0; j < 22; j++) { const p = a + 3 + j * 4, r = b + 3 + j * 4; Q[0].set(d[p], d[p + 1], d[p + 2], d[p + 3]).normalize(); Q[1].set(d[r], d[r + 1], d[r + 2], d[r + 3]).normalize(); Q[0].slerp(Q[1], u); if (t > .999) m.q[j].copy(Q[0]); else m.q[j].slerp(Q[0], t); } }
-    for (let j = 0; j < 22; j++) B[j].quaternion.copy(m.q[j]); B[0].position.copy(m.ort);
+    for (let j = 0; j < 22; j++) B[j].quaternion.copy(m.q[j]); B[0].position.copy(m.ort); if (wink) this.winke(m, wz, wink / sum);
+  },
+  // Winken: Ellenbogen gebeugt neben dem Körper, Hand neben dem Kopf, Handfläche nach vorn, geht hin und her. Nie den Arm gestreckt nach vorn oder oben halten, die alte Bewegung „winkt“ sah wie ein verbotener Gruß aus (Marcs Wunsch, 02.01.2027)
+  winke(m, t, w) {
+    const J = [15, 16, 17], alt = J.map(j => m.B[j].quaternion.clone()), V = (x, y, z) => new THREE.Vector3(x, y, z); this.raum(m); const k = (m.B[16].position.length() + m.B[17].position.length()) / .48, s = Math.sin(t * 8), A = m.P[15];
+    this.greife(m, -1, V(A.x - (.2 + .06 * s) * k, A.y + .17 * k, A.z + .16 * k), V(1, 0, .1), V(-.1 - .32 * s, 1, .05), V(-.6, -1, -.1)); J.forEach((j, i) => m.B[j].quaternion.copy(alt[i].slerp(m.B[j].quaternion, w)));
   },
   // Gelenk j zusätzlich im Raum der Figur drehen
   drehe(m, j, e) { const P = (this.hq ||= new THREE.Quaternion()).identity(); for (let v = m.eltern[j]; v >= 0; v = m.eltern[v]) P.premultiply(m.B[v].quaternion); const q = new THREE.Quaternion().setFromEuler(e); m.B[j].quaternion.premultiply(P.clone().invert().multiply(q).multiply(P)); },
