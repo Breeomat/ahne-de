@@ -206,7 +206,7 @@ const Figuren = {
       F.schlauch(g, gummi, [[s * .42, .85, 1.35, .022], [s * .7, .72, 1.42, .022], [s * 1.05, .78, 1.45, .022], [s * 1.32, .66, 1.45, .022], [s * 1.42, .5, 1.45, .022]], 10, 5);
     }
     F.stab(g, rot, [-.8, .35, -.1], [.8, .35, -.1], .045); F.stab(g, dkl, [0, .62, 2.55], [0, 0, 2.55], .03); kiste(dkl, .22, .03, .22, 0, .03, 2.55); F.add(g, new THREE.TorusGeometry(.05, .018, 8, 20), dkl, 0, .62, 2.83).rotation.x = Math.PI / 2;
-    Gokart.fasse(g); g.position.set(x, Welt.hoehe(x, z) - .02, z); g.rotation.order = 'YXZ'; const h = (a, b) => Welt.hoehe(x + Math.sin(w) * a + Math.cos(w) * b, z + Math.cos(w) * a - Math.sin(w) * b); g.rotation.set(-Math.atan2(h(1.8, 0) - h(-1.8, 0), 3.6), w, Math.atan2(h(0, 1.6) - h(0, -1.6), 3.2)); szene.add(g); return { x, z, w, g, platz: Array(6).fill(null) };
+    Gokart.fasse(g); g.position.set(x, Welt.hoehe(x, z) - .02, z); g.rotation.order = 'YXZ'; const h = (a, b) => Welt.hoehe(x + Math.sin(w) * a + Math.cos(w) * b, z + Math.cos(w) * a - Math.sin(w) * b); g.rotation.set(-Math.atan2(h(1.8, 0) - h(-1.8, 0), 3.6), w, Math.atan2(h(0, 1.6) - h(0, -1.6), 3.2)); szene.add(g); return this.fassBild = { x, z, w, g, platz: Array(6).fill(null) };
   },
   // Abstand zur Mittellinie des Fasses; Platz nr am Trog, weg = so viele Meter dahinter: [x, z, Blickrichtung]
   fassWeg(F, x, z) { const s = Math.sin(F.w), c = Math.cos(F.w), a = (x - F.x) * s + (z - F.z) * c, b = (x - F.x) * c - (z - F.z) * s; return Math.hypot(b, Math.max(0, Math.abs(a) - 1.7)); },

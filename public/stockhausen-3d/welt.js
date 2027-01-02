@@ -500,6 +500,7 @@ Welt.bauen = async function (D, szene, handy, melde, luftbild) {
   const mw = stoff({ vertexColors: true, side: THREE.DoubleSide }), md = stoff({ vertexColors: true, side: THREE.DoubleSide }), mf = stoff({ map: tag, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
   Welt.mLicht = stoff({ map: tag, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: nachtT, emissiveIntensity: 0, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
   mf.glas = Welt.mLicht.glas = true;
+  Ausstellung.sammle([wand, dach], roh, mw);
   for (const [n, m, s] of [[wand, mw, 1], [dach, md, 1], [fen, mf, 0], [licht, Welt.mLicht, 0], [Br, mw, 1]]) { const q = new THREE.Mesh(n.geo(), m); q.castShadow = !!s; q.receiveShadow = true; szene.add(q); }
 
   for (const c of Welt.zellen.values()) if (c.N) { const q = c.netz = new THREE.Mesh(c.N.geo(), md); q.castShadow = q.receiveShadow = true; q.userData.keinBild = true; szene.add(q); c.N = null; }

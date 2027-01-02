@@ -348,6 +348,26 @@ const Verkehr = {
 // Jede Art steht genau einmal da. Gebaut wird erst beim ersten Öffnen. Marcs Figur (mensch-0) fehlt mit Absicht, sie bleibt in ihrem Garten.
 const Ausstellung = {
   an: false, g: null, kreise: [], M: [530.7, 14.3], W: Math.atan2(-.219, .976), AUTO: 3.1, AUSRICHTUNG: Math.PI / 3,
+  // Von Hand gebaute Stücke aus dem Dorf: [Name, x, z, Richtung, halbe Länge, halbe Breite, Höhe, Platz u, v, Schildhöhe]. Sie stecken fest im großen Netz des Dorfes;
+  // sammle() kopiert beim Bauen die Flächen, die ganz in diesem Kasten liegen. Wer ein Stück im Dorf versetzt, muss es auch hier ändern
+  STUECKE: [
+    ['Pferdeanhänger', 139.9, 24.4, 1.7, 2.9, 1.05, 2.6, 14, -14, 2.9], ['Wohnwagen', 95.4, -197.6, 1.35, 3.3, 1.2, 2.8, 18.2, -14, 3.1], ['Bauwagen', -188.9, -39.6, Math.atan2(4.3, -3.7), 4.2, 2, 3.4, 23, -14, 3.5],
+    ['Gabelstapler', 443.9, -229.4, Math.PI + .3, 2.3, .95, 3, -13.5, -14, 2.7], ['Tankwagen', -81.6, 129.2, -.2, 2.8, 1.1, 2.1, -22.5, -14, 2.3],
+    ['Schlepper mit Frontlader', -11.24, -107.3, 1.75, 3.4, 1.2, 3, -13, -24, 3.2], ['Traktor', -121.6, -296.8, 2.4, 2.5, 1.2, 3, -17.3, -24, 3.1], ['Bagger', -7.2, -135.4, 1.3, 3, 1.15, 3.3, -21.8, -24, 3.4],
+    ['Anhänger', -112.6, -302.6, 2.4, 4.9, 1.4, 2.6, 13.5, -25, 2.7], ['Kipper', -129.2, -291.6, 2.4, 4.9, 1.4, 3, 18, -25, 3.1], ['Mähdrescher', -90, -309.8, -1.014, 5.2, 2.1, 3.8, 23.6, -25, 3.9],
+    ['Klettergerüst', 326.7, -98.3, 0, 5.6, 3.7, 3.9, -18, -39, 4.2, 1], ['Spielturm mit Rutsche und Schaukel', 327, -80.6, 0, 5, 3.4, 4.2, 18, -39, 4.5, 1],
+    ['Wippe', 319.9, -77.2, 2.2, 2.4, .6, 1.6, 15.5, -2, 1.5, 1], ['Karussell', 330.7, -85.3, 0, 1.2, 1.2, 1.3, 19, -2, 1.5], ['Trampolin', 279.4, -32.6, 0, 1.8, 1.8, 1, 22.8, -2, 1.4]],
+  teile: [],
+  sammle(netze, roh, stoff) {
+    this.stoff = stoff; const l = this.STUECKE.map(([n, x, z, w, a, b, h, u, v, s, quer]) => ({ n, x, z, w, a, b, h, u, v, s, quer, y: roh(x, z) })), pf = Genau.parkfiguren || [];
+    [[2, 'Putte'], [5, 'Putte'], [0, 'Putte'], [1, 'Vase'], [4, 'Büste']].forEach(([k, n], i) => { const q = pf.find((q, j) => q && (n === 'Putte' ? j % 3 === k % 3 && ![1, 3, 4].includes(j % 5) : n === 'Vase' ? [1, 3].includes(j % 5) : j % 5 === 4) && !l.some(o => o.x === q[0] && o.z === q[1])); if (q) l.push({ n, x: q[0], z: q[1], y: q[3], w: q[2], a: .42, b: .42, h: 2.2, u: -24.5 + i * 2.2, v: -2, s: 2.1, quer: 1 }); });
+    for (const o of l) { o.m = Genau.maschinen?.find(m => m.x === o.x && m.z === o.z); o.N = new Netz(); o.c = Math.cos(o.w); o.i = Math.sin(o.w); o.r = Math.hypot(o.a, o.b); }
+    const G = 16, gitter = new Map(); for (const o of l) for (let i = Math.floor((o.x - o.r) / G); i <= Math.floor((o.x + o.r) / G); i++) for (let j = Math.floor((o.z - o.r) / G); j <= Math.floor((o.z + o.r) / G); j++) { const k = i * 4096 + j; gitter.has(k) ? gitter.get(k).push(o) : gitter.set(k, [o]); }
+    for (const N of netze) { const { P, Q, C } = N; for (let e = 0; e < N.z; e += 3) { const da = gitter.get(Math.floor(P[e * 3] / G) * 4096 + Math.floor(P[e * 3 + 2] / G)); if (da) for (const o of da) { if (o.m && (o.m.N !== N || e < o.m.von || e >= o.m.bis)) continue;
+      let drin = true; for (let k = e; k < e + 3 && drin; k++) { const dx = P[k * 3] - o.x, dz = P[k * 3 + 2] - o.z, y = P[k * 3 + 1] - o.y; drin = y > -.6 && y < o.h && Math.abs(dx * o.c + dz * o.i) < o.a && Math.abs(dz * o.c - dx * o.i) < o.b; } if (!drin) continue;
+      const M = o.N; if (M.z + 3 > M.raum) M.platz(Math.max(96, M.raum * 2)); for (let k = e; k < e + 3; k++) { const m = M.z++, lege = (x, z) => o.quer ? [x * o.c + z * o.i, z * o.c - x * o.i] : [x * o.i - z * o.c, x * o.c + z * o.i], p = lege(P[k * 3] - o.x, P[k * 3 + 2] - o.z), q = lege(Q[k * 4], Q[k * 4 + 2]); M.P.set([p[0], P[k * 3 + 1] - o.y, p[1]], m * 3); M.Q.set([q[0], Q[k * 4 + 1], q[1]], m * 4); for (let f = 0; f < 4; f++) M.C[m * 4 + f] = C[k * 4 + f]; } } } }
+    this.teile = l.filter(o => o.N.z); for (const o of this.teile) o.N.platz(o.N.z);
+  },
   // u nach rechts (Osten), v nach vorn (Süden) auf dem Platz
   ort(u, v) { const s = Math.sin(this.W), c = Math.cos(this.W); return [this.M[0] + u * c + v * s, this.M[1] - u * s + v * c]; },
   setze(o, u, v, hoch = 0, dreh = 0) { const [x, z] = this.ort(u, v); o.position.set(x, Welt.fahrHoehe(x, z) + hoch, z); o.rotation.y = this.W + dreh; o.visible = true; this.g.add(o); return o; },
@@ -367,6 +387,9 @@ const Ausstellung = {
     for (const [i, [art, n, f]] of [['klein', 'Kleinwagen', '#e0b23a'], ['kompakt', 'Kompaktwagen', '#2a4f8a'], ['kombi', 'Kombi', '#7d848a'], ['limousine', 'Limousine', '#8f1f24'], ['gelaende', 'Geländewagen', '#4a5a4c']].entries()) { const u = (i - 1) * d; wagen(art, u, V1, f, Autos.ART[art].L); this.schild(n, u, V1, 2.3, .5); }
     for (const [art, n, f, u, h, L] of [['kasten', 'Transporter', '#eceded', -7.5, 2.9, 5.3], ['wohn', 'Wohnmobil', '#ffffff', -2.5, 3.6, 6], ['lkw', 'Lastwagen', '#2f5f96', 2.5, 3.9, 6.2], ['lf10', 'Löschfahrzeug LF 10', '#c8171c', 7.8, 3.9, 7.5]]) { wagen(art, u, V2, f, L); this.schild(n, u, V2, h, .6); }
     Autos.zeitart = null;
+    // Von Hand gebaute Stücke aus dem Dorf
+    for (const o of this.teile) { const m = new THREE.Mesh(o.N.geo(), this.stoff), lx = o.quer ? o.a : o.b, lz = o.quer ? o.b : o.a, r = Math.min(lx, lz, 1.1); m.castShadow = m.receiveShadow = true; this.setze(m, o.u, o.v); this.schild(o.n, o.u, o.v, o.s, o.n === 'Putte' || o.n === 'Vase' || o.n === 'Büste' ? .32 : .5); for (let x = -lx + r; x <= lx - r + .01; x += 1.2) for (let z = -lz + r; z <= lz - r + .01; z += 1.2) this.kreis(o.u + x, o.v + z, r); }
+    if (Figuren.fassBild) { const k = Figuren.fassBild.g.clone(); k.rotation.set(0, 0, 0); this.setze(k, -18, -14); for (const z of [-1.2, 0, 1.2]) this.kreis(-18, -14 + z, 1.3); this.schild('Wasserfass', -18, -14, 2.4, .5); }
     // Heißluftballon, ohne Mitfahrende
     { const B = Ballon.g, l = Ballon.leute, sicht = [Ballon.flamme, Ballon.flamme?.visible]; B.remove(l); if (sicht[0]) sicht[0].visible = false; const k = B.clone(); if (sicht[0]) sicht[0].visible = sicht[1]; B.add(l); k.rotation.set(0, 0, 0); k.children[B.children.indexOf(Ballon.huelle)].rotation.y = this.AUSRICHTUNG; this.setze(k, 0, -41); this.kreis(0, -41, 1.3); this.schild('Heißluftballon', 0, -41, 3.6, .8); }
     // Pferde, Kühe und Kälber: dieselben Bewegungen wie auf der Weide, sie bleiben aber stehen
